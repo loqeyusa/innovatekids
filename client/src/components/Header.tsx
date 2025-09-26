@@ -1,0 +1,88 @@
+import { Button } from "@/components/ui/button";
+import { Menu, X } from "lucide-react";
+import { useState } from "react";
+
+export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  return (
+    <header className="w-full bg-background border-b border-border">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <div className="flex items-center">
+            <h1 className="text-xl font-bold text-primary" data-testid="text-logo">
+              Morris Mbetsa Innovation Academy
+            </h1>
+          </div>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-about">
+              About
+            </a>
+            <a href="#program" className="text-foreground hover:text-primary transition-colors" data-testid="link-program">
+              Program
+            </a>
+            <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mentors">
+              Mentors
+            </a>
+            <a href="#contact" className="text-foreground hover:text-primary transition-colors" data-testid="link-contact">
+              Contact
+            </a>
+          </nav>
+
+          {/* CTA Buttons */}
+          <div className="hidden md:flex items-center space-x-4">
+            <Button variant="outline" data-testid="button-login">
+              Login
+            </Button>
+            <Button data-testid="button-register">
+              Register Child
+            </Button>
+          </div>
+
+          {/* Mobile menu button */}
+          <div className="md:hidden">
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              data-testid="button-mobile-menu"
+            >
+              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </Button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {isMenuOpen && (
+          <div className="md:hidden border-t border-border py-4">
+            <nav className="flex flex-col space-y-4">
+              <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-about">
+                About
+              </a>
+              <a href="#program" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-program">
+                Program
+              </a>
+              <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-mentors">
+                Mentors
+              </a>
+              <a href="#contact" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-contact">
+                Contact
+              </a>
+              <div className="flex flex-col space-y-2 pt-4">
+                <Button variant="outline" data-testid="button-mobile-login">
+                  Login
+                </Button>
+                <Button data-testid="button-mobile-register">
+                  Register Child
+                </Button>
+              </div>
+            </nav>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}
