@@ -17,9 +17,18 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-primary via-primary to-chart-4 text-primary-foreground overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 bg-black/20"></div>
+    <section className="relative bg-gradient-to-br from-primary via-secondary to-chart-4 text-primary-foreground overflow-hidden">
+      {/* Animated Background Pattern */}
+      <div className="absolute inset-0 bg-black/10"></div>
+      <div className="absolute inset-0">
+        {/* Floating geometric shapes */}
+        <div className="absolute top-20 left-10 w-20 h-20 bg-chart-2/30 rounded-full animate-bounce"></div>
+        <div className="absolute top-40 right-20 w-16 h-16 bg-chart-3/40 rotate-45 animate-pulse"></div>
+        <div className="absolute bottom-20 left-20 w-24 h-24 bg-chart-5/30 rounded-lg rotate-12 animate-bounce delay-1000"></div>
+        <div className="absolute bottom-40 right-10 w-18 h-18 bg-accent/40 rounded-full animate-pulse delay-500"></div>
+        {/* Grid pattern */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent bg-[length:100px_100px] bg-repeat opacity-30"></div>
+      </div>
       
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -34,22 +43,28 @@ export default function HeroSection() {
               design solutions, build prototypes, and package products ready for market.
             </p>
             
-            {/* Stats */}
+            {/* Stats with colorful backgrounds */}
             <div className="grid grid-cols-3 gap-4 mb-8">
-              <Card className="bg-white/10 backdrop-blur-sm border-white/20 p-4 text-center">
-                <Users className="h-8 w-8 mx-auto mb-2 text-chart-2" />
+              <Card className="bg-gradient-to-br from-chart-2/30 via-chart-2/20 to-transparent backdrop-blur-sm border-2 border-chart-2/40 p-4 text-center shadow-xl shadow-chart-2/20 hover-elevate">
+                <div className="bg-chart-2 p-2 rounded-full w-fit mx-auto mb-2">
+                  <Users className="h-6 w-6 text-white" />
+                </div>
                 <div className="text-2xl font-bold" data-testid="text-stat-students">500+</div>
-                <div className="text-sm text-primary-foreground/80">Students</div>
+                <div className="text-sm text-primary-foreground/90 font-medium">Students</div>
               </Card>
-              <Card className="bg-white/10 backdrop-blur-sm border-white/20 p-4 text-center">
-                <Globe className="h-8 w-8 mx-auto mb-2 text-chart-2" />
+              <Card className="bg-gradient-to-br from-chart-3/30 via-chart-3/20 to-transparent backdrop-blur-sm border-2 border-chart-3/40 p-4 text-center shadow-xl shadow-chart-3/20 hover-elevate">
+                <div className="bg-chart-3 p-2 rounded-full w-fit mx-auto mb-2">
+                  <Globe className="h-6 w-6 text-white" />
+                </div>
                 <div className="text-2xl font-bold" data-testid="text-stat-countries">50+</div>
-                <div className="text-sm text-primary-foreground/80">Countries</div>
+                <div className="text-sm text-primary-foreground/90 font-medium">Countries</div>
               </Card>
-              <Card className="bg-white/10 backdrop-blur-sm border-white/20 p-4 text-center">
-                <Award className="h-8 w-8 mx-auto mb-2 text-chart-2" />
+              <Card className="bg-gradient-to-br from-chart-5/30 via-chart-5/20 to-transparent backdrop-blur-sm border-2 border-chart-5/40 p-4 text-center shadow-xl shadow-chart-5/20 hover-elevate">
+                <div className="bg-chart-5 p-2 rounded-full w-fit mx-auto mb-2">
+                  <Award className="h-6 w-6 text-white" />
+                </div>
                 <div className="text-2xl font-bold" data-testid="text-stat-mentors">100+</div>
-                <div className="text-sm text-primary-foreground/80">Mentors</div>
+                <div className="text-sm text-primary-foreground/90 font-medium">Mentors</div>
               </Card>
             </div>
 
@@ -88,11 +103,12 @@ export default function HeroSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
             </div>
             
-            {/* Floating Badge */}
-            <Card className="absolute -bottom-6 -left-6 bg-chart-3 text-black p-4 shadow-lg">
+            {/* Floating Badge with gradient */}
+            <Card className="absolute -bottom-6 -left-6 bg-gradient-to-br from-chart-3 to-chart-5 text-white p-4 shadow-2xl shadow-chart-3/40 border-2 border-white/20 animate-pulse">
               <div className="text-sm font-medium">Founded by</div>
               <div className="text-lg font-bold" data-testid="text-founder">Morris Mbetsa</div>
-              <div className="text-sm">Legendary Innovator</div>
+              <div className="text-sm font-medium">Legendary Innovator</div>
+              <div className="absolute -top-2 -right-2 w-6 h-6 bg-secondary rounded-full border-2 border-white animate-ping"></div>
             </Card>
           </div>
         </div>

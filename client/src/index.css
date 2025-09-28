@@ -48,21 +48,21 @@
 
   --popover-border: 220 5% 84%;
 
-  --primary: 220 85% 25%;
+  --primary: 260 100% 55%;
 
-  --primary-foreground: 220 20% 95%;
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: 220 4% 88%;
+  --secondary: 340 75% 55%;
 
-  --secondary-foreground: 220 8% 20%;
+  --secondary-foreground: 0 0% 100%;
 
-  --muted: 220 5% 90%;
+  --muted: 210 40% 95%;
 
-  --muted-foreground: 220 12% 45%;
+  --muted-foreground: 220 15% 40%;
 
-  --accent: 150 15% 88%;
+  --accent: 120 60% 50%;
 
-  --accent-foreground: 150 30% 25%;
+  --accent-foreground: 0 0% 100%;
 
   --destructive: 0 85% 35%;
 
@@ -70,11 +70,11 @@
 
   --input: 220 15% 75%;
   --ring: 220 85% 25%;
-  --chart-1: 220 85% 25%;
-  --chart-2: 150 60% 45%;
-  --chart-3: 25 90% 55%;
-  --chart-4: 260 40% 65%;
-  --chart-5: 0 85% 35%;
+  --chart-1: 260 100% 55%;
+  --chart-2: 120 60% 50%;
+  --chart-3: 45 100% 60%;
+  --chart-4: 300 70% 60%;
+  --chart-5: 15 100% 55%;
 
   --font-sans: Open Sans, sans-serif;
   --font-serif: Georgia, serif;
@@ -166,21 +166,21 @@
 
   --popover-border: 220 12% 26%;
 
-  --primary: 220 70% 75%;
+  --primary: 260 80% 70%;
 
-  --primary-foreground: 220 15% 15%;
+  --primary-foreground: 260 20% 15%;
 
-  --secondary: 220 15% 20%;
+  --secondary: 340 60% 50%;
 
-  --secondary-foreground: 220 10% 85%;
+  --secondary-foreground: 0 0% 100%;
 
   --muted: 220 15% 22%;
 
   --muted-foreground: 220 8% 60%;
 
-  --accent: 150 15% 22%;
+  --accent: 120 50% 45%;
 
-  --accent-foreground: 150 35% 75%;
+  --accent-foreground: 0 0% 100%;
 
   --destructive: 0 85% 35%;
 
@@ -188,11 +188,11 @@
 
   --input: 220 12% 35%;
   --ring: 220 70% 75%;
-  --chart-1: 220 70% 75%;
-  --chart-2: 150 55% 65%;
-  --chart-3: 25 85% 65%;
-  --chart-4: 260 45% 75%;
-  --chart-5: 0 75% 55%;
+  --chart-1: 260 80% 70%;
+  --chart-2: 120 50% 45%;
+  --chart-3: 45 90% 65%;
+  --chart-4: 300 60% 65%;
+  --chart-5: 15 90% 60%;
 
   --shadow-2xs: 0px 2px 0px 0px hsl(220 85% 2% / 0.15);
   --shadow-xs: 0px 2px 0px 0px hsl(220 85% 2% / 0.15);

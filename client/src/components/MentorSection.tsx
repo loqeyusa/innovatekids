@@ -71,7 +71,11 @@ export default function MentorSection() {
   };
 
   return (
-    <section className="py-20 bg-muted/30" id="mentors">
+    <section className="py-20 bg-gradient-to-br from-chart-2/10 via-muted/30 to-chart-4/10 relative overflow-hidden" id="mentors">
+      {/* Colorful background elements */}
+      <div className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-br from-chart-2/30 to-chart-3/30 rounded-full blur-2xl animate-pulse"></div>
+      <div className="absolute bottom-10 right-10 w-40 h-40 bg-gradient-to-br from-chart-4/30 to-chart-5/30 rounded-full blur-2xl animate-pulse delay-1000"></div>
+      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-br from-primary/5 to-secondary/5 rounded-full blur-3xl"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -90,21 +94,26 @@ export default function MentorSection() {
           {mentors.map((mentor) => (
             <Card 
               key={mentor.id} 
-              className="hover-elevate cursor-pointer transition-all duration-300"
+              className="hover-elevate cursor-pointer transition-all duration-300 bg-gradient-to-br from-card via-card to-chart-2/5 border-2 border-transparent hover:border-chart-2/40 shadow-xl hover:shadow-2xl relative overflow-hidden"
               onClick={() => handleMentorClick(mentor.id)}
               data-testid={`card-mentor-${mentor.id}`}
             >
-              <CardContent className="p-6">
-                {/* Photo */}
+              <CardContent className="p-6 relative">
+                {/* Colorful corner decoration */}
+                <div className="absolute top-0 left-0 w-20 h-20 bg-gradient-to-br from-chart-2/20 to-transparent rounded-br-3xl"></div>
+                
+                {/* Photo with colorful border */}
                 <div className="relative mb-4">
-                  <img 
-                    src={mentor.image} 
-                    alt={mentor.name}
-                    className="w-full h-48 object-cover rounded-lg"
-                    data-testid={`img-mentor-${mentor.id}`}
-                  />
-                  <div className="absolute top-2 right-2">
-                    <Badge variant="secondary" className="bg-white/90 text-black">
+                  <div className="absolute inset-0 bg-gradient-to-br from-chart-2 via-chart-3 to-chart-4 rounded-xl p-1">
+                    <img 
+                      src={mentor.image} 
+                      alt={mentor.name}
+                      className="w-full h-48 object-cover rounded-lg"
+                      data-testid={`img-mentor-${mentor.id}`}
+                    />
+                  </div>
+                  <div className="absolute top-3 right-3">
+                    <Badge className="bg-gradient-to-r from-chart-3 to-chart-5 text-white border-0 shadow-lg">
                       <Star className="h-3 w-3 mr-1 fill-current" />
                       {mentor.rating}
                     </Badge>
@@ -137,10 +146,17 @@ export default function MentorSection() {
                   <span data-testid={`text-mentor-experience-${mentor.id}`}>{mentor.experience}</span>
                 </div>
 
-                {/* Specialties */}
+                {/* Colorful Specialties */}
                 <div className="flex flex-wrap gap-1 mb-4">
                   {mentor.specialties.map((specialty, index) => (
-                    <Badge key={index} variant="outline" className="text-xs">
+                    <Badge 
+                      key={index} 
+                      className={`text-xs text-white border-0 ${
+                        index % 3 === 0 ? 'bg-gradient-to-r from-chart-2 to-chart-3' :
+                        index % 3 === 1 ? 'bg-gradient-to-r from-chart-4 to-chart-5' :
+                        'bg-gradient-to-r from-primary to-secondary'
+                      }`}
+                    >
                       {specialty}
                     </Badge>
                   ))}
@@ -168,22 +184,31 @@ export default function MentorSection() {
           ))}
         </div>
 
-        {/* Join as Mentor CTA */}
-        <Card className="bg-gradient-to-r from-chart-2 to-chart-4 text-white p-8 text-center">
-          <h3 className="text-2xl font-bold mb-4" data-testid="text-mentor-cta-title">
-            Are You an Experienced Engineer?
-          </h3>
-          <p className="text-lg mb-6 text-white/90" data-testid="text-mentor-cta-description">
-            Join our global network of mentors and help shape the next generation of innovators
-          </p>
-          <Button 
-            variant="secondary" 
-            size="lg"
-            onClick={() => console.log('Become a Mentor clicked')}
-            data-testid="button-become-mentor"
-          >
-            Become a Mentor
-          </Button>
+        {/* Vibrant Join as Mentor CTA */}
+        <Card className="bg-gradient-to-r from-chart-2 via-primary to-chart-4 text-white p-8 text-center border-4 border-white/20 shadow-2xl relative overflow-hidden">
+          {/* Animated background patterns */}
+          <div className="absolute inset-0">
+            <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/5 to-transparent transform rotate-12 animate-pulse"></div>
+            <div className="absolute top-4 left-8 w-12 h-12 bg-chart-3/30 rounded-full animate-bounce"></div>
+            <div className="absolute bottom-6 right-8 w-8 h-8 bg-chart-5/40 rounded-full animate-bounce delay-700"></div>
+          </div>
+          
+          <div className="relative z-10">
+            <h3 className="text-3xl font-bold mb-4" data-testid="text-mentor-cta-title">
+              🎯 Are You an Experienced Engineer? 🚀
+            </h3>
+            <p className="text-xl mb-6 text-white/95" data-testid="text-mentor-cta-description">
+              Join our global network of mentors and help shape the next generation of innovators
+            </p>
+            <Button 
+              className="bg-gradient-to-r from-chart-3 to-chart-5 hover:from-chart-5 hover:to-chart-3 text-white font-bold border-2 border-white/30 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300" 
+              size="lg"
+              onClick={() => console.log('Become a Mentor clicked')}
+              data-testid="button-become-mentor"
+            >
+              ⭐ Become a Mentor ⭐
+            </Button>
+          </div>
         </Card>
       </div>
     </section>

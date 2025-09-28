@@ -44,7 +44,11 @@ export default function InnovationProcess() {
   };
 
   return (
-    <section className="py-20 bg-background" id="program">
+    <section className="py-20 bg-gradient-to-br from-background via-accent/5 to-chart-2/10 relative overflow-hidden" id="program">
+      {/* Decorative elements */}
+      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-primary/10 to-transparent"></div>
+      <div className="absolute -top-10 -left-10 w-40 h-40 bg-chart-2/20 rounded-full blur-3xl"></div>
+      <div className="absolute -bottom-10 -right-10 w-60 h-60 bg-chart-4/20 rounded-full blur-3xl"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -75,14 +79,18 @@ export default function InnovationProcess() {
             return (
               <Card 
                 key={step.id} 
-                className="hover-elevate cursor-pointer transition-all duration-300"
+                className="hover-elevate cursor-pointer transition-all duration-300 border-2 border-transparent hover:border-primary/30 bg-gradient-to-br from-card via-card to-accent/5 shadow-xl"
                 onClick={() => handleStepClick(step.id)}
                 data-testid={`card-step-${step.id}`}
               >
-                <CardContent className="p-6">
-                  {/* Icon */}
-                  <div className={`${step.color} w-16 h-16 rounded-lg flex items-center justify-center mb-4`}>
-                    <IconComponent className="h-8 w-8 text-white" />
+                <CardContent className="p-6 relative">
+                  {/* Decorative corner */}
+                  <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary/20 to-transparent rounded-bl-3xl"></div>
+                  
+                  {/* Animated Icon */}
+                  <div className={`${step.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-4 shadow-lg hover:scale-110 transition-transform duration-300 relative overflow-hidden`}>
+                    <IconComponent className="h-8 w-8 text-white relative z-10" />
+                    <div className="absolute inset-0 bg-white/20 rounded-2xl animate-pulse"></div>
                   </div>
 
                   {/* Step Number */}
@@ -115,22 +123,29 @@ export default function InnovationProcess() {
           })}
         </div>
 
-        {/* Call to Action */}
+        {/* Vibrant Call to Action */}
         <div className="text-center mt-16">
-          <Card className="bg-gradient-to-r from-primary to-chart-4 text-primary-foreground p-8">
-            <h3 className="text-2xl font-bold mb-4" data-testid="text-cta-title">
-              Ready to Start Your Child's Innovation Journey?
-            </h3>
-            <p className="text-lg mb-6 text-primary-foreground/90" data-testid="text-cta-description">
-              Join hundreds of young innovators learning to solve real-world problems
-            </p>
-            <button 
-              className="bg-chart-3 hover:bg-chart-3/90 text-black font-semibold px-8 py-3 rounded-lg transition-colors"
-              onClick={() => console.log('Start Journey clicked')}
-              data-testid="button-start-journey"
-            >
-              Start the Journey
-            </button>
+          <Card className="bg-gradient-to-r from-primary via-secondary to-chart-4 text-primary-foreground p-8 border-4 border-white/20 shadow-2xl relative overflow-hidden">
+            {/* Animated background elements */}
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform skew-x-12 translate-x-full animate-[shimmer_3s_infinite]"></div>
+            <div className="absolute top-4 left-4 w-8 h-8 bg-chart-3/40 rounded-full animate-bounce"></div>
+            <div className="absolute bottom-4 right-4 w-6 h-6 bg-chart-5/40 rounded-full animate-bounce delay-500"></div>
+            
+            <div className="relative z-10">
+              <h3 className="text-3xl font-bold mb-4 animate-pulse" data-testid="text-cta-title">
+                🚀 Ready to Start Your Child's Innovation Journey? 🌟
+              </h3>
+              <p className="text-xl mb-6 text-primary-foreground/95" data-testid="text-cta-description">
+                Join hundreds of young innovators learning to solve real-world problems
+              </p>
+              <button 
+                className="bg-gradient-to-r from-chart-3 to-chart-5 hover:from-chart-5 hover:to-chart-3 text-white font-bold px-10 py-4 rounded-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 border-2 border-white/30"
+                onClick={() => console.log('Start Journey clicked')}
+                data-testid="button-start-journey"
+              >
+                ✨ Start the Journey ✨
+              </button>
+            </div>
           </Card>
         </div>
       </div>
