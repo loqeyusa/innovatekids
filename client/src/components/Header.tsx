@@ -9,7 +9,7 @@ export default function Header() {
   return (
     <header className="w-full bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-24">
+        <div className="flex items-center justify-between h-24 relative">
           {/* Left Navigation */}
           <nav className="hidden md:flex items-center space-x-12">
             <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-about">
@@ -20,13 +20,23 @@ export default function Header() {
             </a>
           </nav>
 
-          {/* Center Logo */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center">
+          {/* Center Logo - Desktop */}
+          <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 items-center justify-center">
             <img 
               src={logoImage} 
               alt="Inventing Today with Morris Mbetsa" 
               className="h-20 w-auto"
               data-testid="img-logo"
+            />
+          </div>
+
+          {/* Center Logo - Mobile */}
+          <div className="md:hidden flex-1 flex items-center justify-center px-4">
+            <img 
+              src={logoImage} 
+              alt="Inventing Today with Morris Mbetsa" 
+              className="h-14 w-auto max-w-full"
+              data-testid="img-logo-mobile"
             />
           </div>
 
@@ -44,7 +54,7 @@ export default function Header() {
           </div>
 
           {/* Mobile menu button */}
-          <div className="md:hidden">
+          <div className="md:hidden flex-shrink-0">
             <Button
               variant="ghost"
               size="icon"
