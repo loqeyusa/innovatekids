@@ -16,7 +16,7 @@ export default function Header() {
             <img 
               src={logoImage} 
               alt="Inventing Today with Morris Mbetsa" 
-              className="h-[50px] w-auto"
+              className="h-[58px] w-auto"
               data-testid="img-logo"
             />
           </div>
@@ -47,7 +47,7 @@ export default function Header() {
             <img 
               src={logoImage} 
               alt="Inventing Today with Morris Mbetsa" 
-              className="h-10 w-auto"
+              className="h-[46px] w-auto"
               data-testid="img-logo-mobile"
             />
           </div>
