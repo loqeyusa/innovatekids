@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import logoImage from "@assets/it logo 2_1759371223032.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -8,27 +9,39 @@ export default function Header() {
   return (
     <header className="w-full bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <div className="text-3xl font-bold text-primary" data-testid="text-logo">
-            IT
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <a href="#home" className="text-foreground hover:text-primary transition-colors" data-testid="link-home">
-              Home
-            </a>
-            <a href="#programs" className="text-foreground hover:text-primary transition-colors" data-testid="link-programs">
-              Programs
-            </a>
+        <div className="flex items-center justify-between h-24">
+          {/* Left Navigation */}
+          <nav className="hidden md:flex items-center space-x-12">
             <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-about">
               About
+            </a>
+            <a href="#program" className="text-foreground hover:text-primary transition-colors" data-testid="link-program">
+              Program
+            </a>
+          </nav>
+
+          {/* Center Logo */}
+          <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center">
+            <img 
+              src={logoImage} 
+              alt="Inventing Today with Morris Mbetsa" 
+              className="h-20 w-auto"
+              data-testid="img-logo"
+            />
+          </div>
+
+          {/* Right Navigation & Login Button */}
+          <div className="hidden md:flex items-center space-x-12">
+            <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mentors">
+              Mentors
             </a>
             <a href="#contact" className="text-foreground hover:text-primary transition-colors" data-testid="link-contact">
               Contact
             </a>
-          </nav>
+            <Button className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-login">
+              Login
+            </Button>
+          </div>
 
           {/* Mobile menu button */}
           <div className="md:hidden">
@@ -47,18 +60,23 @@ export default function Header() {
         {isMenuOpen && (
           <div className="md:hidden border-t border-border py-4">
             <nav className="flex flex-col space-y-4">
-              <a href="#home" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-home">
-                Home
-              </a>
-              <a href="#programs" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-programs">
-                Programs
-              </a>
               <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-about">
                 About
+              </a>
+              <a href="#program" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-program">
+                Program
+              </a>
+              <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-mentors">
+                Mentors
               </a>
               <a href="#contact" className="text-foreground hover:text-primary transition-colors" data-testid="link-mobile-contact">
                 Contact
               </a>
+              <div className="flex flex-col space-y-2 pt-4">
+                <Button className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-mobile-login">
+                  Login
+                </Button>
+              </div>
             </nav>
           </div>
         )}
