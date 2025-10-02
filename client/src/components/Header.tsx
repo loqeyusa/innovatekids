@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
+import logoImage from "@assets/it logo_1759370558791.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -11,9 +12,12 @@ export default function Header() {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center">
-            <h1 className="text-xl font-bold text-primary" data-testid="text-logo">
-              Morris Mbetsa Innovation Academy
-            </h1>
+            <img 
+              src={logoImage} 
+              alt="Inventing Today with Morris Mbetsa" 
+              className="h-10"
+              data-testid="img-logo"
+            />
           </div>
 
           {/* Desktop Navigation */}
