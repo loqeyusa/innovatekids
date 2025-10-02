@@ -10,38 +10,51 @@ export default function Header() {
     <header className="w-full bg-background">
       {/* Top Info Bar - Desktop Only */}
       <div className="hidden md:block bg-muted/30 border-b border-border">
-        <div className="max-w-7xl mx-auto px-12 py-3">
-          <div className="flex items-center justify-between text-sm">
-            {/* Call */}
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
-                <Phone className="h-4 w-4 text-secondary" />
-              </div>
-              <div>
-                <div className="font-medium text-foreground">Call</div>
-                <div>+1 (555) 123-4567</div>
-              </div>
+        <div className="max-w-7xl mx-auto px-12 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
+            <div>
+              <img 
+                src={logoImage} 
+                alt="Inventing Today with Morris Mbetsa" 
+                className="h-[70px] w-auto"
+                data-testid="img-logo"
+              />
             </div>
 
-            {/* Work Time */}
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
-                <Clock className="h-4 w-4 text-secondary" />
+            {/* Info Sections */}
+            <div className="flex items-center gap-12 text-sm">
+              {/* Call */}
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
+                  <Phone className="h-4 w-4 text-secondary" />
+                </div>
+                <div>
+                  <div className="font-medium text-foreground">Call</div>
+                  <div>+1 (555) 123-4567</div>
+                </div>
               </div>
-              <div>
-                <div className="font-medium text-foreground">Work Time</div>
-                <div>Mon - Fri 9 AM - 6 PM</div>
-              </div>
-            </div>
 
-            {/* Address */}
-            <div className="flex items-center gap-2 text-muted-foreground">
-              <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
-                <MapPin className="h-4 w-4 text-secondary" />
+              {/* Work Time */}
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
+                  <Clock className="h-4 w-4 text-secondary" />
+                </div>
+                <div>
+                  <div className="font-medium text-foreground">Work Time</div>
+                  <div>Mon - Fri 9 AM - 6 PM</div>
+                </div>
               </div>
-              <div>
-                <div className="font-medium text-foreground">Address</div>
-                <div>San Francisco, CA</div>
+
+              {/* Address */}
+              <div className="flex items-center gap-2 text-muted-foreground">
+                <div className="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center">
+                  <MapPin className="h-4 w-4 text-secondary" />
+                </div>
+                <div>
+                  <div className="font-medium text-foreground">Address</div>
+                  <div>San Francisco, CA</div>
+                </div>
               </div>
             </div>
           </div>
@@ -53,17 +66,7 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-12">
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center justify-between py-4">
-            {/* Logo */}
-            <div>
-              <img 
-                src={logoImage} 
-                alt="Inventing Today with Morris Mbetsa" 
-                className="h-[58px] w-auto"
-                data-testid="img-logo"
-              />
-            </div>
-
-            {/* Center Navigation */}
+            {/* Navigation Menu */}
             <nav className="flex items-center gap-8">
               <a href="#home" className="text-foreground hover:text-secondary transition-colors font-medium" data-testid="link-home">
                 Home
