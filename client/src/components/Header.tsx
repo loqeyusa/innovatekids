@@ -9,9 +9,9 @@ export default function Header() {
   return (
     <header className="w-full bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-3 items-center h-24 gap-4">
+        <div className="flex items-center justify-between h-24">
           {/* Left Navigation */}
-          <nav className="hidden md:flex items-center justify-start space-x-8">
+          <nav className="hidden md:flex items-center space-x-12">
             <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-about">
               About
             </a>
@@ -21,7 +21,7 @@ export default function Header() {
           </nav>
 
           {/* Center Logo */}
-          <div className="flex items-center justify-center">
+          <div className="absolute left-1/2 transform -translate-x-1/2 flex items-center justify-center">
             <img 
               src={logoImage} 
               alt="Inventing Today with Morris Mbetsa" 
@@ -30,24 +30,17 @@ export default function Header() {
             />
           </div>
 
-          {/* Right Navigation & Buttons */}
-          <div className="hidden md:flex items-center justify-end space-x-8">
-            <nav className="flex items-center space-x-8">
-              <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mentors">
-                Mentors
-              </a>
-              <a href="#contact" className="text-foreground hover:text-primary transition-colors" data-testid="link-contact">
-                Contact
-              </a>
-            </nav>
-            <div className="flex items-center space-x-4">
-              <Button variant="outline" data-testid="button-login">
-                Login
-              </Button>
-              <Button data-testid="button-register">
-                Register Child
-              </Button>
-            </div>
+          {/* Right Navigation & Login Button */}
+          <div className="hidden md:flex items-center space-x-12">
+            <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mentors">
+              Mentors
+            </a>
+            <a href="#contact" className="text-foreground hover:text-primary transition-colors" data-testid="link-contact">
+              Contact
+            </a>
+            <Button className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-login">
+              Login
+            </Button>
           </div>
 
           {/* Mobile menu button */}
