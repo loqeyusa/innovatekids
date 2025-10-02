@@ -32,17 +32,19 @@ export default function Header() {
           </div>
 
           {/* Right Navigation & Login Button */}
-          <nav className="flex items-center gap-6">
-            <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mentors">
-              Mentors
-            </a>
-            <a href="#contact" className="text-foreground hover:text-primary transition-colors" data-testid="link-contact">
-              Contact
-            </a>
-            <Button className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-login">
+          <div className="flex items-center gap-6">
+            <nav className="flex items-center gap-6">
+              <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mentors">
+                Mentors
+              </a>
+              <a href="#contact" className="text-foreground hover:text-primary transition-colors" data-testid="link-contact">
+                Contact
+              </a>
+            </nav>
+            <Button className="bg-secondary hover:bg-secondary/90 text-white ml-6" data-testid="button-login">
               Login
             </Button>
-          </nav>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
