@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import logoImage from "@assets/it logo_1759370558791.png";
+import logoImage from "@assets/it logo 2_1759371028580.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -9,9 +9,19 @@ export default function Header() {
   return (
     <header className="w-full bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Logo */}
-          <div className="flex items-center">
+        <div className="flex justify-between items-center h-20">
+          {/* Left Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-about">
+              About
+            </a>
+            <a href="#program" className="text-foreground hover:text-primary transition-colors" data-testid="link-program">
+              Program
+            </a>
+          </nav>
+
+          {/* Center Logo */}
+          <div className="flex items-center justify-center flex-1 md:flex-initial">
             <img 
               src={logoImage} 
               alt="Inventing Today with Morris Mbetsa" 
@@ -20,14 +30,8 @@ export default function Header() {
             />
           </div>
 
-          {/* Desktop Navigation */}
+          {/* Right Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-about">
-              About
-            </a>
-            <a href="#program" className="text-foreground hover:text-primary transition-colors" data-testid="link-program">
-              Program
-            </a>
             <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mentors">
               Mentors
             </a>
@@ -36,8 +40,8 @@ export default function Header() {
             </a>
           </nav>
 
-          {/* CTA Buttons */}
-          <div className="hidden md:flex items-center space-x-4">
+          {/* CTA Buttons - Desktop */}
+          <div className="hidden md:flex items-center space-x-4 ml-8">
             <Button variant="outline" data-testid="button-login">
               Login
             </Button>
