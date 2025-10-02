@@ -9,9 +9,10 @@ export default function Header() {
   return (
     <header className="w-full bg-background border-b border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-24 relative">
+        {/* Desktop Navigation */}
+        <div className="hidden md:flex items-center justify-center py-4 gap-8">
           {/* Left Navigation */}
-          <nav className="hidden md:flex items-center space-x-12">
+          <nav className="flex items-center gap-6">
             <a href="#about" className="text-foreground hover:text-primary transition-colors" data-testid="link-about">
               About
             </a>
@@ -20,8 +21,8 @@ export default function Header() {
             </a>
           </nav>
 
-          {/* Center Logo - Desktop */}
-          <div className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 items-center justify-center">
+          {/* Center Logo */}
+          <div className="mx-8">
             <img 
               src={logoImage} 
               alt="Inventing Today with Morris Mbetsa" 
@@ -30,18 +31,8 @@ export default function Header() {
             />
           </div>
 
-          {/* Center Logo - Mobile */}
-          <div className="md:hidden flex-1 flex items-center justify-center px-4">
-            <img 
-              src={logoImage} 
-              alt="Inventing Today with Morris Mbetsa" 
-              className="h-14 w-auto max-w-full"
-              data-testid="img-logo-mobile"
-            />
-          </div>
-
           {/* Right Navigation & Login Button */}
-          <div className="hidden md:flex items-center space-x-12">
+          <nav className="flex items-center gap-6">
             <a href="#mentors" className="text-foreground hover:text-primary transition-colors" data-testid="link-mentors">
               Mentors
             </a>
@@ -51,10 +42,21 @@ export default function Header() {
             <Button className="bg-secondary hover:bg-secondary/90 text-white" data-testid="button-login">
               Login
             </Button>
-          </div>
+          </nav>
+        </div>
 
-          {/* Mobile menu button */}
-          <div className="md:hidden flex-shrink-0">
+        {/* Mobile Navigation */}
+        <div className="md:hidden flex items-center justify-between h-20">
+          <div className="flex-1 flex items-center justify-center">
+            <img 
+              src={logoImage} 
+              alt="Inventing Today with Morris Mbetsa" 
+              className="h-14 w-auto max-w-full"
+              data-testid="img-logo-mobile"
+            />
+          </div>
+          
+          <div className="flex-shrink-0">
             <Button
               variant="ghost"
               size="icon"
