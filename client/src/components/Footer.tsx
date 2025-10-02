@@ -27,7 +27,7 @@ export default function Footer() {
           {/* Company Info */}
           <div className="space-y-4">
             <h3 className="text-lg font-bold text-foreground" data-testid="text-footer-title">
-              Morris Mbetsa Innovation Academy
+              Inventing Today with Morris Mbetsa
             </h3>
             <p className="text-muted-foreground text-sm" data-testid="text-footer-description">
               Empowering the next generation of innovators through hands-on learning, 
@@ -126,7 +126,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-sm text-muted-foreground" data-testid="text-copyright">
-            © 2024 Morris Mbetsa Innovation Academy. All rights reserved.
+            © 2024 Inventing Today with Morris Mbetsa. All rights reserved.
           </p>
           <div className="flex space-x-6">
             {[
