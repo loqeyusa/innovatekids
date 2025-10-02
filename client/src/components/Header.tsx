@@ -15,7 +15,7 @@ export default function Header() {
             <img 
               src={logoImage} 
               alt="Inventing Today with Morris Mbetsa" 
-              className="h-10"
+              className="h-16"
               data-testid="img-logo"
             />
           </div>

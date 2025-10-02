@@ -17,7 +17,7 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-primary via-secondary to-chart-4 text-primary-foreground overflow-hidden">
+    <section className="relative bg-primary text-primary-foreground overflow-hidden">
       {/* Animated Background Pattern */}
       <div className="absolute inset-0 bg-black/10"></div>
       <div className="absolute inset-0">
@@ -45,22 +45,22 @@ export default function HeroSection() {
             
             {/* Stats with colorful backgrounds */}
             <div className="grid grid-cols-3 gap-4 mb-8">
-              <Card className="bg-gradient-to-br from-chart-2/30 via-chart-2/20 to-transparent backdrop-blur-sm border-2 border-chart-2/40 p-4 text-center shadow-xl shadow-chart-2/20 hover-elevate">
-                <div className="bg-chart-2 p-2 rounded-full w-fit mx-auto mb-2">
+              <Card className="bg-white/10 backdrop-blur-sm border-2 border-white/20 p-4 text-center shadow-xl hover-elevate">
+                <div className="bg-secondary p-2 rounded-full w-fit mx-auto mb-2">
                   <Users className="h-6 w-6 text-white" />
                 </div>
                 <div className="text-2xl font-bold" data-testid="text-stat-students">500+</div>
                 <div className="text-sm text-primary-foreground/90 font-medium">Students</div>
               </Card>
-              <Card className="bg-gradient-to-br from-chart-3/30 via-chart-3/20 to-transparent backdrop-blur-sm border-2 border-chart-3/40 p-4 text-center shadow-xl shadow-chart-3/20 hover-elevate">
-                <div className="bg-chart-3 p-2 rounded-full w-fit mx-auto mb-2">
+              <Card className="bg-white/10 backdrop-blur-sm border-2 border-white/20 p-4 text-center shadow-xl hover-elevate">
+                <div className="bg-secondary p-2 rounded-full w-fit mx-auto mb-2">
                   <Globe className="h-6 w-6 text-white" />
                 </div>
                 <div className="text-2xl font-bold" data-testid="text-stat-countries">50+</div>
                 <div className="text-sm text-primary-foreground/90 font-medium">Countries</div>
               </Card>
-              <Card className="bg-gradient-to-br from-chart-5/30 via-chart-5/20 to-transparent backdrop-blur-sm border-2 border-chart-5/40 p-4 text-center shadow-xl shadow-chart-5/20 hover-elevate">
-                <div className="bg-chart-5 p-2 rounded-full w-fit mx-auto mb-2">
+              <Card className="bg-white/10 backdrop-blur-sm border-2 border-white/20 p-4 text-center shadow-xl hover-elevate">
+                <div className="bg-secondary p-2 rounded-full w-fit mx-auto mb-2">
                   <Award className="h-6 w-6 text-white" />
                 </div>
                 <div className="text-2xl font-bold" data-testid="text-stat-mentors">100+</div>
@@ -103,8 +103,8 @@ export default function HeroSection() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div>
             </div>
             
-            {/* Floating Badge with gradient */}
-            <Card className="absolute -bottom-6 -left-6 bg-gradient-to-br from-chart-3 to-chart-5 text-white p-4 shadow-2xl shadow-chart-3/40 border-2 border-white/20 animate-pulse">
+            {/* Floating Badge */}
+            <Card className="absolute -bottom-6 -left-6 bg-secondary text-white p-4 shadow-2xl border-2 border-white/20 animate-pulse">
               <div className="text-sm font-medium">Founded by</div>
               <div className="text-lg font-bold" data-testid="text-founder">Morris Mbetsa</div>
               <div className="text-sm font-medium">Legendary Innovator</div>

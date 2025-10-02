@@ -68,10 +68,10 @@ export default function RegistrationSection() {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-br from-background via-chart-3/5 to-chart-5/10 relative overflow-hidden" id="registration">
-      {/* Colorful decorative elements */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-chart-3/20 to-chart-5/20 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 left-0 w-48 h-48 bg-gradient-to-tr from-primary/15 to-secondary/15 rounded-full blur-2xl animate-pulse delay-1000"></div>
+    <section className="py-20 bg-background relative overflow-hidden" id="registration">
+      {/* Decorative elements */}
+      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+      <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/10 rounded-full blur-2xl animate-pulse delay-1000"></div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
@@ -95,10 +95,10 @@ export default function RegistrationSection() {
               {programs.map((program) => (
                 <Card 
                   key={program.id}
-                  className={`cursor-pointer transition-all duration-300 hover-elevate bg-gradient-to-br from-card via-card to-chart-3/5 border-2 shadow-xl ${
+                  className={`cursor-pointer transition-all duration-300 hover-elevate border-2 shadow-xl ${
                     selectedProgram === program.id 
-                      ? 'ring-4 ring-primary/50 border-primary shadow-2xl shadow-primary/20 bg-gradient-to-br from-primary/5 via-card to-chart-3/10' 
-                      : 'border-transparent hover:border-chart-3/30'
+                      ? 'ring-4 ring-primary/50 border-primary shadow-2xl bg-primary/5' 
+                      : 'border-transparent hover:border-primary/30'
                   }`}
                   onClick={() => handleProgramSelect(program.id)}
                   data-testid={`card-program-${program.id}`}
@@ -106,7 +106,7 @@ export default function RegistrationSection() {
                   <CardContent className="p-6">
                     <div className="flex justify-between items-start mb-4 relative">
                       {selectedProgram === program.id && (
-                        <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-r from-chart-3 to-chart-5 rounded-full flex items-center justify-center animate-bounce">
+                        <div className="absolute -top-2 -right-2 w-8 h-8 bg-secondary rounded-full flex items-center justify-center animate-bounce">
                           <CheckCircle className="h-5 w-5 text-white" />
                         </div>
                       )}
@@ -119,7 +119,7 @@ export default function RegistrationSection() {
                         </p>
                       </div>
                       <div className="text-right">
-                        <div className="text-2xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent" data-testid={`text-program-price-${program.id}`}>
+                        <div className="text-2xl font-bold text-primary" data-testid={`text-program-price-${program.id}`}>
                           {program.price}
                         </div>
                       </div>
@@ -145,10 +145,7 @@ export default function RegistrationSection() {
                         <Badge 
                           key={index} 
                           className={`text-xs text-white border-0 ${
-                            index % 4 === 0 ? 'bg-gradient-to-r from-chart-2 to-chart-3' :
-                            index % 4 === 1 ? 'bg-gradient-to-r from-chart-3 to-chart-4' :
-                            index % 4 === 2 ? 'bg-gradient-to-r from-chart-4 to-chart-5' :
-                            'bg-gradient-to-r from-primary to-secondary'
+                            index % 2 === 0 ? 'bg-primary' : 'bg-secondary'
                           }`}
                         >
                           {feature}
@@ -161,12 +158,12 @@ export default function RegistrationSection() {
             </div>
           </div>
 
-          {/* Colorful Registration Form */}
+          {/* Registration Form */}
           <div>
-            <Card className="bg-gradient-to-br from-card via-card to-primary/5 border-2 border-primary/20 shadow-2xl">
-              <CardHeader className="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-t-lg">
-                <CardTitle className="text-center bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent" data-testid="text-form-title">
-                  🎯 Registration Form
+            <Card className="border-2 border-primary/20 shadow-2xl">
+              <CardHeader className="bg-primary/5 rounded-t-lg">
+                <CardTitle className="text-center text-primary" data-testid="text-form-title">
+                  Registration Form
                 </CardTitle>
               </CardHeader>
               <CardContent>
