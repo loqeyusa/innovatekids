@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Clock, MapPin, Facebook, Linkedin, Instagram } from "lucide-react";
 import { useState } from "react";
-import logoImage from "@assets/it logo 2_1759371223032.png";
+import logoImage from "@assets/it logo 21_1759458870828.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
