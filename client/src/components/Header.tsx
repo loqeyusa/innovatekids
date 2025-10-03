@@ -62,28 +62,28 @@ export default function Header() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="border-b border-border">
+      <div className="bg-secondary">
         <div className="max-w-7xl mx-auto px-12">
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center justify-between py-4">
             {/* Navigation Menu */}
             <nav className="flex items-center gap-8">
-              <a href="#home" className="text-foreground hover:text-secondary transition-colors font-medium" data-testid="link-home">
+              <a href="#home" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-home">
                 Home
               </a>
-              <a href="#about" className="text-foreground hover:text-secondary transition-colors font-medium" data-testid="link-about">
+              <a href="#about" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-about">
                 About
               </a>
-              <a href="#program" className="text-foreground hover:text-secondary transition-colors font-medium" data-testid="link-program">
+              <a href="#program" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-program">
                 Program
               </a>
-              <a href="#mentors" className="text-foreground hover:text-secondary transition-colors font-medium" data-testid="link-mentors">
+              <a href="#mentors" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-mentors">
                 Mentors
               </a>
-              <a href="#blog" className="text-foreground hover:text-secondary transition-colors font-medium" data-testid="link-blog">
+              <a href="#blog" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-blog">
                 Blog
               </a>
-              <a href="#contact" className="text-foreground hover:text-secondary transition-colors font-medium" data-testid="link-contact">
+              <a href="#contact" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-contact">
                 Contact
               </a>
             </nav>
@@ -92,7 +92,7 @@ export default function Header() {
             <div className="flex items-center gap-3">
               <a 
                 href="#" 
-                className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary/90 transition-colors"
+                className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
                 data-testid="link-facebook"
                 aria-label="Facebook"
               >
@@ -100,7 +100,7 @@ export default function Header() {
               </a>
               <a 
                 href="#" 
-                className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary/90 transition-colors"
+                className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
                 data-testid="link-linkedin"
                 aria-label="LinkedIn"
               >
@@ -108,7 +108,7 @@ export default function Header() {
               </a>
               <a 
                 href="#" 
-                className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary/90 transition-colors"
+                className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
                 data-testid="link-instagram"
                 aria-label="Instagram"
               >
