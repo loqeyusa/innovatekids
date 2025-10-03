@@ -7,7 +7,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <header className="w-full bg-background">
+    <header className="w-full bg-background sticky top-0 z-50">
       {/* Top Info Bar - Desktop Only */}
       <div className="hidden md:block bg-muted/30 border-b border-border">
         <div className="max-w-7xl mx-auto px-12 py-4">
