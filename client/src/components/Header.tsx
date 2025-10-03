@@ -62,7 +62,7 @@ export default function Header() {
       </div>
 
       {/* Main Navigation Bar */}
-      <div className="bg-secondary">
+      <div className="bg-primary">
         <div className="max-w-7xl mx-auto px-12">
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center justify-between py-4">
