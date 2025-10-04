@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Lightbulb, Wrench, Rocket, Users } from "lucide-react";
-import heroImage1 from "@assets/sss_1759573416818.png";
+import heroImage1 from "@assets/Untitled-1-Recoveredsss_1759615384499.png";
 import heroImage2 from "@assets/Untitled-1-Recoveredss_1759603757060.png";
 
 export default function HeroSection() {
@@ -84,29 +84,30 @@ export default function HeroSection() {
       
       {/* Content - Slide 1 */}
       {currentSlide === 0 && (
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16 flex items-center justify-end">
           <div className="max-w-2xl">
             <motion.p 
-              className="text-white text-sm sm:text-base mb-4 font-medium tracking-wide" 
-              data-testid="text-hero-subtitle"
+              className="text-white text-base mb-3 font-normal"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               The Best Innovation Training Program
             </motion.p>
-            <motion.h1 
-              className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight" 
-              style={{ fontFamily: 'Georgia, serif' }} 
-              data-testid="text-hero-title"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              Inventing Today<br />Morris Mbetsa
-            </motion.h1>
+            <div className="mb-5">
+              <motion.div 
+                className="bg-secondary inline-block px-6 py-4"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
+                <h1 className="text-white text-5xl sm:text-6xl font-bold leading-none" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
+                  Inventing Today<br />Morris Mbetsa
+                </h1>
+              </motion.div>
+            </div>
             <motion.button 
-              className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 mt-8 transition-colors duration-300"
+              className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
               onClick={handleJoinNowClick}
               data-testid="button-join-now"
               initial={{ opacity: 0, y: 30 }}
