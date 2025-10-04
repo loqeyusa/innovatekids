@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight, Lightbulb, Wrench, Rocket, Users } from "lucide-react";
 import heroImage1 from "@assets/sss_1759573416818.png";
+import heroImage2 from "@assets/envato-labs-image-edit - 2025-10-04T125705.109_1759603167128.png";
 
 export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -51,7 +52,7 @@ export default function HeroSection() {
       <div 
         className="absolute inset-0 transition-opacity duration-500"
         style={{
-          backgroundImage: `url(${heroImage1})`,
+          backgroundImage: `url(${currentSlide === 0 ? heroImage1 : heroImage2})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
