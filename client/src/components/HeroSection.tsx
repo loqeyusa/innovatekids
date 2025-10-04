@@ -96,24 +96,24 @@ export default function HeroSection() {
               The Best Innovation Training Program
             </motion.p>
             <motion.h1 
-              className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-8 leading-tight" 
+              className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight" 
               style={{ fontFamily: 'Georgia, serif' }} 
               data-testid="text-hero-title"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
             >
-              Inventing Today
+              Inventing Today<br />Morris Mbetsa
             </motion.h1>
             <motion.button 
-              className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
+              className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 mt-8 transition-colors duration-300"
               onClick={handleJoinNowClick}
               data-testid="button-join-now"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
             >
-              Take A Tour
+              Register Now
             </motion.button>
           </div>
         </div>
