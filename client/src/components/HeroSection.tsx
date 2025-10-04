@@ -1,4 +1,4 @@
-import heroImage from "@assets/envato-labs-image-edit - 2025-10-02T052309.346_1759371802915.png";
+import heroImage from "@assets/sss_1759573416818.png";
 
 export default function HeroSection() {
   const handleJoinNowClick = () => {
