@@ -1,12 +1,22 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Lightbulb, Wrench, Rocket, Users } from "lucide-react";
 import heroImage1 from "@assets/Untitled-1-Recoveredsss_1759615384499.png";
 import heroImage2 from "@assets/Untitled-1-Recoveredss_1759603757060.png";
 import heroImage3 from "@assets/Untitled-1-Recoveredvdcd_1759616361881.png";
+import heroImage4 from "@assets/saeqw_1759620694130.png";
 
 export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Auto-rotate slides every 3 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % totalSlides);
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const handleJoinNowClick = () => {
     document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
@@ -54,7 +64,7 @@ export default function HeroSection() {
       <div 
         className="absolute inset-0 transition-opacity duration-500"
         style={{
-          backgroundImage: `url(${currentSlide === 0 ? heroImage1 : currentSlide === 1 ? heroImage2 : currentSlide === 2 ? heroImage3 : heroImage1})`,
+          backgroundImage: `url(${currentSlide === 0 ? heroImage1 : currentSlide === 1 ? heroImage2 : currentSlide === 2 ? heroImage3 : heroImage4})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
