@@ -31,7 +31,7 @@ export default function HeroSection() {
 
   return (
     <section 
-      className="relative h-[700px] lg:h-[800px] w-full flex items-center overflow-visible pb-32"
+      className="relative h-[500px] lg:h-[550px] w-full flex items-center overflow-visible pb-32"
       style={{
         backgroundImage: `url(${heroImage})`,
         backgroundSize: 'cover',
