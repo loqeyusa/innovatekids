@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Lightbulb, Wrench, Rocket, Users } from "lucide-react";
 import heroImage1 from "@assets/Untitled-1-Recoveredsss_1759615384499.png";
 import heroImage2 from "@assets/Untitled-1-Recoveredss_1759603757060.png";
+import heroImage3 from "@assets/Untitled-1-Recoveredvdcd_1759616361881.png";
 
 export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -34,7 +35,7 @@ export default function HeroSection() {
     }
   ];
 
-  const totalSlides = 2;
+  const totalSlides = 3;
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % totalSlides);
@@ -53,7 +54,7 @@ export default function HeroSection() {
       <div 
         className="absolute inset-0 transition-opacity duration-500"
         style={{
-          backgroundImage: `url(${currentSlide === 0 ? heroImage1 : heroImage2})`,
+          backgroundImage: `url(${currentSlide === 0 ? heroImage1 : currentSlide === 1 ? heroImage2 : heroImage3})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
           backgroundRepeat: 'no-repeat'
@@ -167,6 +168,44 @@ export default function HeroSection() {
                 />
               ))}
             </motion.div>
+          </div>
+        </div>
+      )}
+
+      {/* Content - Slide 3 */}
+      {currentSlide === 2 && (
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16 flex items-center justify-start">
+          <div className="max-w-2xl">
+            <motion.p 
+              className="text-white text-base mb-3 font-normal"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              Hands-On Learning Experience
+            </motion.p>
+            <div className="mb-5">
+              <motion.div 
+                className="bg-secondary inline-block px-6 py-4"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
+                <h1 className="text-white text-4xl sm:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
+                  Build Your Future<br />Through Innovation
+                </h1>
+              </motion.div>
+            </div>
+            <motion.button 
+              className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
+              onClick={handleJoinNowClick}
+              data-testid="button-join-now-slide3"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
+              Learn More
+            </motion.button>
           </div>
         </div>
       )}
