@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Lightbulb, Wrench, Rocket, Users } from "lucide-react";
 import heroImage1 from "@assets/sss_1759573416818.png";
 import heroImage2 from "@assets/Untitled-1-Recoveredss_1759603757060.png";
@@ -85,19 +86,35 @@ export default function HeroSection() {
       {currentSlide === 0 && (
         <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
           <div className="max-w-2xl">
-            <p className="text-white text-sm sm:text-base mb-4 font-medium tracking-wide" data-testid="text-hero-subtitle">
+            <motion.p 
+              className="text-white text-sm sm:text-base mb-4 font-medium tracking-wide" 
+              data-testid="text-hero-subtitle"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               The Best Innovation Training Program
-            </p>
-            <h1 className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-8 leading-tight" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
+            </motion.p>
+            <motion.h1 
+              className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-8 leading-tight" 
+              style={{ fontFamily: 'Georgia, serif' }} 
+              data-testid="text-hero-title"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+            >
               Inventing Today
-            </h1>
-            <button 
+            </motion.h1>
+            <motion.button 
               className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
               onClick={handleJoinNowClick}
               data-testid="button-join-now"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
             >
               Take A Tour
-            </button>
+            </motion.button>
           </div>
         </div>
       )}
@@ -106,20 +123,40 @@ export default function HeroSection() {
       {currentSlide === 1 && (
         <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16 flex items-center justify-end">
           <div className="max-w-2xl">
-            <p className="text-white text-base mb-3 font-normal">
+            <motion.p 
+              className="text-white text-base mb-3 font-normal"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
               Be apart of our history
-            </p>
+            </motion.p>
             <div className="mb-5">
-              <div className="bg-secondary inline-block px-6 py-4">
+              <motion.div 
+                className="bg-secondary inline-block px-6 py-4"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
                 <h1 className="text-white text-5xl sm:text-6xl font-bold leading-none" style={{ fontFamily: 'Georgia, serif' }}>
                   Inventing Today
                 </h1>
-              </div>
+              </motion.div>
             </div>
-            <p className="text-white text-base leading-relaxed mb-6">
+            <motion.p 
+              className="text-white text-base leading-relaxed mb-6"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.6 }}
+            >
               Inventing Today was established by Morris Mbetsa to inspire the next generation of innovators. Throughout our journey, we've helped young minds transform ideas into reality through hands-on learning and mentorship.
-            </p>
-            <div className="flex gap-2">
+            </motion.p>
+            <motion.div 
+              className="flex gap-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
               {[...Array(totalSlides)].map((_, index) => (
                 <div 
                   key={index}
@@ -128,7 +165,7 @@ export default function HeroSection() {
                   }`}
                 />
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       )}
