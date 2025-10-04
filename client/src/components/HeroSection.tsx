@@ -103,8 +103,8 @@ export default function HeroSection() {
 
       {/* Content - Slide 2 */}
       {currentSlide === 1 && (
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16 flex items-center justify-center">
-          <div className="text-center">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16 flex items-center justify-end">
+          <div className="max-w-2xl">
             <p className="text-white text-base mb-3 font-normal">
               Be apart of our history
             </p>
@@ -115,10 +115,10 @@ export default function HeroSection() {
                 </h1>
               </div>
             </div>
-            <p className="text-white text-base leading-relaxed max-w-2xl mx-auto mb-6">
+            <p className="text-white text-base leading-relaxed mb-6">
               Inventing Today was established by Morris Mbetsa to inspire the next generation of innovators. Throughout our journey, we've helped young minds transform ideas into reality through hands-on learning and mentorship.
             </p>
-            <div className="flex justify-center gap-2">
+            <div className="flex gap-2">
               {[...Array(totalSlides)].map((_, index) => (
                 <div 
                   key={index}
