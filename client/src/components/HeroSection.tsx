@@ -7,7 +7,7 @@ export default function HeroSection() {
 
   return (
     <section 
-      className="relative h-screen w-full flex items-center overflow-hidden"
+      className="relative h-screen w-full flex items-center overflow-hidden pt-32"
       style={{
         backgroundImage: `url(${heroImage})`,
         backgroundSize: 'cover',
@@ -17,7 +17,7 @@ export default function HeroSection() {
       data-testid="section-hero"
     >
       {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16 -mt-16">
         <div className="max-w-2xl">
           <h1 className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 leading-tight" data-testid="text-hero-title">
             Inventing Today.
