@@ -7,35 +7,38 @@ export default function HeroSection() {
 
   return (
     <section 
-      className="relative h-screen w-full flex items-center justify-center text-white text-center pt-[70px]"
-      style={{
-        backgroundImage: `url(${heroImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      }}
+      className="relative h-screen w-full flex items-center"
       data-testid="section-hero"
     >
-      {/* Content with brand color overlay */}
-      <div className="relative z-10 px-12 sm:px-16 py-12 rounded-xl max-w-[800px] mx-4" style={{ backgroundColor: 'rgba(56, 66, 155, 0.65)' }}>
-        <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold mb-2 text-white" data-testid="text-hero-title">
-          Inventing Today
-        </h1>
-        <p className="text-3xl sm:text-4xl font-semibold mb-4 text-secondary" data-testid="text-hero-tagline">
-          Think. Make. Launch.
-        </p>
-        <p className="text-xl sm:text-2xl leading-relaxed mb-8 text-white" data-testid="text-hero-subtext">
-          Empowering kids to identify problems, design solutions, build prototypes, 
-          and launch real-world innovations.
-        </p>
-        <button 
-          className="bg-secondary hover:bg-white text-white hover:text-primary font-semibold text-lg px-8 py-4 rounded-full transition-colors duration-300"
-          onClick={handleJoinNowClick}
-          data-testid="button-join-now"
-        >
-          Join Now
-        </button>
+      {/* Left side - Content with dark blue background */}
+      <div className="w-full lg:w-1/2 h-full bg-primary flex items-center justify-center px-12 lg:px-16">
+        <div className="max-w-xl">
+          <p className="text-white text-sm sm:text-base mb-4 font-medium" data-testid="text-hero-subtitle">
+            The Best Innovation Training Program
+          </p>
+          <h1 className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-8" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
+            Inventing Today
+          </h1>
+          <button 
+            className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
+            onClick={handleJoinNowClick}
+            data-testid="button-join-now"
+          >
+            Take A Tour
+          </button>
+        </div>
       </div>
+
+      {/* Right side - Background image */}
+      <div 
+        className="hidden lg:block w-1/2 h-full"
+        style={{
+          backgroundImage: `url(${heroImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      />
     </section>
   );
 }
