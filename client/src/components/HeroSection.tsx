@@ -103,20 +103,22 @@ export default function HeroSection() {
 
       {/* Content - Slide 2 */}
       {currentSlide === 1 && (
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
-          <div className="max-w-3xl text-center mx-auto">
-            <p className="text-white text-sm sm:text-base mb-4 font-medium tracking-wide">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16 flex items-center justify-center">
+          <div className="text-center">
+            <p className="text-white text-base mb-3 font-normal">
               Be apart of our history
             </p>
-            <div className="bg-secondary inline-block px-8 py-6 mb-6">
-              <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
-                Inventing Today
-              </h1>
+            <div className="mb-5">
+              <div className="bg-secondary inline-block px-6 py-4">
+                <h1 className="text-white text-5xl sm:text-6xl font-bold leading-none" style={{ fontFamily: 'Georgia, serif' }}>
+                  Inventing Today
+                </h1>
+              </div>
             </div>
-            <p className="text-white text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+            <p className="text-white text-base leading-relaxed max-w-2xl mx-auto mb-6">
               Inventing Today was established by Morris Mbetsa to inspire the next generation of innovators. Throughout our journey, we've helped young minds transform ideas into reality through hands-on learning and mentorship.
             </p>
-            <div className="mt-6 flex justify-center gap-2">
+            <div className="flex justify-center gap-2">
               {[...Array(totalSlides)].map((_, index) => (
                 <div 
                   key={index}
