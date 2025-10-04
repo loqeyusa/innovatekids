@@ -101,8 +101,8 @@ export default function HeroSection() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.7, delay: 0.4 }}
               >
-                <h1 className="text-white text-5xl sm:text-6xl font-bold leading-none" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
-                  Inventing Today<br />Morris Mbetsa
+                <h1 className="text-white text-4xl sm:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
+                  Inventing Today<br />with Morris Mbetsa
                 </h1>
               </motion.div>
             </div>
