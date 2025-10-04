@@ -16,14 +16,6 @@ export default function HeroSection() {
       }}
       data-testid="section-hero"
     >
-      {/* Diagonal blue overlay */}
-      <div 
-        className="absolute inset-0 bg-primary"
-        style={{
-          clipPath: 'polygon(0 0, 65% 0, 50% 100%, 0 100%)'
-        }}
-      />
-
       {/* Content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
         <div className="max-w-2xl">
