@@ -1,7 +1,10 @@
-import heroImage from "@assets/sss_1759573416818.png";
-import { Lightbulb, Wrench, Rocket, Users } from "lucide-react";
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, Lightbulb, Wrench, Rocket, Users } from "lucide-react";
+import heroImage1 from "@assets/sss_1759573416818.png";
 
 export default function HeroSection() {
+  const [currentSlide, setCurrentSlide] = useState(0);
+
   const handleJoinNowClick = () => {
     document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -29,38 +32,103 @@ export default function HeroSection() {
     }
   ];
 
+  const totalSlides = 2;
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % totalSlides);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
+  };
+
   return (
     <section 
       className="relative h-[500px] lg:h-[550px] w-full flex items-center overflow-visible pb-32"
-      style={{
-        backgroundImage: `url(${heroImage})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
-      }}
       data-testid="section-hero"
     >
+      {/* Background Image */}
+      <div 
+        className="absolute inset-0 transition-opacity duration-500"
+        style={{
+          backgroundImage: `url(${heroImage1})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      />
+
       {/* Dark overlay for better text readability */}
       <div className="absolute inset-0 bg-black/40" />
+
+      {/* Navigation Arrows */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 flex items-center justify-center bg-black/30 hover:bg-black/50 text-white transition-colors"
+        data-testid="button-prev-slide"
+        aria-label="Previous slide"
+      >
+        <ChevronLeft className="w-6 h-6" />
+      </button>
+
+      <button
+        onClick={nextSlide}
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-30 w-12 h-12 flex items-center justify-center bg-black/30 hover:bg-black/50 text-white transition-colors"
+        data-testid="button-next-slide"
+        aria-label="Next slide"
+      >
+        <ChevronRight className="w-6 h-6" />
+      </button>
       
-      {/* Content */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
-        <div className="max-w-2xl">
-          <p className="text-white text-sm sm:text-base mb-4 font-medium tracking-wide" data-testid="text-hero-subtitle">
-            The Best Innovation Training Program
-          </p>
-          <h1 className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-8 leading-tight" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
-            Inventing Today
-          </h1>
-          <button 
-            className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
-            onClick={handleJoinNowClick}
-            data-testid="button-join-now"
-          >
-            Take A Tour
-          </button>
+      {/* Content - Slide 1 */}
+      {currentSlide === 0 && (
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
+          <div className="max-w-2xl">
+            <p className="text-white text-sm sm:text-base mb-4 font-medium tracking-wide" data-testid="text-hero-subtitle">
+              The Best Innovation Training Program
+            </p>
+            <h1 className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-8 leading-tight" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
+              Inventing Today
+            </h1>
+            <button 
+              className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
+              onClick={handleJoinNowClick}
+              data-testid="button-join-now"
+            >
+              Take A Tour
+            </button>
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* Content - Slide 2 */}
+      {currentSlide === 1 && (
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
+          <div className="max-w-3xl text-center mx-auto">
+            <p className="text-white text-sm sm:text-base mb-4 font-medium tracking-wide">
+              Be apart of our history
+            </p>
+            <div className="bg-secondary inline-block px-8 py-6 mb-6">
+              <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
+                Inventing Today
+              </h1>
+            </div>
+            <p className="text-white text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+              Inventing Today was established by Morris Mbetsa to inspire the next generation of innovators. Throughout our journey, we've helped young minds transform ideas into reality through hands-on learning and mentorship.
+            </p>
+            <div className="mt-6 flex justify-center gap-2">
+              {[...Array(totalSlides)].map((_, index) => (
+                <div 
+                  key={index}
+                  className={`h-1 transition-all duration-300 ${
+                    index === currentSlide ? 'w-16 bg-secondary' : 'w-8 bg-white/50'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* White overlay box with 4 steps - positioned at bottom */}
       <div className="absolute bottom-0 left-0 right-0 z-20 transform translate-y-1/2">
