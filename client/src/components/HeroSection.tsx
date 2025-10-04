@@ -183,11 +183,11 @@ export default function HeroSection() {
                   data-testid={`step-${index}`}
                 >
                   <div className="flex-shrink-0">
-                    <step.icon className="w-12 h-12 text-primary" />
+                    <step.icon className="w-12 h-12 text-secondary" strokeWidth={1.5} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-foreground mb-1">{step.title}</h3>
-                    <p className="text-sm text-muted-foreground">{step.subtitle}</p>
+                    <h3 className="text-base font-bold text-primary mb-1">{step.title}</h3>
+                    <p className="text-sm text-primary">{step.subtitle}</p>
                   </div>
                 </div>
               ))}
