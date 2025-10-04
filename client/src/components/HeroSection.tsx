@@ -20,9 +20,7 @@ export default function HeroSection() {
       <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
         <div className="max-w-2xl">
           <h1 className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 leading-tight" data-testid="text-hero-title">
-            Inventing Today.
-            <br />
-            Inspiring Tomorrow.
+            Inventing Today. Inspiring Tomorrow.
           </h1>
           <p className="text-white text-lg sm:text-xl mb-8 leading-relaxed max-w-xl" data-testid="text-hero-description">
             Learn problem-solving, prototyping, and product-launch skills directly from Kenya's leading innovator, Morris Mbetsa, and his team of professionals.
