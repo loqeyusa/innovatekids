@@ -1,11 +1,21 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Clock, MapPin, Facebook, Linkedin, Instagram, Mail } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import logoImage from "@assets/it logo 21_1759458870828.png";
 import logoWhite from "@assets/white _1759543961316.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [currentHash, setCurrentHash] = useState(window.location.hash || "#home");
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setCurrentHash(window.location.hash || "#home");
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
 
   return (
     <header className="w-full bg-background sticky top-0 z-50">
@@ -27,9 +37,7 @@ export default function Header() {
 
             {/* Right - Quick Links and CTA */}
             <div className="flex items-center gap-6">
-              <a href="#about" className="hover:text-white/80 transition-colors">About</a>
-              <a href="#program" className="hover:text-white/80 transition-colors">Program</a>
-              <a href="#contact" className="hover:text-white/80 transition-colors">Contact</a>
+              <a href="#student-portal" className="hover:text-white/80 transition-colors">Student Portal</a>
               <Button 
                 className="bg-secondary hover:bg-secondary/90 text-white font-semibold px-4 py-1 h-auto text-sm"
                 data-testid="button-register-top"
@@ -64,20 +72,55 @@ export default function Header() {
 
             {/* Navigation */}
             <nav className="flex items-center gap-8">
-              <a href="#home" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-home">
+              <a 
+                href="#home" 
+                className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
+                data-testid="link-home"
+              >
                 Home
+                {currentHash === "#home" && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
+                )}
               </a>
-              <a href="#about" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-about">
+              <a 
+                href="#about" 
+                className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
+                data-testid="link-about"
+              >
                 About
+                {currentHash === "#about" && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
+                )}
               </a>
-              <a href="#program" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-program">
+              <a 
+                href="#program" 
+                className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
+                data-testid="link-program"
+              >
                 Program
+                {currentHash === "#program" && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
+                )}
               </a>
-              <a href="#mentors" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mentors">
+              <a 
+                href="#mentors" 
+                className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
+                data-testid="link-mentors"
+              >
                 Mentors
+                {currentHash === "#mentors" && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
+                )}
               </a>
-              <a href="#contact" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-contact">
+              <a 
+                href="#contact" 
+                className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
+                data-testid="link-contact"
+              >
                 Contact
+                {currentHash === "#contact" && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
+                )}
               </a>
             </nav>
 

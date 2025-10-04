@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Lightbulb, Wrench, Rocket, Users } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lightbulb, PenTool, Hammer, Rocket } from "lucide-react";
 import heroImage1 from "@assets/Untitled-1-Recoveredsss_1759615384499.png";
 import heroImage2 from "@assets/Untitled-1-Recoveredss_1759603757060.png";
 import heroImage3 from "@assets/Untitled-1-Recoveredvdcd_1759616361881.png";
@@ -9,11 +9,11 @@ import heroImage4 from "@assets/saeqw_1759620694130.png";
 export default function HeroSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // Auto-rotate slides every 3 seconds
+  // Auto-rotate slides every 4 seconds
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % totalSlides);
-    }, 3000);
+    }, 4000);
 
     return () => clearInterval(interval);
   }, []);
@@ -29,17 +29,17 @@ export default function HeroSection() {
       subtitle: "Think Big"
     },
     {
-      icon: Wrench,
+      icon: PenTool,
       title: "Design Solutions",
       subtitle: "Create Plans"
     },
     {
-      icon: Rocket,
+      icon: Hammer,
       title: "Build Prototypes",
       subtitle: "Make It Real"
     },
     {
-      icon: Users,
+      icon: Rocket,
       title: "Launch Products",
       subtitle: "Share Ideas"
     }
@@ -270,7 +270,7 @@ export default function HeroSection() {
                   data-testid={`step-${index}`}
                 >
                   <div className="flex-shrink-0">
-                    <step.icon className="w-12 h-12 text-secondary" strokeWidth={1.5} />
+                    <step.icon className="w-12 h-12 text-secondary" strokeWidth={1} />
                   </div>
                   <div>
                     <h3 className="text-base font-bold text-primary mb-1">{step.title}</h3>
