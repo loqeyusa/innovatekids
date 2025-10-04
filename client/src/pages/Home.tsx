@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
-import IconFeatures from "@/components/IconFeatures";
 import InnovationProcess from "@/components/InnovationProcess";
 import MentorSection from "@/components/MentorSection";
 import RegistrationSection from "@/components/RegistrationSection";
@@ -21,7 +20,8 @@ export default function Home() {
       {/* Main Content */}
       <main>
         <HeroSection />
-        <IconFeatures />
+        {/* Add spacing for the overlapping hero box */}
+        <div className="pt-32" />
         <InnovationProcess />
         <MentorSection />
         <RegistrationSection />
