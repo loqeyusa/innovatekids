@@ -7,38 +7,36 @@ export default function HeroSection() {
 
   return (
     <section 
-      className="relative h-screen w-full flex items-center"
+      className="relative h-screen w-full flex items-center overflow-hidden"
+      style={{
+        backgroundImage: `url(${heroImage})`,
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+        backgroundRepeat: 'no-repeat'
+      }}
       data-testid="section-hero"
     >
-      {/* Left side - Content with dark blue background */}
-      <div className="w-full lg:w-1/2 h-full bg-primary flex items-center justify-center px-12 lg:px-16">
-        <div className="max-w-xl">
-          <p className="text-white text-sm sm:text-base mb-4 font-medium" data-testid="text-hero-subtitle">
-            The Best Innovation Training Program
-          </p>
-          <h1 className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-8" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
-            Inventing Today
-          </h1>
-          <button 
-            className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
-            onClick={handleJoinNowClick}
-            data-testid="button-join-now"
-          >
-            Take A Tour
-          </button>
-        </div>
-      </div>
-
-      {/* Right side - Background image */}
+      {/* Diagonal blue overlay */}
       <div 
-        className="hidden lg:block w-1/2 h-full"
+        className="absolute inset-0 bg-primary"
         style={{
-          backgroundImage: `url(${heroImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
+          clipPath: 'polygon(0 0, 65% 0, 50% 100%, 0 100%)'
         }}
       />
+
+      {/* Content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-12 lg:px-16">
+        <div className="max-w-2xl">
+          <h1 className="text-white text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 leading-tight" data-testid="text-hero-title">
+            Inventing Today.
+            <br />
+            Inspiring Tomorrow.
+          </h1>
+          <p className="text-white text-lg sm:text-xl mb-8 leading-relaxed max-w-xl" data-testid="text-hero-description">
+            Learn problem-solving, prototyping, and product-launch skills directly from Kenya's leading innovator, Morris Mbetsa, and his team of professionals.
+          </p>
+        </div>
+      </div>
     </section>
   );
 }
