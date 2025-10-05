@@ -126,11 +126,11 @@ export default function RegistrationSection() {
 
                   {/* CTA Button */}
                   <Button 
-                    className="w-full bg-gray-800 hover:bg-gray-900 text-white"
+                    className="w-full bg-secondary hover:bg-secondary/90 text-white"
                     onClick={scrollToContact}
-                    data-testid={`button-learn-more-${program.id}`}
+                    data-testid={`button-register-${program.id}`}
                   >
-                    Learn More
+                    Register Now
                   </Button>
                 </CardContent>
               </Card>
