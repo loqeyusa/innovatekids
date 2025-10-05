@@ -22,9 +22,9 @@ export default function Home() {
       {/* Main Content */}
       <main>
         <HeroSection />
+        <AboutSection />
         <QuickLinks />
         <InnovationProcess />
-        <AboutSection />
         <MentorSection />
         <RegistrationSection />
       </main>
