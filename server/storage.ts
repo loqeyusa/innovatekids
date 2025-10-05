@@ -41,7 +41,13 @@ export class MemStorage implements IStorage {
 
   async createRegistration(insertRegistration: InsertRegistration): Promise<Registration> {
     const id = randomUUID();
-    const registration: Registration = { ...insertRegistration, id };
+    const registration: Registration = { 
+      ...insertRegistration, 
+      id,
+      phone: insertRegistration.phone ?? null,
+      interests: insertRegistration.interests ?? null,
+      experience: insertRegistration.experience ?? null
+    };
     this.registrations.set(id, registration);
     return registration;
   }

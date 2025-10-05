@@ -2,15 +2,18 @@ import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { insertRegistrationSchema, type InsertRegistration } from "@shared/schema";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { useEffect } from "react";
 
 const programs = [
   { id: "young-innovators", name: "Young Innovators", ageRange: "8-12 years" },
@@ -18,28 +21,16 @@ const programs = [
   { id: "future-leaders", name: "Future Leaders", ageRange: "17-18 years" }
 ];
 
-const registrationSchema = z.object({
-  program: z.string().min(1, "Please select a program"),
-  parentName: z.string().min(2, "Parent name is required"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().optional(),
-  childName: z.string().min(2, "Child's name is required"),
-  childAge: z.string().min(1, "Child's age is required"),
-  interests: z.string().optional(),
-  experience: z.string().optional()
-});
-
-type RegistrationFormData = z.infer<typeof registrationSchema>;
-
 export default function Register() {
-  const [, setLocation] = useLocation();
+  const [location, setLocation] = useLocation();
+  const { toast } = useToast();
   
-  // Get program from URL query parameter
-  const urlParams = new URLSearchParams(window.location.search);
+  // Get program from URL query parameter using wouter's location
+  const urlParams = new URLSearchParams(location.split('?')[1] || '');
   const programFromUrl = urlParams.get('program') || '';
 
-  const form = useForm<RegistrationFormData>({
-    resolver: zodResolver(registrationSchema),
+  const form = useForm<InsertRegistration>({
+    resolver: zodResolver(insertRegistrationSchema),
     defaultValues: {
       program: programFromUrl,
       parentName: "",
@@ -52,11 +43,45 @@ export default function Register() {
     }
   });
 
-  const onSubmit = (data: RegistrationFormData) => {
-    console.log('Registration submitted:', data);
-    // TODO: Send data to backend API
-    alert('Registration submitted successfully! We will contact you shortly.');
-    setLocation('/');
+  // Update program field when URL changes
+  useEffect(() => {
+    if (programFromUrl && form.getValues().program !== programFromUrl) {
+      form.setValue('program', programFromUrl);
+    }
+  }, [programFromUrl, form]);
+
+  const mutation = useMutation({
+    mutationFn: async (data: InsertRegistration) => {
+      const res = await apiRequest('POST', '/api/registrations', data);
+      return await res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/registrations'] });
+      toast({
+        title: "Registration Successful!",
+        description: "Thank you for registering. We will contact you shortly.",
+      });
+      setLocation('/');
+    },
+    onError: (error) => {
+      console.error('Registration error:', error);
+      toast({
+        variant: "destructive",
+        title: "Registration Failed",
+        description: "There was an error submitting your registration. Please try again.",
+      });
+    }
+  });
+
+  const onSubmit = (data: InsertRegistration) => {
+    // Convert empty strings to undefined for optional fields
+    const cleanedData: InsertRegistration = {
+      ...data,
+      phone: data.phone || undefined,
+      interests: data.interests || undefined,
+      experience: data.experience || undefined
+    };
+    mutation.mutate(cleanedData);
   };
 
   const handleBack = () => {
@@ -177,7 +202,8 @@ export default function Register() {
                           <Input 
                             type="tel"
                             placeholder="+1 (555) 123-4567" 
-                            {...field} 
+                            {...field}
+                            value={field.value || ""}
                             data-testid="input-phone"
                           />
                         </FormControl>
@@ -245,7 +271,8 @@ export default function Register() {
                         <FormControl>
                           <Textarea 
                             placeholder="What does your child enjoy? (e.g., building, coding, art, science...)" 
-                            {...field} 
+                            {...field}
+                            value={field.value || ""}
                             data-testid="textarea-interests"
                           />
                         </FormControl>
@@ -263,7 +290,8 @@ export default function Register() {
                         <FormControl>
                           <Textarea 
                             placeholder="Any previous experience with technology, programming, or building projects?" 
-                            {...field} 
+                            {...field}
+                            value={field.value || ""}
                             data-testid="textarea-experience"
                           />
                         </FormControl>
@@ -279,9 +307,10 @@ export default function Register() {
                     type="submit" 
                     size="lg"
                     className="bg-secondary hover:bg-secondary/90 text-white px-12"
+                    disabled={mutation.isPending}
                     data-testid="button-submit-registration"
                   >
-                    Submit Registration
+                    {mutation.isPending ? "Submitting..." : "Submit Registration"}
                   </Button>
                 </div>
               </form>
