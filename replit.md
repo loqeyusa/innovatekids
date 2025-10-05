@@ -32,13 +32,22 @@ The application uses a custom design system documented in `design_guidelines.md`
 
 **Component Structure:**
 - Page components in `client/src/pages/` (Home, NotFound)
-- Reusable components in `client/src/components/` (Header, Footer, HeroSection, etc.)
+- Reusable components in `client/src/components/`:
+  - **Header**: Clean mobile-first navigation with simplified logo display and hamburger menu
+  - **HeroSection**: Carousel-based hero with centered text overlay optimized for mobile
+  - **QuickLinks**: Icon-based quick navigation section (new component added Oct 2025)
+  - **InnovationProcess**: 4-step methodology visualization
+  - **MentorSection**: Global mentor showcase
+  - **RegistrationSection**: Multi-tier program registration
+  - **Footer**: Comprehensive footer with newsletter subscription
 - UI primitives in `client/src/components/ui/` (shadcn/ui components)
 - Theme management through ThemeProvider component
 
 **Key Features:**
-- Responsive design with mobile-first approach
-- Hero section with image carousel (4-second auto-rotation)
+- **Mobile-first responsive design** inspired by clean university layouts
+- **Clean mobile header** with simplified logo and hamburger menu navigation
+- **Hero section** with image carousel (4-second auto-rotation) and centered text overlay on mobile
+- **Quick navigation links** with icon-based sections (Innovation Process, Programs, Mentors, Get Started)
 - Innovation process visualization with 4-step methodology
 - Global mentor showcase with profiles and specializations
 - Multi-tier registration system (Young Innovators 8-12, Teen Builders 13-16, Future Leaders 17-18)
