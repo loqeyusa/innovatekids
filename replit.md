@@ -55,6 +55,7 @@ The application uses a custom design system documented in `design_guidelines.md`
 - **Registration flow** with two-page system:
   - Pricing tier cards (Young Innovators 8-12, Teen Builders 13-16, Future Leaders 17-18) with orange "Register Now" buttons
   - Dedicated registration page with pre-filled program selection
+  - **Multi-child registration** support with add/remove functionality using React Hook Form's useFieldArray
   - Form validation using React Hook Form and Zod
   - TanStack mutation for API submission
   - Toast notifications for success/error feedback
@@ -108,9 +109,10 @@ The application uses an interface-based storage abstraction (`IStorage`) that cu
 
 **Current Schema:**
 - **users table:** id (UUID), username (unique), password
-- **registrations table:** id (UUID), program, parentName, email, phone (optional), childName, childAge, interests (optional), experience (optional)
+- **registrations table:** id (UUID), program, parentName, email, phone (optional), children (JSONB array of: name, age, interests (optional), experience (optional))
 - Zod validation schemas using drizzle-zod integration
 - Type-safe insertions with TypeScript inference
+- Child type defined separately for reusable validation across the schema
 
 **Note:** The application is configured for PostgreSQL but currently uses in-memory storage. Database integration is ready but not yet implemented in the storage layer.
 
