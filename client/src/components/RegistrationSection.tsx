@@ -1,290 +1,155 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle, Clock, Users, Calendar } from "lucide-react";
-import { useState } from "react";
+import { Check, Lightbulb, Rocket, Building } from "lucide-react";
 
 const programs = [
   {
     id: "young-innovators",
-    name: "Young Innovators",
-    ageRange: "8-12 years",
-    duration: "3 months",
-    schedule: "Weekends",
-    price: "$299",
-    features: ["Basic problem-solving", "Simple prototyping", "Team collaboration", "Parent workshops"]
+    name: "YOUNG INNOVATORS",
+    subtitle: "Ages 8-12 years",
+    price: "299",
+    period: "3 months",
+    icon: Lightbulb,
+    features: [
+      "Basic problem-solving skills",
+      "Simple prototyping projects",
+      "Team collaboration activities",
+      "Parent progress workshops"
+    ],
+    highlighted: false
   },
   {
     id: "teen-builders",
-    name: "Teen Builders",
-    ageRange: "13-16 years",
-    duration: "6 months",
-    schedule: "After school",
-    price: "$499",
-    features: ["Advanced prototyping", "Business fundamentals", "Mentor pairing", "Demo day presentation"]
+    name: "TEEN BUILDERS",
+    subtitle: "Ages 13-16 years",
+    price: "499",
+    period: "6 months",
+    icon: Rocket,
+    features: [
+      "Advanced prototyping techniques",
+      "Business fundamentals training",
+      "One-on-one mentor pairing",
+      "Demo day presentation"
+    ],
+    highlighted: true
   },
   {
     id: "future-leaders",
-    name: "Future Leaders",
-    ageRange: "17-18 years",
-    duration: "12 months",
-    schedule: "Flexible",
-    price: "$799",
-    features: ["Real-world projects", "Startup incubation", "Industry connections", "College prep support"]
+    name: "FUTURE LEADERS",
+    subtitle: "Ages 17-18 years",
+    price: "799",
+    period: "12 months",
+    icon: Building,
+    features: [
+      "Real-world project experience",
+      "Startup incubation support",
+      "Industry connections & networking",
+      "College preparation support"
+    ],
+    highlighted: false
   }
 ];
 
 export default function RegistrationSection() {
-  const [selectedProgram, setSelectedProgram] = useState("");
-  const [formData, setFormData] = useState({
-    parentName: "",
-    email: "",
-    phone: "",
-    childName: "",
-    childAge: "",
-    interests: "",
-    experience: ""
-  });
-
-  const handleInputChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-    console.log(`${field} updated:`, value);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Registration submitted:', { ...formData, program: selectedProgram });
-    // todo: remove mock functionality - replace with actual registration API call
-    alert('Registration submitted! You will receive a confirmation email shortly.');
-  };
-
-  const handleProgramSelect = (programId: string) => {
-    setSelectedProgram(programId);
-    console.log('Program selected:', programId);
+  const scrollToContact = () => {
+    console.log('Learn more clicked');
   };
 
   return (
-    <section className="py-20 bg-background relative overflow-hidden" id="registration">
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 left-0 w-48 h-48 bg-secondary/10 rounded-full blur-2xl animate-pulse delay-1000"></div>
+    <section className="py-16 bg-background" id="registration">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
-          <Badge className="mb-4" data-testid="badge-registration">Get Started</Badge>
-          <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-registration-title">
-            Register Your Child Today
+        <div className="text-center mb-12">
+          <Badge className="mb-4 bg-primary text-white" data-testid="badge-registration">Choose Your Program</Badge>
+          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-registration-title">
+            Programs for Every Age
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-registration-description">
-            Choose the perfect program for your child's age and interests. All programs include global mentor access 
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-registration-description">
+            Choose the perfect program for your child's age and interests. All programs include mentor access 
             and hands-on project experience.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Program Selection */}
-          <div className="lg:col-span-2">
-            <h3 className="text-2xl font-bold text-foreground mb-6" data-testid="text-programs-title">
-              Choose a Program
-            </h3>
-            <div className="space-y-4 mb-8">
-              {programs.map((program) => (
-                <Card 
-                  key={program.id}
-                  className={`cursor-pointer transition-all duration-300 hover-elevate border-2 shadow-xl ${
-                    selectedProgram === program.id 
-                      ? 'ring-4 ring-primary/50 border-primary shadow-2xl bg-primary/5' 
-                      : 'border-transparent hover:border-primary/30'
-                  }`}
-                  onClick={() => handleProgramSelect(program.id)}
-                  data-testid={`card-program-${program.id}`}
-                >
-                  <CardContent className="p-6">
-                    <div className="flex justify-between items-start mb-4 relative">
-                      {selectedProgram === program.id && (
-                        <div className="absolute -top-2 -right-2 w-8 h-8 bg-secondary rounded-full flex items-center justify-center animate-bounce">
-                          <CheckCircle className="h-5 w-5 text-white" />
-                        </div>
-                      )}
-                      <div>
-                        <h4 className="text-lg font-bold text-foreground mb-1" data-testid={`text-program-name-${program.id}`}>
-                          {program.name}
-                        </h4>
-                        <p className="text-muted-foreground" data-testid={`text-program-age-${program.id}`}>
-                          {program.ageRange}
-                        </p>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-2xl font-bold text-primary" data-testid={`text-program-price-${program.id}`}>
-                          {program.price}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-4 mb-4 text-sm text-muted-foreground">
-                      <div className="flex items-center">
-                        <Clock className="h-4 w-4 mr-1" />
-                        <span data-testid={`text-program-duration-${program.id}`}>{program.duration}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <Calendar className="h-4 w-4 mr-1" />
-                        <span data-testid={`text-program-schedule-${program.id}`}>{program.schedule}</span>
-                      </div>
-                      <div className="flex items-center">
-                        <Users className="h-4 w-4 mr-1" />
-                        <span>Small groups</span>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2">
-                      {program.features.map((feature, index) => (
-                        <Badge 
-                          key={index} 
-                          className={`text-xs text-white border-0 ${
-                            index % 2 === 0 ? 'bg-primary' : 'bg-secondary'
-                          }`}
-                        >
-                          {feature}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-
-          {/* Registration Form */}
-          <div>
-            <Card className="border-2 border-primary/20 shadow-2xl">
-              <CardHeader className="bg-primary/5 rounded-t-lg">
-                <CardTitle className="text-center text-primary" data-testid="text-form-title">
-                  Registration Form
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {/* Parent Information */}
-                  <div>
-                    <Label htmlFor="parentName">Parent/Guardian Name *</Label>
-                    <Input
-                      id="parentName"
-                      value={formData.parentName}
-                      onChange={(e) => handleInputChange('parentName', e.target.value)}
-                      required
-                      data-testid="input-parent-name"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="email">Email *</Label>
-                    <Input
-                      id="email"
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => handleInputChange('email', e.target.value)}
-                      required
-                      data-testid="input-email"
-                    />
-                  </div>
-
-                  <div>
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input
-                      id="phone"
-                      type="tel"
-                      value={formData.phone}
-                      onChange={(e) => handleInputChange('phone', e.target.value)}
-                      data-testid="input-phone"
-                    />
-                  </div>
-
-                  {/* Child Information */}
-                  <div className="border-t pt-4">
-                    <h4 className="font-semibold mb-3" data-testid="text-child-info">Child Information</h4>
-                    
-                    <div>
-                      <Label htmlFor="childName">Child's Name *</Label>
-                      <Input
-                        id="childName"
-                        value={formData.childName}
-                        onChange={(e) => handleInputChange('childName', e.target.value)}
-                        required
-                        data-testid="input-child-name"
-                      />
-                    </div>
-
-                    <div>
-                      <Label htmlFor="childAge">Child's Age *</Label>
-                      <Select onValueChange={(value) => handleInputChange('childAge', value)}>
-                        <SelectTrigger data-testid="select-child-age">
-                          <SelectValue placeholder="Select age" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {Array.from({ length: 11 }, (_, i) => i + 8).map((age) => (
-                            <SelectItem key={age} value={age.toString()}>
-                              {age} years old
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    <div>
-                      <Label htmlFor="interests">Interests & Hobbies</Label>
-                      <Textarea
-                        id="interests"
-                        placeholder="What does your child enjoy? (e.g., building, coding, art, science...)"
-                        value={formData.interests}
-                        onChange={(e) => handleInputChange('interests', e.target.value)}
-                        data-testid="textarea-interests"
-                      />
-                    </div>
-
-                    <div>
-                      <Label htmlFor="experience">Previous Experience</Label>
-                      <Textarea
-                        id="experience"
-                        placeholder="Any previous experience with technology, programming, or building projects?"
-                        value={formData.experience}
-                        onChange={(e) => handleInputChange('experience', e.target.value)}
-                        data-testid="textarea-experience"
-                      />
+        {/* Pricing Tiers */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          {programs.map((program) => {
+            const Icon = program.icon;
+            return (
+              <Card 
+                key={program.id}
+                className={`overflow-hidden transition-all duration-300 ${
+                  program.highlighted 
+                    ? 'shadow-2xl scale-105 md:scale-110 z-10' 
+                    : 'shadow-lg hover-elevate'
+                }`}
+                data-testid={`card-program-${program.id}`}
+              >
+                {/* Header with icon and title */}
+                <div className={`p-6 text-center ${
+                  program.highlighted 
+                    ? 'bg-green-500 text-white' 
+                    : 'bg-gray-800 text-gray-300'
+                }`}>
+                  <div className="flex justify-center mb-3">
+                    <div className={`w-16 h-16 rounded-lg flex items-center justify-center ${
+                      program.highlighted ? 'bg-white/20' : 'bg-white/10'
+                    }`}>
+                      <Icon className="h-8 w-8 text-white" />
                     </div>
                   </div>
+                  <h3 className="text-sm font-bold uppercase tracking-wide mb-1" data-testid={`text-program-name-${program.id}`}>
+                    {program.name}
+                  </h3>
+                  <p className="text-xs opacity-90" data-testid={`text-program-subtitle-${program.id}`}>
+                    {program.subtitle}
+                  </p>
+                </div>
 
+                <CardContent className="p-6 bg-card">
+                  {/* Price */}
+                  <div className="text-center mb-6">
+                    <div className="flex items-start justify-center">
+                      <span className="text-2xl font-bold text-foreground">$</span>
+                      <span className="text-5xl font-bold text-foreground" data-testid={`text-program-price-${program.id}`}>
+                        {program.price}
+                      </span>
+                    </div>
+                    <p className="text-sm text-muted-foreground mt-1" data-testid={`text-program-period-${program.id}`}>
+                      / {program.period}
+                    </p>
+                  </div>
+
+                  {/* Features */}
+                  <ul className="space-y-3 mb-6">
+                    {program.features.map((feature, index) => (
+                      <li 
+                        key={index} 
+                        className="flex items-start text-sm text-muted-foreground"
+                        data-testid={`text-feature-${program.id}-${index}`}
+                      >
+                        <Check className="h-4 w-4 text-green-500 mr-2 mt-0.5 flex-shrink-0" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA Button */}
                   <Button 
-                    type="submit" 
-                    className="w-full"
-                    disabled={!selectedProgram || !formData.parentName || !formData.email || !formData.childName || !formData.childAge}
-                    data-testid="button-submit-registration"
+                    className={`w-full ${
+                      program.highlighted 
+                        ? 'bg-green-500 hover:bg-green-600 text-white' 
+                        : 'bg-gray-800 hover:bg-gray-900 text-white'
+                    }`}
+                    onClick={scrollToContact}
+                    data-testid={`button-learn-more-${program.id}`}
                   >
-                    Register Now
+                    Learn More
                   </Button>
-                </form>
-              </CardContent>
-            </Card>
-
-            {/* Contact Info */}
-            <Card className="mt-6">
-              <CardContent className="p-4">
-                <h4 className="font-semibold mb-2" data-testid="text-questions">Questions?</h4>
-                <p className="text-sm text-muted-foreground mb-2">
-                  Contact our admissions team
-                </p>
-                <p className="text-sm" data-testid="text-contact-email">
-                  admissions@morrismbetsa.academy
-                </p>
-                <p className="text-sm" data-testid="text-contact-phone">
-                  +1 (555) 123-4567
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>
