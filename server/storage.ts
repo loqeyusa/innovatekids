@@ -47,10 +47,7 @@ export class MemStorage implements IStorage {
       parentName: insertRegistration.parentName,
       email: insertRegistration.email,
       phone: insertRegistration.phone ?? null,
-      childName: insertRegistration.childName,
-      childAge: insertRegistration.childAge,
-      interests: insertRegistration.interests ?? null,
-      experience: insertRegistration.experience ?? null
+      children: insertRegistration.children
     };
     this.registrations.set(id, registration);
     return registration;
