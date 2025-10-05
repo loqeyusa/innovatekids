@@ -94,7 +94,7 @@ export default function MentorSection() {
               data-testid={`card-mentor-${mentor.id}`}
             >
               <CardContent className="p-0">
-                {/* Photo with rating badge */}
+                {/* Photo */}
                 <div className="relative">
                   <img 
                     src={mentor.image} 
@@ -102,12 +102,6 @@ export default function MentorSection() {
                     className="w-full h-56 object-cover"
                     data-testid={`img-mentor-${mentor.id}`}
                   />
-                  <div className="absolute top-3 right-3">
-                    <Badge className="bg-red-500 text-white border-0 shadow-lg">
-                      <Star className="h-3 w-3 mr-1 fill-current" />
-                      {mentor.rating}
-                    </Badge>
-                  </div>
                 </div>
 
                 <div className="p-6">
