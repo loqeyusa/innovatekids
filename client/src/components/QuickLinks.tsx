@@ -1,29 +1,29 @@
-import { Lightbulb, Users, GraduationCap, Rocket } from "lucide-react";
+import { Target, Brain, Wrench, Rocket } from "lucide-react";
 
 const quickLinks = [
   {
-    icon: Lightbulb,
-    title: "Innovation Process",
-    subtitle: "4-Step Methodology",
+    icon: Target,
+    title: "PROBLEM",
+    subtitle: "Identify Real-World Issues",
     href: "#program"
   },
   {
-    icon: GraduationCap,
-    title: "Programs",
-    subtitle: "Age-Based Learning",
-    href: "#registration"
+    icon: Brain,
+    title: "THINK",
+    subtitle: "Design Creative Solutions",
+    href: "#program"
   },
   {
-    icon: Users,
-    title: "Mentors",
-    subtitle: "World-Class Engineers",
-    href: "#mentors"
+    icon: Wrench,
+    title: "MAKE",
+    subtitle: "Build Functional Prototypes",
+    href: "#program"
   },
   {
     icon: Rocket,
-    title: "Get Started",
-    subtitle: "Register Today",
-    href: "#registration"
+    title: "LAUNCH",
+    subtitle: "Package for Market",
+    href: "#program"
   }
 ];
 
@@ -41,11 +41,11 @@ export default function QuickLinks() {
             >
               <div className="flex-shrink-0">
                 <div className="w-12 h-12 flex items-center justify-center">
-                  <link.icon className="w-10 h-10 text-muted-foreground" strokeWidth={1.5} />
+                  <link.icon className="w-10 h-10 text-secondary" strokeWidth={1.5} />
                 </div>
               </div>
               <div>
-                <h3 className="text-base font-bold text-foreground mb-0.5" data-testid={`quicklink-title-${index}`}>
+                <h3 className="text-base font-bold text-primary mb-0.5" data-testid={`quicklink-title-${index}`}>
                   {link.title}
                 </h3>
                 <p className="text-sm text-muted-foreground" data-testid={`quicklink-subtitle-${index}`}>
