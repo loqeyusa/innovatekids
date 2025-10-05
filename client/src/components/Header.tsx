@@ -1,14 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Clock, MapPin, Facebook, Linkedin, Instagram, Mail } from "lucide-react";
 import { useState, useEffect } from "react";
-import { Link, useLocation } from "wouter";
 import logoImage from "@assets/it logo 21_1759458870828.png";
 import logoWhite from "@assets/white _1759543961316.png";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentHash, setCurrentHash] = useState(window.location.hash || "#home");
-  const [location] = useLocation();
 
   useEffect(() => {
     const handleHashChange = () => {

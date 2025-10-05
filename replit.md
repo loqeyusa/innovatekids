@@ -37,6 +37,7 @@ The application uses a custom design system documented in `design_guidelines.md`
   - **HeroSection**: Carousel-based hero with centered text overlay optimized for mobile
   - **QuickLinks**: Icon-based quick navigation section (new component added Oct 2025)
   - **InnovationProcess**: 4-step methodology visualization
+  - **AboutSection**: Kingston University-inspired about section with split hero, program description, and features grid (integrated into home page Oct 2025)
   - **MentorSection**: Global mentor showcase
   - **RegistrationSection**: Multi-tier program registration
   - **Footer**: Comprehensive footer with newsletter subscription
@@ -48,11 +49,13 @@ The application uses a custom design system documented in `design_guidelines.md`
 - **Clean mobile header** with simplified logo and hamburger menu navigation
 - **Hero section** with image carousel (4-second auto-rotation) and centered text overlay on mobile
 - **Quick navigation links** with icon-based sections (Innovation Process, Programs, Mentors, Get Started)
-- Innovation process visualization with 4-step methodology
-- Global mentor showcase with profiles and specializations
-- Multi-tier registration system (Young Innovators 8-12, Teen Builders 13-16, Future Leaders 17-18)
+- **Innovation process** visualization with 4-step methodology
+- **About section** with Kingston University-inspired layout (split hero, program description, features grid) positioned after innovation process
+- **Global mentor showcase** with profiles and specializations
+- **Multi-tier registration system** (Young Innovators 8-12, Teen Builders 13-16, Future Leaders 17-18)
 - Newsletter subscription functionality
 - Social media integration
+- Hash-based navigation for smooth scrolling between sections
 
 ### Backend Architecture
 
