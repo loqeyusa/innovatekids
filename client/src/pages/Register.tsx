@@ -5,8 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft } from "lucide-react";
-import { useForm } from "react-hook-form";
+import { ArrowLeft, Plus, Trash2 } from "lucide-react";
+import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { insertRegistrationSchema, type InsertRegistration } from "@shared/schema";
@@ -25,7 +25,6 @@ export default function Register() {
   const [location, setLocation] = useLocation();
   const { toast } = useToast();
   
-  // Get program from URL query parameter using wouter's location
   const urlParams = new URLSearchParams(location.split('?')[1] || '');
   const programFromUrl = urlParams.get('program') || '';
 
@@ -36,14 +35,15 @@ export default function Register() {
       parentName: "",
       email: "",
       phone: "",
-      childName: "",
-      childAge: "",
-      interests: "",
-      experience: ""
+      children: [{ name: "", age: "", interests: "", experience: "" }]
     }
   });
 
-  // Update program field when URL changes
+  const { fields, append, remove } = useFieldArray({
+    control: form.control,
+    name: "children"
+  });
+
   useEffect(() => {
     if (programFromUrl && form.getValues().program !== programFromUrl) {
       form.setValue('program', programFromUrl);
@@ -74,12 +74,15 @@ export default function Register() {
   });
 
   const onSubmit = (data: InsertRegistration) => {
-    // Convert empty strings to undefined for optional fields
     const cleanedData: InsertRegistration = {
       ...data,
       phone: data.phone || undefined,
-      interests: data.interests || undefined,
-      experience: data.experience || undefined
+      children: data.children.map(child => ({
+        name: child.name,
+        age: child.age,
+        interests: child.interests || undefined,
+        experience: child.experience || undefined
+      }))
     };
     mutation.mutate(cleanedData);
   };
@@ -91,7 +94,6 @@ export default function Register() {
   return (
     <div className="min-h-screen bg-background py-12">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Back Button */}
         <Button 
           variant="ghost" 
           onClick={handleBack}
@@ -102,7 +104,6 @@ export default function Register() {
           Back to Home
         </Button>
 
-        {/* Header */}
         <div className="text-center mb-8">
           <Badge className="mb-4 bg-primary text-white" data-testid="badge-register">Register</Badge>
           <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-register-title">
@@ -113,7 +114,6 @@ export default function Register() {
           </p>
         </div>
 
-        {/* Registration Form */}
         <Card className="shadow-xl">
           <CardHeader className="bg-primary/5">
             <CardTitle className="text-center text-primary" data-testid="text-form-title">
@@ -123,7 +123,6 @@ export default function Register() {
           <CardContent className="p-6">
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                {/* Program Selection */}
                 <FormField
                   control={form.control}
                   name="program"
@@ -149,7 +148,6 @@ export default function Register() {
                   )}
                 />
 
-                {/* Parent Information */}
                 <div className="border-t pt-6">
                   <h3 className="text-lg font-semibold mb-4" data-testid="text-parent-info">Parent/Guardian Information</h3>
                   
@@ -213,95 +211,128 @@ export default function Register() {
                   />
                 </div>
 
-                {/* Child Information */}
                 <div className="border-t pt-6">
-                  <h3 className="text-lg font-semibold mb-4" data-testid="text-child-info">Child Information</h3>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <FormField
-                      control={form.control}
-                      name="childName"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Child's Name *</FormLabel>
-                          <FormControl>
-                            <Input 
-                              placeholder="Enter child's name" 
-                              {...field} 
-                              data-testid="input-child-name"
-                            />
-                          </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="childAge"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>Child's Age *</FormLabel>
-                          <Select onValueChange={field.onChange} value={field.value}>
-                            <FormControl>
-                              <SelectTrigger data-testid="select-child-age">
-                                <SelectValue placeholder="Select age" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              {Array.from({ length: 11 }, (_, i) => i + 8).map((age) => (
-                                <SelectItem key={age} value={age.toString()}>
-                                  {age} years old
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold" data-testid="text-children-info">
+                      Children Information
+                    </h3>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => append({ name: "", age: "", interests: "", experience: "" })}
+                      data-testid="button-add-child"
+                    >
+                      <Plus className="h-4 w-4 mr-2" />
+                      Add Another Child
+                    </Button>
                   </div>
 
-                  <FormField
-                    control={form.control}
-                    name="interests"
-                    render={({ field }) => (
-                      <FormItem className="mt-4">
-                        <FormLabel>Interests & Hobbies</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="What does your child enjoy? (e.g., building, coding, art, science...)" 
-                            {...field}
-                            value={field.value || ""}
-                            data-testid="textarea-interests"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                  {fields.map((field, index) => (
+                    <div key={field.id} className="mb-6 p-4 border rounded-md bg-muted/20">
+                      <div className="flex items-center justify-between mb-4">
+                        <h4 className="font-medium" data-testid={`text-child-${index}`}>
+                          Child {index + 1}
+                        </h4>
+                        {fields.length > 1 && (
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => remove(index)}
+                            data-testid={`button-remove-child-${index}`}
+                          >
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        )}
+                      </div>
 
-                  <FormField
-                    control={form.control}
-                    name="experience"
-                    render={({ field }) => (
-                      <FormItem className="mt-4">
-                        <FormLabel>Previous Experience</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            placeholder="Any previous experience with technology, programming, or building projects?" 
-                            {...field}
-                            value={field.value || ""}
-                            data-testid="textarea-experience"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <FormField
+                          control={form.control}
+                          name={`children.${index}.name`}
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Child's Name *</FormLabel>
+                              <FormControl>
+                                <Input 
+                                  placeholder="Enter child's name" 
+                                  {...field} 
+                                  data-testid={`input-child-name-${index}`}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                        <FormField
+                          control={form.control}
+                          name={`children.${index}.age`}
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Child's Age *</FormLabel>
+                              <Select onValueChange={field.onChange} value={field.value}>
+                                <FormControl>
+                                  <SelectTrigger data-testid={`select-child-age-${index}`}>
+                                    <SelectValue placeholder="Select age" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  {Array.from({ length: 11 }, (_, i) => i + 8).map((age) => (
+                                    <SelectItem key={age} value={age.toString()}>
+                                      {age} years old
+                                    </SelectItem>
+                                  ))}
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      </div>
+
+                      <FormField
+                        control={form.control}
+                        name={`children.${index}.interests`}
+                        render={({ field }) => (
+                          <FormItem className="mt-4">
+                            <FormLabel>Interests & Hobbies</FormLabel>
+                            <FormControl>
+                              <Textarea 
+                                placeholder="What does your child enjoy? (e.g., building, coding, art, science...)" 
+                                {...field}
+                                value={field.value || ""}
+                                data-testid={`textarea-interests-${index}`}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name={`children.${index}.experience`}
+                        render={({ field }) => (
+                          <FormItem className="mt-4">
+                            <FormLabel>Previous Experience</FormLabel>
+                            <FormControl>
+                              <Textarea 
+                                placeholder="Any previous experience with technology, programming, or building projects?" 
+                                {...field}
+                                value={field.value || ""}
+                                data-testid={`textarea-experience-${index}`}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                    </div>
+                  ))}
                 </div>
 
-                {/* Submit Button */}
                 <div className="flex justify-center pt-4">
                   <Button 
                     type="submit" 
@@ -318,7 +349,6 @@ export default function Register() {
           </CardContent>
         </Card>
 
-        {/* Contact Info */}
         <Card className="mt-6">
           <CardContent className="p-6 text-center">
             <h4 className="font-semibold mb-2" data-testid="text-questions">Questions?</h4>
