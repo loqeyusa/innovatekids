@@ -72,18 +72,18 @@ export default function Header() {
                     variant="outline"
                     size="sm"
                     className="font-semibold text-white"
-                    data-testid="button-restore-student-portal"
+                    data-testid="button-student-portal"
                   >
-                    Restore Student Portal
+                    Student Portal
                   </Button>
                   <Button 
                     onClick={() => window.location.href = "/mentor"}
                     variant="outline"
                     size="sm"
                     className="font-semibold text-white"
-                    data-testid="button-mentor-portal"
+                    data-testid="button-login"
                   >
-                    Mentor Portal
+                    Log In
                   </Button>
                   <Button 
                     onClick={() => setLocation("/register")}
