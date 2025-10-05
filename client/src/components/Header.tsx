@@ -154,25 +154,32 @@ export default function Header() {
           </div>
 
           {/* Mobile Navigation */}
-          <div className="md:hidden flex items-center justify-between h-16 bg-primary">
-            <div className="px-4">
-              <img 
-                src={logoWhite} 
-                alt="Inventing Today with Morris Mbetsa" 
-                className="h-[46px] w-auto"
-                data-testid="img-logo-mobile"
-              />
+          <div className="md:hidden bg-primary">
+            <div className="flex items-center justify-between h-16 px-4">
+              <div className="flex items-center gap-3">
+                <img 
+                  src={logoWhite} 
+                  alt="Inventing Today with Morris Mbetsa" 
+                  className="h-[46px] w-auto"
+                  data-testid="img-logo-mobile"
+                />
+                <div className="text-white">
+                  <div className="text-xs font-semibold">Think.</div>
+                  <div className="text-xs font-semibold">Make.</div>
+                  <div className="text-xs font-semibold">Launch.</div>
+                </div>
+              </div>
+              
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="text-white hover:bg-white/20"
+                data-testid="button-mobile-menu"
+              >
+                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </Button>
             </div>
-            
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="text-white hover:bg-white/20 mr-4"
-              data-testid="button-mobile-menu"
-            >
-              {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </Button>
           </div>
 
           {/* Mobile Menu */}
