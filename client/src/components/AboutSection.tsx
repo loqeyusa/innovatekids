@@ -110,10 +110,10 @@ export default function AboutSection() {
             <div className="lg:col-span-2 space-y-6">
               <p className="text-lg text-white leading-relaxed" data-testid="text-about-intro">
                 We are one of the leading innovation training programs in the world, empowering over 500 young minds aged 8-18, 
-                with students from across different countries participating in the Morris Mbetsa Innovation Training Program.
+                with students from across different countries participating in Inventing Today.
               </p>
               <p className="text-white/90 leading-relaxed" data-testid="text-about-mission">
-                The Morris Mbetsa Innovation Training Program was established by Morris Mbetsa to empower young innovators and it is 
+                Inventing Today was established by Morris Mbetsa to empower young innovators and it is 
                 recognized globally. Throughout our great history, we have offered students access to hands-on learning experiences 
                 that develop both technical skills and entrepreneurial mindsets. As a world leader in youth innovation education, 
                 the program has pioneered change in the sector.
@@ -138,22 +138,22 @@ export default function AboutSection() {
               {
                 icon: Target,
                 title: "Problem Identification",
-                description: "Morris Mbetsa Innovation Training was established to teach young innovators how to identify real-world problems and it is recognized globally for this approach."
+                description: "Learn to identify real-world challenges and opportunities where innovation can make a meaningful impact in communities and industries."
               },
               {
                 icon: Brain,
                 title: "Creative Thinking",
-                description: "Morris Mbetsa Innovation Training was established to teach young innovators how to design creative solutions and it is recognized globally for this methodology."
+                description: "Develop design thinking skills to brainstorm creative solutions and approach problems from multiple perspectives."
               },
               {
                 icon: Wrench,
                 title: "Hands-on Building",
-                description: "Morris Mbetsa Innovation Training was established to teach young innovators how to build functional prototypes and it is recognized globally for hands-on learning."
+                description: "Build functional prototypes using cutting-edge tools and technologies, bringing your innovative ideas to life."
               },
               {
                 icon: Rocket,
                 title: "Market Launch",
-                description: "Morris Mbetsa Innovation Training was established to teach young innovators how to package products for market and it is recognized globally for entrepreneurship."
+                description: "Master entrepreneurship fundamentals to package, pitch, and launch your products to real markets and customers."
               }
             ].map((feature, index) => (
               <div key={index} className="text-center lg:text-left" data-testid={`feature-card-${index}`}>
