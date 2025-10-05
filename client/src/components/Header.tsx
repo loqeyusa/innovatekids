@@ -56,7 +56,8 @@ export default function Header() {
                 <Button 
                   onClick={() => window.location.href = "/api/logout"}
                   variant="secondary"
-                  className="font-semibold px-4 py-1 h-auto text-sm"
+                  size="sm"
+                  className="font-semibold"
                   data-testid="button-logout-top"
                 >
                   <LogOut className="h-4 w-4 mr-2" />
@@ -66,16 +67,18 @@ export default function Header() {
                 <>
                   <Button 
                     onClick={() => window.location.href = "/student"}
-                    variant="secondary"
-                    className="font-semibold px-4 py-1 h-auto text-sm"
+                    variant="outline"
+                    size="sm"
+                    className="font-semibold text-white"
                     data-testid="button-restore-student-portal"
                   >
                     Restore Student Portal
                   </Button>
                   <Button 
                     onClick={() => window.location.href = "/mentor"}
-                    variant="secondary"
-                    className="font-semibold px-4 py-1 h-auto text-sm"
+                    variant="outline"
+                    size="sm"
+                    className="font-semibold text-white"
                     data-testid="button-mentor-portal"
                   >
                     Mentor Portal
@@ -83,7 +86,8 @@ export default function Header() {
                   <Button 
                     onClick={() => window.location.href = "/api/login"}
                     variant="secondary"
-                    className="font-semibold px-4 py-1 h-auto text-sm"
+                    size="sm"
+                    className="font-semibold"
                     data-testid="button-register-now"
                   >
                     <LogIn className="h-4 w-4 mr-2" />
