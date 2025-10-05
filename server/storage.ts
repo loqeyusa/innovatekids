@@ -1,4 +1,4 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type User, type InsertUser, type Registration, type InsertRegistration } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -8,13 +8,18 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  createRegistration(registration: InsertRegistration): Promise<Registration>;
+  getRegistration(id: string): Promise<Registration | undefined>;
+  getAllRegistrations(): Promise<Registration[]>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private registrations: Map<string, Registration>;
 
   constructor() {
     this.users = new Map();
+    this.registrations = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -32,6 +37,21 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async createRegistration(insertRegistration: InsertRegistration): Promise<Registration> {
+    const id = randomUUID();
+    const registration: Registration = { ...insertRegistration, id };
+    this.registrations.set(id, registration);
+    return registration;
+  }
+
+  async getRegistration(id: string): Promise<Registration | undefined> {
+    return this.registrations.get(id);
+  }
+
+  async getAllRegistrations(): Promise<Registration[]> {
+    return Array.from(this.registrations.values());
   }
 }
 
