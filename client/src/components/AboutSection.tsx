@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { GraduationCap, Globe, Lightbulb, Users, ArrowRight, Target, Brain, Wrench, Rocket } from "lucide-react";
-import heroImage from "@assets/stock_images/morris_mbetsa_teachi_b4ccc94f.jpg";
+import morrisImage from "@assets/FNq-L8TWYAcUzh7_1759631409989.jpg";
 import stemClassImage from "@assets/group-of-multiracial-schoolkids-at-stem-class-buil-2025-02-11-16-18-12-utc_1759630785532.jpg";
 
 export default function AboutSection() {
@@ -41,8 +41,8 @@ export default function AboutSection() {
             {/* Image Side */}
             <div className="relative h-[300px] lg:h-auto">
               <img 
-                src={heroImage} 
-                alt="Morris Mbetsa Innovation Training Program" 
+                src={morrisImage} 
+                alt="Morris Mbetsa - Founder of Innovation Training Program" 
                 className="w-full h-full object-cover"
                 data-testid="img-about-hero"
               />
