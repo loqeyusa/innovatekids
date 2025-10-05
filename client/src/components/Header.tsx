@@ -55,21 +55,41 @@ export default function Header() {
               {isAuthenticated ? (
                 <Button 
                   onClick={() => window.location.href = "/api/logout"}
-                  className="bg-secondary hover:bg-secondary/90 text-white font-semibold px-4 py-1 h-auto text-sm"
+                  variant="secondary"
+                  className="font-semibold px-4 py-1 h-auto text-sm"
                   data-testid="button-logout-top"
                 >
                   <LogOut className="h-4 w-4 mr-2" />
                   Log Out
                 </Button>
               ) : (
-                <Button 
-                  onClick={() => window.location.href = "/api/login"}
-                  className="bg-secondary hover:bg-secondary/90 text-white font-semibold px-4 py-1 h-auto text-sm"
-                  data-testid="button-login-top"
-                >
-                  <LogIn className="h-4 w-4 mr-2" />
-                  Log In
-                </Button>
+                <>
+                  <Button 
+                    onClick={() => window.location.href = "/student"}
+                    variant="secondary"
+                    className="font-semibold px-4 py-1 h-auto text-sm"
+                    data-testid="button-restore-student-portal"
+                  >
+                    Restore Student Portal
+                  </Button>
+                  <Button 
+                    onClick={() => window.location.href = "/mentor"}
+                    variant="secondary"
+                    className="font-semibold px-4 py-1 h-auto text-sm"
+                    data-testid="button-mentor-portal"
+                  >
+                    Mentor Portal
+                  </Button>
+                  <Button 
+                    onClick={() => window.location.href = "/api/login"}
+                    variant="secondary"
+                    className="font-semibold px-4 py-1 h-auto text-sm"
+                    data-testid="button-register-now"
+                  >
+                    <LogIn className="h-4 w-4 mr-2" />
+                    Register Now
+                  </Button>
+                </>
               )}
             </div>
           </div>

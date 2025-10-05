@@ -64,9 +64,10 @@ export default function AboutSection() {
                 </p>
                 <Button 
                   size="lg"
-                  className="bg-secondary hover:bg-secondary/90 text-white font-semibold"
+                  variant="secondary"
+                  className="font-semibold"
                   onClick={scrollToRegistration}
-                  data-testid="button-register-now"
+                  data-testid="button-register-about"
                 >
                   Register Now
                 </Button>
