@@ -77,7 +77,7 @@ export default function Header() {
                     Student Portal
                   </Button>
                   <Button 
-                    onClick={() => window.location.href = "/mentor"}
+                    onClick={() => setLocation("/login")}
                     variant="outline"
                     size="sm"
                     className="font-semibold text-white"
