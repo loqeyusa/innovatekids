@@ -136,16 +136,18 @@ export default function HeroSection() {
             >
               The Best Innovation Training Program
             </motion.p>
-            <motion.h1 
-              className="text-white text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-6" 
-              style={{ fontFamily: 'Georgia, serif' }} 
-              data-testid="text-hero-title"
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-            >
-              Inventing Today<br />with Morris Mbetsa
-            </motion.h1>
+            <div className="mb-4 sm:mb-5">
+              <motion.div 
+                className="bg-secondary inline-block px-4 py-2 sm:px-6 sm:py-4"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
+                <h1 className="text-white text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
+                  Inventing Today<br />with Morris Mbetsa
+                </h1>
+              </motion.div>
+            </div>
             <motion.button 
               className="bg-white text-primary hover:bg-gray-100 font-semibold text-sm sm:text-base px-8 py-3 transition-colors duration-300"
               onClick={handleJoinNowClick}
@@ -172,15 +174,18 @@ export default function HeroSection() {
             >
               Be apart of our history
             </motion.p>
-            <motion.h1 
-              className="text-white text-3xl sm:text-5xl font-bold leading-tight mb-5" 
-              style={{ fontFamily: 'Georgia, serif' }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-            >
-              Inventing Today
-            </motion.h1>
+            <div className="mb-5">
+              <motion.div 
+                className="bg-secondary inline-block px-4 py-2 sm:px-6 sm:py-4"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
+                <h1 className="text-white text-3xl sm:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
+                  Inventing Today
+                </h1>
+              </motion.div>
+            </div>
             <motion.p 
               className="text-white text-sm sm:text-base leading-relaxed mb-6"
               initial={{ opacity: 0, y: 30 }}
@@ -205,15 +210,18 @@ export default function HeroSection() {
             >
               Hands-On Learning Experience
             </motion.p>
-            <motion.h1 
-              className="text-white text-3xl sm:text-5xl font-bold leading-tight mb-6" 
-              style={{ fontFamily: 'Georgia, serif' }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-            >
-              Build Your Future<br />Through Innovation
-            </motion.h1>
+            <div className="mb-5">
+              <motion.div 
+                className="bg-secondary inline-block px-4 py-2 sm:px-6 sm:py-4"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
+                <h1 className="text-white text-3xl sm:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
+                  Build Your Future<br />Through Innovation
+                </h1>
+              </motion.div>
+            </div>
             <motion.button 
               className="bg-white text-primary hover:bg-gray-100 font-semibold text-sm sm:text-base px-8 py-3 transition-colors duration-300"
               onClick={handleJoinNowClick}
@@ -240,15 +248,18 @@ export default function HeroSection() {
             >
               Transform Ideas Into Reality
             </motion.p>
-            <motion.h1 
-              className="text-white text-3xl sm:text-5xl font-bold leading-tight mb-6" 
-              style={{ fontFamily: 'Georgia, serif' }}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.4 }}
-            >
-              Join Our Community<br />of Young Inventors
-            </motion.h1>
+            <div className="mb-5">
+              <motion.div 
+                className="bg-secondary inline-block px-4 py-2 sm:px-6 sm:py-4"
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.4 }}
+              >
+                <h1 className="text-white text-3xl sm:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
+                  Join Our Community<br />of Young Inventors
+                </h1>
+              </motion.div>
+            </div>
             <motion.button 
               className="bg-white text-primary hover:bg-gray-100 font-semibold text-sm sm:text-base px-8 py-3 transition-colors duration-300"
               onClick={handleJoinNowClick}

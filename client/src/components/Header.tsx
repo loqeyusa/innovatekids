@@ -169,7 +169,6 @@ export default function Header() {
                   className="h-[40px] w-auto hidden dark:block"
                   data-testid="img-logo-mobile-dark"
                 />
-                <span className="text-xs font-bold text-foreground dark:text-white">Inventing Today</span>
               </div>
               
               <Button
