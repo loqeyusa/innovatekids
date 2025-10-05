@@ -1,65 +1,64 @@
-import { type User, type InsertUser, type Registration, type InsertRegistration } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { type User, type UpsertUser, type Registration, type InsertRegistration } from "@shared/schema";
+import { db } from "./db";
+import { users, registrations } from "@shared/schema";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
+  // User operations (required for Replit Auth)
   getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  upsertUser(user: UpsertUser): Promise<User>;
+  // Registration operations
   createRegistration(registration: InsertRegistration): Promise<Registration>;
   getRegistration(id: string): Promise<Registration | undefined>;
   getAllRegistrations(): Promise<Registration[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private registrations: Map<string, Registration>;
-
-  constructor() {
-    this.users = new Map();
-    this.registrations = new Map();
-  }
-
+export class DatabaseStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
     return user;
   }
 
   async createRegistration(insertRegistration: InsertRegistration): Promise<Registration> {
-    const id = randomUUID();
-    const registration: Registration = { 
-      id,
-      program: insertRegistration.program,
-      parentName: insertRegistration.parentName,
-      email: insertRegistration.email,
-      phone: insertRegistration.phone ?? null,
-      children: insertRegistration.children
-    };
-    this.registrations.set(id, registration);
+    const [registration] = await db
+      .insert(registrations)
+      .values({
+        program: insertRegistration.program,
+        parentName: insertRegistration.parentName,
+        email: insertRegistration.email,
+        phone: insertRegistration.phone ?? null,
+        children: insertRegistration.children,
+      })
+      .returning();
     return registration;
   }
 
   async getRegistration(id: string): Promise<Registration | undefined> {
-    return this.registrations.get(id);
+    const [registration] = await db
+      .select()
+      .from(registrations)
+      .where(eq(registrations.id, id));
+    return registration;
   }
 
   async getAllRegistrations(): Promise<Registration[]> {
-    return Array.from(this.registrations.values());
+    return await db.select().from(registrations);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

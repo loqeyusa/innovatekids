@@ -2,15 +2,25 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertRegistrationSchema } from "@shared/schema";
+import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
+  // Set up authentication
+  await setupAuth(app);
 
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
 
-  // Registration routes
+  // Public registration routes (for parent registration)
   app.post("/api/registrations", async (req, res) => {
     try {
       const validatedData = insertRegistrationSchema.parse(req.body);
@@ -22,7 +32,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/registrations", async (req, res) => {
+  // Protected admin routes - only admins can view all registrations
+  app.get("/api/admin/registrations", isAuthenticated, isAdmin, async (req, res) => {
     try {
       const registrations = await storage.getAllRegistrations();
       res.json(registrations);
@@ -32,7 +43,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/registrations/:id", async (req, res) => {
+  app.get("/api/admin/registrations/:id", isAuthenticated, isAdmin, async (req, res) => {
     try {
       const registration = await storage.getRegistration(req.params.id);
       if (!registration) {

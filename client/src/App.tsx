@@ -6,6 +6,9 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Home from "@/pages/Home";
 import Register from "@/pages/Register";
+import AdminDashboard from "@/pages/AdminDashboard";
+import StudentPortal from "@/pages/StudentPortal";
+import MentorPortal from "@/pages/MentorPortal";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -13,7 +16,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/register" component={Register} />
-      {/* Fallback to 404 */}
+      <Route path="/admin" component={AdminDashboard} />
+      <Route path="/student" component={StudentPortal} />
+      <Route path="/mentor" component={MentorPortal} />
       <Route component={NotFound} />
     </Switch>
   );

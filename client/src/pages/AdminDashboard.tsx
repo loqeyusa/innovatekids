@@ -1,0 +1,191 @@
+import { useEffect } from "react";
+import { useAuth } from "@/hooks/useAuth";
+import { useToast } from "@/hooks/use-toast";
+import { useQuery } from "@tanstack/react-query";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { LogOut, Users, GraduationCap, CalendarDays } from "lucide-react";
+import { type Registration } from "@shared/schema";
+import { format } from "date-fns";
+
+export default function AdminDashboard() {
+  const { toast } = useToast();
+  const { user, isAuthenticated, isLoading } = useAuth();
+
+  useEffect(() => {
+    if (!isLoading && !isAuthenticated) {
+      toast({
+        title: "Unauthorized",
+        description: "You are logged out. Logging in again...",
+        variant: "destructive",
+      });
+      setTimeout(() => {
+        window.location.href = "/api/login";
+      }, 500);
+      return;
+    }
+  }, [isAuthenticated, isLoading, toast]);
+
+  const { data: registrations, isLoading: registrationsLoading } = useQuery<Registration[]>({
+    queryKey: ["/api/admin/registrations"],
+    enabled: isAuthenticated,
+  });
+
+  if (isLoading || !isAuthenticated) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <p className="text-lg text-muted-foreground">Loading...</p>
+      </div>
+    );
+  }
+
+  if (user?.role !== "admin") {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Card className="max-w-md">
+          <CardContent className="p-6 text-center">
+            <h2 className="text-xl font-bold mb-2">Access Denied</h2>
+            <p className="text-muted-foreground mb-4">You do not have admin access.</p>
+            <Button onClick={() => window.location.href = "/"}>Go Home</Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
+  const totalRegistrations = registrations?.length || 0;
+  const totalChildren = registrations?.reduce((sum, reg) => sum + reg.children.length, 0) || 0;
+
+  const programCounts = registrations?.reduce((acc, reg) => {
+    acc[reg.program] = (acc[reg.program] || 0) + 1;
+    return acc;
+  }, {} as Record<string, number>) || {};
+
+  return (
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b bg-card">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <div className="flex items-center justify-between">
+            <div>
+              <h1 className="text-2xl font-bold" data-testid="text-admin-title">Admin Dashboard</h1>
+              <p className="text-sm text-muted-foreground">
+                Welcome, {user?.firstName || user?.email}
+              </p>
+            </div>
+            <Button
+              variant="ghost"
+              onClick={() => window.location.href = "/api/logout"}
+              data-testid="button-logout"
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              Log Out
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Stats Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Total Registrations</CardTitle>
+              <Users className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-total-registrations">{totalRegistrations}</div>
+              <p className="text-xs text-muted-foreground">
+                Families registered
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Total Students</CardTitle>
+              <GraduationCap className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-total-students">{totalChildren}</div>
+              <p className="text-xs text-muted-foreground">
+                Children enrolled
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Programs</CardTitle>
+              <CalendarDays className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold">{Object.keys(programCounts).length}</div>
+              <p className="text-xs text-muted-foreground">
+                Active programs
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Registrations Table */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Recent Registrations</CardTitle>
+          </CardHeader>
+          <CardContent>
+            {registrationsLoading ? (
+              <p className="text-center text-muted-foreground py-8">Loading registrations...</p>
+            ) : registrations && registrations.length > 0 ? (
+              <div className="overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Parent Name</TableHead>
+                      <TableHead>Email</TableHead>
+                      <TableHead>Phone</TableHead>
+                      <TableHead>Program</TableHead>
+                      <TableHead>Children</TableHead>
+                      <TableHead>Date</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {registrations.map((registration) => (
+                      <TableRow key={registration.id} data-testid={`row-registration-${registration.id}`}>
+                        <TableCell className="font-medium">{registration.parentName}</TableCell>
+                        <TableCell>{registration.email}</TableCell>
+                        <TableCell>{registration.phone || "-"}</TableCell>
+                        <TableCell>
+                          <Badge variant="outline">
+                            {registration.program.replace(/-/g, " ")}
+                          </Badge>
+                        </TableCell>
+                        <TableCell>
+                          <div className="flex flex-col gap-1">
+                            {registration.children.map((child, idx) => (
+                              <span key={idx} className="text-sm">
+                                {child.name} ({child.age} years)
+                              </span>
+                            ))}
+                          </div>
+                        </TableCell>
+                        <TableCell>
+                          {registration.createdAt ? format(new Date(registration.createdAt), "MMM d, yyyy") : "-"}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            ) : (
+              <p className="text-center text-muted-foreground py-8">No registrations yet.</p>
+            )}
+          </CardContent>
+        </Card>
+      </main>
+    </div>
+  );
+}
