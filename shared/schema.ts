@@ -16,3 +16,22 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export const registrations = pgTable("registrations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  program: text("program").notNull(),
+  parentName: text("parent_name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  childName: text("child_name").notNull(),
+  childAge: text("child_age").notNull(),
+  interests: text("interests"),
+  experience: text("experience"),
+});
+
+export const insertRegistrationSchema = createInsertSchema(registrations).omit({
+  id: true,
+});
+
+export type InsertRegistration = z.infer<typeof insertRegistrationSchema>;
+export type Registration = typeof registrations.$inferSelect;
