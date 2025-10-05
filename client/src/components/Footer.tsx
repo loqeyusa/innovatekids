@@ -64,7 +64,7 @@ export default function Footer() {
                 { label: "Programs", href: "#program" },
                 { label: "Mentors", href: "#mentors" },
                 { label: "Success Stories", href: "#stories" },
-                { label: "Contact", href: "#contact" }
+                { label: "Join Us", href: "#registration" }
               ].map((link) => (
                 <a
                   key={link.href}
