@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { GraduationCap, Globe, Lightbulb, Users, ArrowRight } from "lucide-react";
+import { GraduationCap, Globe, Lightbulb, Users, ArrowRight, Target, Brain, Wrench, Rocket } from "lucide-react";
 import heroImage from "@assets/stock_images/morris_mbetsa_teachi_b4ccc94f.jpg";
+import stemClassImage from "@assets/group-of-multiracial-schoolkids-at-stem-class-buil-2025-02-11-16-18-12-utc_1759630785532.jpg";
 
 export default function AboutSection() {
   const scrollToRegistration = () => {
@@ -74,71 +75,100 @@ export default function AboutSection() {
         </div>
       </section>
 
-      {/* About Section */}
-      <section className="bg-primary py-20 relative overflow-hidden">
-        {/* Background decoration */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 right-20 w-64 h-64 bg-secondary rounded-full blur-3xl"></div>
-          <div className="absolute bottom-20 left-20 w-48 h-48 bg-accent rounded-full blur-2xl"></div>
+      {/* About Section - Kingston University Style */}
+      <section className="relative py-20 overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0">
+          <img 
+            src={stemClassImage} 
+            alt="Students in STEM class" 
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-primary/90"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mb-16">
             {/* Logo/Branding Side */}
             <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-3 mb-4">
-                <div className="w-12 h-12 bg-secondary rounded-lg flex items-center justify-center">
+              <div className="inline-flex items-center gap-3 mb-6">
+                <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
                   <Lightbulb className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="text-xl font-bold text-white">Morris Mbetsa</h3>
+                  <h3 className="text-lg font-bold text-white">Morris Mbetsa</h3>
                   <p className="text-sm text-white/70">Innovation Program</p>
                 </div>
               </div>
-              <h2 className="text-3xl font-bold text-secondary mb-4" data-testid="text-about-heading">
+              <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4" data-testid="text-about-heading">
                 About Our Program
               </h2>
             </div>
 
             {/* Content Side */}
             <div className="lg:col-span-2 space-y-6">
-              <p className="text-lg text-white/90 leading-relaxed" data-testid="text-about-intro">
-                We are a leading innovation training program dedicated to empowering young minds aged 8-18. 
-                With students from diverse backgrounds and locations, we're building the next generation of problem-solvers and inventors.
+              <p className="text-lg text-white leading-relaxed" data-testid="text-about-intro">
+                We are one of the leading innovation training programs in the world, empowering over 500 young minds aged 8-18, 
+                with students from across different countries participating in the Morris Mbetsa Innovation Training Program.
               </p>
-              <p className="text-white/80 leading-relaxed" data-testid="text-about-mission">
-                The Morris Mbetsa Innovation Training Program was established to provide young people with hands-on learning experiences 
-                in innovation and entrepreneurship. Throughout our journey, we've helped hundreds of students transform their ideas into 
-                real prototypes and products. As a pioneer in youth innovation education, the program has created pathways for young 
-                inventors to develop both technical skills and entrepreneurial mindsets.
+              <p className="text-white/90 leading-relaxed" data-testid="text-about-mission">
+                The Morris Mbetsa Innovation Training Program was established by Morris Mbetsa to empower young innovators and it is 
+                recognized globally. Throughout our great history, we have offered students access to hands-on learning experiences 
+                that develop both technical skills and entrepreneurial mindsets. As a world leader in youth innovation education, 
+                the program has pioneered change in the sector.
               </p>
+              <button 
+                className="text-secondary hover:text-secondary/80 font-semibold inline-flex items-center gap-2 transition-colors"
+                onClick={scrollToRegistration}
+                data-testid="button-read-more"
+              >
+                Read More <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Features Grid */}
-      <section className="py-20 bg-background">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {features.map((feature, index) => (
-              <Card 
-                key={index} 
-                className="hover-elevate transition-all duration-300"
-                data-testid={`card-feature-${index}`}
-              >
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 bg-secondary/10 rounded-lg flex items-center justify-center mb-4">
-                    <feature.icon className="w-6 h-6 text-secondary" />
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground mb-3" data-testid={`text-feature-title-${index}`}>
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-feature-description-${index}`}>
-                    {feature.description}
-                  </p>
-                </CardContent>
-              </Card>
+          {/* Features Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Target,
+                title: "Problem Identification",
+                description: "Morris Mbetsa Innovation Training was established to teach young innovators how to identify real-world problems and it is recognized globally for this approach."
+              },
+              {
+                icon: Brain,
+                title: "Creative Thinking",
+                description: "Morris Mbetsa Innovation Training was established to teach young innovators how to design creative solutions and it is recognized globally for this methodology."
+              },
+              {
+                icon: Wrench,
+                title: "Hands-on Building",
+                description: "Morris Mbetsa Innovation Training was established to teach young innovators how to build functional prototypes and it is recognized globally for hands-on learning."
+              },
+              {
+                icon: Rocket,
+                title: "Market Launch",
+                description: "Morris Mbetsa Innovation Training was established to teach young innovators how to package products for market and it is recognized globally for entrepreneurship."
+              }
+            ].map((feature, index) => (
+              <div key={index} className="text-center lg:text-left" data-testid={`feature-card-${index}`}>
+                <div className="inline-flex items-center justify-center w-12 h-12 mb-4">
+                  <feature.icon className="w-10 h-10 text-secondary" strokeWidth={1.5} />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-3" data-testid={`text-feature-title-${index}`}>
+                  {feature.title}
+                </h3>
+                <p className="text-sm text-white/80 leading-relaxed mb-4" data-testid={`text-feature-description-${index}`}>
+                  {feature.description}
+                </p>
+                <button 
+                  className="text-secondary hover:text-secondary/80 font-semibold text-sm transition-colors"
+                  onClick={scrollToRegistration}
+                  data-testid={`button-learn-more-${index}`}
+                >
+                  Learn More
+                </button>
+              </div>
             ))}
           </div>
         </div>
