@@ -154,57 +154,59 @@ export default function Header() {
           </div>
 
           {/* Mobile Navigation */}
-          <div className="md:hidden bg-primary">
+          <div className="md:hidden bg-background">
             <div className="flex items-center justify-between h-16 px-4">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
+                <img 
+                  src={logoImage} 
+                  alt="Inventing Today with Morris Mbetsa" 
+                  className="h-[40px] w-auto dark:hidden"
+                  data-testid="img-logo-mobile"
+                />
                 <img 
                   src={logoWhite} 
                   alt="Inventing Today with Morris Mbetsa" 
-                  className="h-[46px] w-auto"
-                  data-testid="img-logo-mobile"
+                  className="h-[40px] w-auto hidden dark:block"
+                  data-testid="img-logo-mobile-dark"
                 />
-                <div className="text-white">
-                  <div className="text-xs font-semibold">Think.</div>
-                  <div className="text-xs font-semibold">Make.</div>
-                  <div className="text-xs font-semibold">Launch.</div>
-                </div>
+                <span className="text-xs font-bold text-foreground dark:text-white">Inventing Today</span>
               </div>
               
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-white hover:bg-white/20"
+                className="text-foreground dark:text-white"
                 data-testid="button-mobile-menu"
               >
-                {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
               </Button>
             </div>
           </div>
 
           {/* Mobile Menu */}
           {isMenuOpen && (
-            <div className="md:hidden bg-primary border-t border-white/20 py-4">
+            <div className="md:hidden bg-background border-t border-border py-4">
               <nav className="flex flex-col space-y-4 px-4">
-                <a href="#home" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-mobile-home">
+                <a href="#home" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-home">
                   Home
                 </a>
-                <a href="#about" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-mobile-about">
+                <a href="#about" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-about">
                   About
                 </a>
-                <a href="#program" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-mobile-program">
+                <a href="#program" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-program">
                   Program
                 </a>
-                <a href="#mentors" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-mobile-mentors">
+                <a href="#mentors" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-mentors">
                   Mentors
                 </a>
-                <a href="#contact" className="text-white hover:text-white/80 transition-colors font-medium" data-testid="link-mobile-contact">
+                <a href="#contact" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-contact">
                   Contact
                 </a>
                 <div className="flex items-center gap-3 pt-4">
                   <a 
                     href="#" 
-                    className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                    className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary/90 transition-colors"
                     data-testid="link-mobile-facebook"
                     aria-label="Facebook"
                   >
@@ -212,7 +214,7 @@ export default function Header() {
                   </a>
                   <a 
                     href="#" 
-                    className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                    className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary/90 transition-colors"
                     data-testid="link-mobile-linkedin"
                     aria-label="LinkedIn"
                   >
@@ -220,7 +222,7 @@ export default function Header() {
                   </a>
                   <a 
                     href="#" 
-                    className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center text-white hover:bg-white/30 transition-colors"
+                    className="w-9 h-9 rounded-full bg-primary flex items-center justify-center text-white hover:bg-primary/90 transition-colors"
                     data-testid="link-mobile-instagram"
                     aria-label="Instagram"
                   >

@@ -57,7 +57,7 @@ export default function HeroSection() {
 
   return (
     <section 
-      className="relative h-[400px] sm:h-[500px] lg:h-[550px] w-full flex items-center overflow-visible pb-12 sm:pb-32"
+      className="relative h-[500px] sm:h-[500px] lg:h-[550px] w-full flex items-center overflow-visible pb-0"
       data-testid="section-hero"
     >
       {/* Background Images - Crossfade effect */}
@@ -103,7 +103,7 @@ export default function HeroSection() {
       />
 
       {/* Dark overlay for better text readability */}
-      <div className="absolute inset-0 bg-black/40" />
+      <div className="absolute inset-0 bg-black/50" />
 
       {/* Navigation Arrows */}
       <button
@@ -126,7 +126,7 @@ export default function HeroSection() {
       
       {/* Content - Slide 1 */}
       {currentSlide === 0 && (
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-start">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-center sm:justify-start text-center sm:text-left">
           <div className="max-w-2xl">
             <motion.p 
               className="text-white text-sm sm:text-base mb-2 sm:mb-3 font-normal"
@@ -136,20 +136,18 @@ export default function HeroSection() {
             >
               The Best Innovation Training Program
             </motion.p>
-            <div className="mb-4 sm:mb-5">
-              <motion.div 
-                className="bg-secondary inline-block px-4 py-2 sm:px-6 sm:py-4"
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-              >
-                <h1 className="text-white text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }} data-testid="text-hero-title">
-                  Inventing Today<br />with Morris Mbetsa
-                </h1>
-              </motion.div>
-            </div>
+            <motion.h1 
+              className="text-white text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight mb-6" 
+              style={{ fontFamily: 'Georgia, serif' }} 
+              data-testid="text-hero-title"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
+              Inventing Today<br />with Morris Mbetsa
+            </motion.h1>
             <motion.button 
-              className="bg-white text-primary hover:bg-gray-100 font-semibold text-sm sm:text-base px-6 py-2 sm:px-8 sm:py-3 transition-colors duration-300"
+              className="bg-white text-primary hover:bg-gray-100 font-semibold text-sm sm:text-base px-8 py-3 transition-colors duration-300"
               onClick={handleJoinNowClick}
               data-testid="button-join-now"
               initial={{ opacity: 0, y: 30 }}
@@ -164,81 +162,60 @@ export default function HeroSection() {
 
       {/* Content - Slide 2 */}
       {currentSlide === 1 && (
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-end">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-center sm:justify-end text-center sm:text-left">
           <div className="max-w-2xl">
             <motion.p 
-              className="text-white text-base mb-3 font-normal"
+              className="text-white text-sm sm:text-base mb-3 font-normal"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               Be apart of our history
             </motion.p>
-            <div className="mb-5">
-              <motion.div 
-                className="bg-secondary inline-block px-6 py-4"
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-              >
-                <h1 className="text-white text-5xl sm:text-6xl font-bold leading-none" style={{ fontFamily: 'Georgia, serif' }}>
-                  Inventing Today
-                </h1>
-              </motion.div>
-            </div>
+            <motion.h1 
+              className="text-white text-3xl sm:text-5xl font-bold leading-tight mb-5" 
+              style={{ fontFamily: 'Georgia, serif' }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
+              Inventing Today
+            </motion.h1>
             <motion.p 
-              className="text-white text-base leading-relaxed mb-6"
+              className="text-white text-sm sm:text-base leading-relaxed mb-6"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
             >
-              Inventing Today was established by Morris Mbetsa to inspire the next generation of innovators. Throughout our journey, we've helped young minds transform ideas into reality through hands-on learning and mentorship.
+              Inventing Today was established by Morris Mbetsa to inspire the next generation of innovators.
             </motion.p>
-            <motion.div 
-              className="flex gap-2"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.6, delay: 0.8 }}
-            >
-              {[...Array(totalSlides)].map((_, index) => (
-                <div 
-                  key={index}
-                  className={`h-1 transition-all duration-300 ${
-                    index === currentSlide ? 'w-16 bg-secondary' : 'w-8 bg-white/50'
-                  }`}
-                />
-              ))}
-            </motion.div>
           </div>
         </div>
       )}
 
       {/* Content - Slide 3 */}
       {currentSlide === 2 && (
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-start">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-center sm:justify-start text-center sm:text-left">
           <div className="max-w-2xl">
             <motion.p 
-              className="text-white text-base mb-3 font-normal"
+              className="text-white text-sm sm:text-base mb-3 font-normal"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               Hands-On Learning Experience
             </motion.p>
-            <div className="mb-5">
-              <motion.div 
-                className="bg-secondary inline-block px-6 py-4"
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-              >
-                <h1 className="text-white text-4xl sm:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
-                  Build Your Future<br />Through Innovation
-                </h1>
-              </motion.div>
-            </div>
+            <motion.h1 
+              className="text-white text-3xl sm:text-5xl font-bold leading-tight mb-6" 
+              style={{ fontFamily: 'Georgia, serif' }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
+              Build Your Future<br />Through Innovation
+            </motion.h1>
             <motion.button 
-              className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
+              className="bg-white text-primary hover:bg-gray-100 font-semibold text-sm sm:text-base px-8 py-3 transition-colors duration-300"
               onClick={handleJoinNowClick}
               data-testid="button-join-now-slide3"
               initial={{ opacity: 0, y: 30 }}
@@ -253,30 +230,27 @@ export default function HeroSection() {
 
       {/* Content - Slide 4 */}
       {currentSlide === 3 && (
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-end">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-center sm:justify-end text-center sm:text-left">
           <div className="max-w-2xl">
             <motion.p 
-              className="text-white text-base mb-3 font-normal"
+              className="text-white text-sm sm:text-base mb-3 font-normal"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               Transform Ideas Into Reality
             </motion.p>
-            <div className="mb-5">
-              <motion.div 
-                className="bg-secondary inline-block px-6 py-4"
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-              >
-                <h1 className="text-white text-4xl sm:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
-                  Join Our Community<br />of Young Inventors
-                </h1>
-              </motion.div>
-            </div>
+            <motion.h1 
+              className="text-white text-3xl sm:text-5xl font-bold leading-tight mb-6" 
+              style={{ fontFamily: 'Georgia, serif' }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+            >
+              Join Our Community<br />of Young Inventors
+            </motion.h1>
             <motion.button 
-              className="bg-white text-primary hover:bg-gray-100 font-semibold text-base px-8 py-3 transition-colors duration-300"
+              className="bg-white text-primary hover:bg-gray-100 font-semibold text-sm sm:text-base px-8 py-3 transition-colors duration-300"
               onClick={handleJoinNowClick}
               data-testid="button-join-now-slide4"
               initial={{ opacity: 0, y: 30 }}
@@ -288,31 +262,6 @@ export default function HeroSection() {
           </div>
         </div>
       )}
-
-      {/* White overlay box with 4 steps - positioned at bottom */}
-      <div className="absolute bottom-0 left-0 right-0 z-20 transform translate-y-0 sm:translate-y-1/2">
-        <div className="max-w-7xl mx-auto px-4 sm:px-12 lg:px-16">
-          <div className="bg-white dark:bg-card shadow-xl border border-border">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step, index) => (
-                <div 
-                  key={index}
-                  className={`flex items-center gap-3 sm:gap-4 p-4 sm:p-6 ${index < steps.length - 1 ? 'border-b sm:border-b-0 sm:border-r border-border' : ''}`}
-                  data-testid={`step-${index}`}
-                >
-                  <div className="flex-shrink-0">
-                    <step.icon className="w-8 h-8 sm:w-12 sm:h-12 text-secondary" strokeWidth={1} />
-                  </div>
-                  <div>
-                    <h3 className="text-sm sm:text-base font-bold text-primary mb-1">{step.title}</h3>
-                    <p className="text-xs sm:text-sm text-primary">{step.subtitle}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
