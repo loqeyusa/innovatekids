@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Menu, X, Phone, Clock, MapPin, Facebook, Linkedin, Instagram, Mail, LogIn, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import logoImage from "@assets/it logo 21_1759458870828.png";
 import logoWhite from "@assets/white _1759543961316.png";
 import { useAuth } from "@/hooks/useAuth";
@@ -9,6 +10,7 @@ export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentHash, setCurrentHash] = useState(window.location.hash || "#home");
   const { user, isAuthenticated } = useAuth();
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -84,7 +86,7 @@ export default function Header() {
                     Mentor Portal
                   </Button>
                   <Button 
-                    onClick={() => window.location.href = "/api/login"}
+                    onClick={() => setLocation("/register")}
                     variant="secondary"
                     size="sm"
                     className="font-semibold"
