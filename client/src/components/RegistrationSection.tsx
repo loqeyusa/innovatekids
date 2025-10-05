@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Check, Lightbulb, Rocket, Building } from "lucide-react";
+import { useLocation } from "wouter";
 
 const programs = [
   {
@@ -52,8 +53,10 @@ const programs = [
 ];
 
 export default function RegistrationSection() {
-  const scrollToContact = () => {
-    console.log('Learn more clicked');
+  const [, setLocation] = useLocation();
+  
+  const handleRegister = (programId: string) => {
+    setLocation(`/register?program=${programId}`);
   };
 
   return (
@@ -127,7 +130,7 @@ export default function RegistrationSection() {
                   {/* CTA Button */}
                   <Button 
                     className="w-full bg-secondary hover:bg-secondary/90 text-white"
-                    onClick={scrollToContact}
+                    onClick={() => handleRegister(program.id)}
                     data-testid={`button-register-${program.id}`}
                   >
                     Register Now

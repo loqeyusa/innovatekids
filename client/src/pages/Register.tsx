@@ -1,0 +1,321 @@
+import { useLocation } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { ArrowLeft } from "lucide-react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+
+const programs = [
+  { id: "young-innovators", name: "Young Innovators", ageRange: "8-12 years" },
+  { id: "teen-builders", name: "Teen Builders", ageRange: "13-16 years" },
+  { id: "future-leaders", name: "Future Leaders", ageRange: "17-18 years" }
+];
+
+const registrationSchema = z.object({
+  program: z.string().min(1, "Please select a program"),
+  parentName: z.string().min(2, "Parent name is required"),
+  email: z.string().email("Invalid email address"),
+  phone: z.string().optional(),
+  childName: z.string().min(2, "Child's name is required"),
+  childAge: z.string().min(1, "Child's age is required"),
+  interests: z.string().optional(),
+  experience: z.string().optional()
+});
+
+type RegistrationFormData = z.infer<typeof registrationSchema>;
+
+export default function Register() {
+  const [, setLocation] = useLocation();
+  
+  // Get program from URL query parameter
+  const urlParams = new URLSearchParams(window.location.search);
+  const programFromUrl = urlParams.get('program') || '';
+
+  const form = useForm<RegistrationFormData>({
+    resolver: zodResolver(registrationSchema),
+    defaultValues: {
+      program: programFromUrl,
+      parentName: "",
+      email: "",
+      phone: "",
+      childName: "",
+      childAge: "",
+      interests: "",
+      experience: ""
+    }
+  });
+
+  const onSubmit = (data: RegistrationFormData) => {
+    console.log('Registration submitted:', data);
+    // TODO: Send data to backend API
+    alert('Registration submitted successfully! We will contact you shortly.');
+    setLocation('/');
+  };
+
+  const handleBack = () => {
+    setLocation('/');
+  };
+
+  return (
+    <div className="min-h-screen bg-background py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Back Button */}
+        <Button 
+          variant="ghost" 
+          onClick={handleBack}
+          className="mb-6"
+          data-testid="button-back"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to Home
+        </Button>
+
+        {/* Header */}
+        <div className="text-center mb-8">
+          <Badge className="mb-4 bg-primary text-white" data-testid="badge-register">Register</Badge>
+          <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-register-title">
+            Program Registration
+          </h1>
+          <p className="text-lg text-muted-foreground" data-testid="text-register-description">
+            Complete the form below to register for the Morris Mbetsa Innovation Training Program
+          </p>
+        </div>
+
+        {/* Registration Form */}
+        <Card className="shadow-xl">
+          <CardHeader className="bg-primary/5">
+            <CardTitle className="text-center text-primary" data-testid="text-form-title">
+              Registration Information
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-6">
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                {/* Program Selection */}
+                <FormField
+                  control={form.control}
+                  name="program"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Program *</FormLabel>
+                      <Select onValueChange={field.onChange} value={field.value}>
+                        <FormControl>
+                          <SelectTrigger data-testid="select-program">
+                            <SelectValue placeholder="Select a program" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {programs.map((program) => (
+                            <SelectItem key={program.id} value={program.id}>
+                              {program.name} ({program.ageRange})
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Parent Information */}
+                <div className="border-t pt-6">
+                  <h3 className="text-lg font-semibold mb-4" data-testid="text-parent-info">Parent/Guardian Information</h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="parentName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Parent/Guardian Name *</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="Enter your name" 
+                              {...field} 
+                              data-testid="input-parent-name"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email *</FormLabel>
+                          <FormControl>
+                            <Input 
+                              type="email"
+                              placeholder="your@email.com" 
+                              {...field} 
+                              data-testid="input-email"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem className="mt-4">
+                        <FormLabel>Phone Number</FormLabel>
+                        <FormControl>
+                          <Input 
+                            type="tel"
+                            placeholder="+1 (555) 123-4567" 
+                            {...field} 
+                            data-testid="input-phone"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Child Information */}
+                <div className="border-t pt-6">
+                  <h3 className="text-lg font-semibold mb-4" data-testid="text-child-info">Child Information</h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name="childName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Child's Name *</FormLabel>
+                          <FormControl>
+                            <Input 
+                              placeholder="Enter child's name" 
+                              {...field} 
+                              data-testid="input-child-name"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="childAge"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Child's Age *</FormLabel>
+                          <Select onValueChange={field.onChange} value={field.value}>
+                            <FormControl>
+                              <SelectTrigger data-testid="select-child-age">
+                                <SelectValue placeholder="Select age" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {Array.from({ length: 11 }, (_, i) => i + 8).map((age) => (
+                                <SelectItem key={age} value={age.toString()}>
+                                  {age} years old
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <FormField
+                    control={form.control}
+                    name="interests"
+                    render={({ field }) => (
+                      <FormItem className="mt-4">
+                        <FormLabel>Interests & Hobbies</FormLabel>
+                        <FormControl>
+                          <Textarea 
+                            placeholder="What does your child enjoy? (e.g., building, coding, art, science...)" 
+                            {...field} 
+                            data-testid="textarea-interests"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="experience"
+                    render={({ field }) => (
+                      <FormItem className="mt-4">
+                        <FormLabel>Previous Experience</FormLabel>
+                        <FormControl>
+                          <Textarea 
+                            placeholder="Any previous experience with technology, programming, or building projects?" 
+                            {...field} 
+                            data-testid="textarea-experience"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Submit Button */}
+                <div className="flex justify-center pt-4">
+                  <Button 
+                    type="submit" 
+                    size="lg"
+                    className="bg-secondary hover:bg-secondary/90 text-white px-12"
+                    data-testid="button-submit-registration"
+                  >
+                    Submit Registration
+                  </Button>
+                </div>
+              </form>
+            </Form>
+          </CardContent>
+        </Card>
+
+        {/* Contact Info */}
+        <Card className="mt-6">
+          <CardContent className="p-6 text-center">
+            <h4 className="font-semibold mb-2" data-testid="text-questions">Questions?</h4>
+            <p className="text-sm text-muted-foreground mb-2">
+              Contact our admissions team
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center text-sm">
+              <a 
+                href="mailto:admissions@morrismbetsa.academy" 
+                className="text-primary hover:underline"
+                data-testid="link-contact-email"
+              >
+                admissions@morrismbetsa.academy
+              </a>
+              <span className="hidden sm:inline text-muted-foreground">|</span>
+              <a 
+                href="tel:+15551234567" 
+                className="text-primary hover:underline"
+                data-testid="link-contact-phone"
+              >
+                +1 (555) 123-4567
+              </a>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
