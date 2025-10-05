@@ -33,39 +33,43 @@ export default function AboutSection() {
 
   return (
     <div id="about">
-      {/* Hero Section with CTA */}
-      <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
-        {/* Image Side */}
-        <div className="relative h-[300px] lg:h-auto">
-          <img 
-            src={heroImage} 
-            alt="Morris Mbetsa Innovation Training Program" 
-            className="w-full h-full object-cover"
-            data-testid="img-about-hero"
-          />
-        </div>
+      {/* Hero Section with CTA - Elevated Card Style */}
+      <section className="bg-muted/30 py-12 lg:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-card rounded-lg shadow-lg overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[400px]">
+            {/* Image Side */}
+            <div className="relative h-[300px] lg:h-auto">
+              <img 
+                src={heroImage} 
+                alt="Morris Mbetsa Innovation Training Program" 
+                className="w-full h-full object-cover"
+                data-testid="img-about-hero"
+              />
+            </div>
 
-        {/* Content Side */}
-        <div className="bg-primary flex items-center justify-center p-8 lg:p-16">
-          <div className="max-w-xl text-center lg:text-left">
-            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4" data-testid="text-hero-title">
-              Join Our Innovation Community
-            </h2>
-            <p className="text-lg text-white/90 mb-2" data-testid="text-hero-subtitle">
-              2025 enrollment is now open
-            </p>
-            <p className="text-white/80 mb-8 leading-relaxed" data-testid="text-hero-description">
-              We don't just give students an education and experiences that set them up for success in a career. 
-              We help them succeed in their career—to discover a field they're passionate about and dare to lead it.
-            </p>
-            <Button 
-              size="lg"
-              className="bg-secondary hover:bg-secondary/90 text-white font-semibold"
-              onClick={scrollToRegistration}
-              data-testid="button-register-now"
-            >
-              Register Now
-            </Button>
+            {/* Content Side */}
+            <div className="bg-primary flex items-center justify-center p-8 lg:p-12">
+              <div className="max-w-xl">
+                <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3" data-testid="text-hero-title">
+                  Join Our Innovation Community
+                </h2>
+                <p className="text-lg text-secondary mb-4" data-testid="text-hero-subtitle">
+                  2025 enrollment is now open
+                </p>
+                <p className="text-white/80 mb-8 leading-relaxed" data-testid="text-hero-description">
+                  We don't just give students an education and experiences that set them up for success in a career. 
+                  We help them succeed in their career—to discover a field they're passionate about and dare to lead it.
+                </p>
+                <Button 
+                  size="lg"
+                  className="bg-secondary hover:bg-secondary/90 text-white font-semibold"
+                  onClick={scrollToRegistration}
+                  data-testid="button-register-now"
+                >
+                  Register Now
+                </Button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
