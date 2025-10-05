@@ -14,6 +14,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useEffect } from "react";
+import heroImage from "@assets/65_1759650593551.png";
 
 const programs = [
   { id: "young-innovators", name: "Young Innovators", ageRange: "8-12 years" },
@@ -92,27 +93,53 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-background py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-background">
+      {/* Hero Section */}
+      <section 
+        className="relative h-[400px] w-full flex items-center overflow-hidden"
+        data-testid="section-hero-register"
+      >
+        {/* Background Image */}
+        <div 
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url(${heroImage})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat'
+          }}
+        />
+
+        {/* Dark overlay for better text readability */}
+        <div className="absolute inset-0 bg-black/50" />
+
+        {/* Back Button - Positioned over hero */}
         <Button 
           variant="ghost" 
           onClick={handleBack}
-          className="mb-6"
+          className="absolute top-4 left-4 z-20 text-white hover:bg-white/20 hover:text-white"
           data-testid="button-back"
         >
           <ArrowLeft className="h-4 w-4 mr-2" />
           Back to Home
         </Button>
 
-        <div className="text-center mb-8">
-          <Badge className="mb-4 bg-primary text-white" data-testid="badge-register">Register</Badge>
-          <h1 className="text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-register-title">
-            Program Registration
-          </h1>
-          <p className="text-lg text-muted-foreground" data-testid="text-register-description">
-            Complete the form below to register for the Morris Mbetsa Innovation Training Program
-          </p>
+        {/* Content */}
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 text-center">
+          <div className="max-w-3xl mx-auto">
+            <Badge className="mb-4 bg-secondary text-white" data-testid="badge-register">Register Now</Badge>
+            <h1 className="text-white text-3xl sm:text-4xl lg:text-5xl font-bold mb-4" data-testid="text-register-title">
+              Join Our Innovation Community
+            </h1>
+            <p className="text-white text-base sm:text-lg leading-relaxed" data-testid="text-register-description">
+              Complete the form below to register for the Morris Mbetsa Innovation Training Program
+            </p>
+          </div>
         </div>
+      </section>
+
+      {/* Form Section */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
         <Card className="shadow-xl">
           <CardHeader className="bg-primary/5">
