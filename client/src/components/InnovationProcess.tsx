@@ -1,151 +1,113 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Lightbulb, Cog, Hammer, Package } from "lucide-react";
-import processImage from "@assets/generated_images/Innovation_process_diagram_f85924bb.png";
+import { Target, Brain, Wrench, Rocket, ArrowRight } from "lucide-react";
 
 const steps = [
   {
     id: 1,
-    title: "Identify Problem",
+    title: "IDENTIFY PROBLEM",
     description: "Students learn to observe their environment and identify real-world problems that need solving.",
-    icon: Lightbulb,
-    color: "bg-chart-1",
-    details: ["Research techniques", "Problem validation", "Market analysis", "User interviews"]
+    icon: Target,
+    color: "bg-blue-500"
   },
   {
     id: 2,
-    title: "Design Solution",
+    title: "DESIGN SOLUTION",
     description: "Using creative thinking and design methodology to develop innovative solutions.",
-    icon: Cog,
-    color: "bg-chart-2",
-    details: ["Brainstorming sessions", "Design thinking", "Sketching & wireframes", "Solution validation"]
+    icon: Brain,
+    color: "bg-green-500"
   },
   {
     id: 3,
-    title: "Build Prototype",
+    title: "BUILD PROTOTYPE",
     description: "Hands-on creation of working prototypes using modern tools and technologies.",
-    icon: Hammer,
-    color: "bg-chart-3",
-    details: ["3D printing", "Electronics", "Programming", "Testing & iteration"]
+    icon: Wrench,
+    color: "bg-orange-500"
   },
   {
     id: 4,
-    title: "Package Product",
+    title: "PACKAGE PRODUCT",
     description: "Learn business skills to package and present solutions ready for the market.",
-    icon: Package,
-    color: "bg-chart-4",
-    details: ["Business planning", "Marketing strategy", "Presentation skills", "Launch preparation"]
+    icon: Rocket,
+    color: "bg-purple-500"
   }
 ];
 
 export default function InnovationProcess() {
-  const handleStepClick = (stepId: number) => {
-    console.log(`Step ${stepId} clicked`);
+  const scrollToRegistration = () => {
+    document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section className="py-20 bg-background relative overflow-hidden" id="program">
-      {/* Decorative elements */}
-      <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-primary/10 to-transparent"></div>
-      <div className="absolute -top-10 -left-10 w-40 h-40 bg-chart-2/20 rounded-full blur-3xl"></div>
-      <div className="absolute -bottom-10 -right-10 w-60 h-60 bg-chart-4/20 rounded-full blur-3xl"></div>
+    <section className="py-16 lg:py-20 bg-muted/30" id="program">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
-          <Badge className="mb-4" data-testid="badge-section">Our Methodology</Badge>
-          <h2 className="text-4xl font-bold text-foreground mb-6" data-testid="text-process-title">
+        <div className="text-center mb-12">
+          <Badge className="mb-4 bg-primary text-white" data-testid="badge-section">Our Methodology</Badge>
+          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-process-title">
             4-Step Innovation Process
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-process-description">
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-process-description">
             Our proven methodology takes students from problem identification to market-ready solutions, 
             guided by world-class mentors every step of the way.
           </p>
         </div>
 
-        {/* Process Diagram */}
-        <div className="mb-16">
-          <img 
-            src={processImage} 
-            alt="4-Step Innovation Process Diagram"
-            className="w-full max-w-4xl mx-auto rounded-xl shadow-lg"
-            data-testid="img-process-diagram"
-          />
+        {/* Visual Process Flow */}
+        <div className="mb-12">
+          <Card className="bg-card shadow-lg">
+            <CardContent className="p-8 lg:p-12">
+              <div className="flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-4">
+                {steps.map((step, index) => {
+                  const IconComponent = step.icon;
+                  return (
+                    <div key={step.id} className="flex items-center gap-4">
+                      {/* Step Circle */}
+                      <div className="flex flex-col items-center text-center">
+                        <div className={`${step.color} w-20 h-20 lg:w-24 lg:h-24 rounded-full flex items-center justify-center shadow-lg mb-3`}>
+                          <IconComponent className="h-10 w-10 lg:h-12 lg:w-12 text-white" strokeWidth={2} />
+                        </div>
+                        <h3 className="text-xs lg:text-sm font-bold text-foreground uppercase tracking-wide" data-testid={`text-step-label-${step.id}`}>
+                          {step.title}
+                        </h3>
+                      </div>
+                      
+                      {/* Arrow between steps */}
+                      {index < steps.length - 1 && (
+                        <ArrowRight className="hidden lg:block h-8 w-8 text-muted-foreground flex-shrink-0" />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Step Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Step Details Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           {steps.map((step) => {
             const IconComponent = step.icon;
             return (
               <Card 
                 key={step.id} 
-                className="hover-elevate cursor-pointer transition-all duration-300 border-2 border-transparent hover:border-primary/30 shadow-xl"
-                onClick={() => handleStepClick(step.id)}
+                className="hover-elevate transition-all duration-300"
                 data-testid={`card-step-${step.id}`}
               >
-                <CardContent className="p-6 relative">
-                  {/* Decorative corner */}
-                  <div className="absolute top-0 right-0 w-16 h-16 bg-gradient-to-bl from-primary/20 to-transparent rounded-bl-3xl"></div>
-                  
-                  {/* Animated Icon */}
-                  <div className={`${step.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-4 shadow-lg hover:scale-110 transition-transform duration-300 relative overflow-hidden`}>
-                    <IconComponent className="h-8 w-8 text-white relative z-10" />
-                    <div className="absolute inset-0 bg-white/20 rounded-2xl animate-pulse"></div>
+                <CardContent className="p-6">
+                  <div className={`${step.color} w-12 h-12 rounded-lg flex items-center justify-center mb-4`}>
+                    <IconComponent className="h-6 w-6 text-white" />
                   </div>
-
-                  {/* Step Number */}
-                  <Badge variant="outline" className="mb-3" data-testid={`badge-step-${step.id}`}>
-                    Step {step.id}
-                  </Badge>
-
-                  {/* Title */}
-                  <h3 className="text-xl font-bold text-foreground mb-3" data-testid={`text-step-title-${step.id}`}>
+                  <h3 className="text-lg font-bold text-foreground mb-3" data-testid={`text-step-title-${step.id}`}>
                     {step.title}
                   </h3>
-
-                  {/* Description */}
-                  <p className="text-muted-foreground mb-4" data-testid={`text-step-description-${step.id}`}>
+                  <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-step-description-${step.id}`}>
                     {step.description}
                   </p>
-
-                  {/* Details */}
-                  <ul className="space-y-2">
-                    {step.details.map((detail, index) => (
-                      <li key={index} className="flex items-center text-sm text-muted-foreground">
-                        <div className="w-1.5 h-1.5 bg-chart-2 rounded-full mr-2"></div>
-                        {detail}
-                      </li>
-                    ))}
-                  </ul>
                 </CardContent>
               </Card>
             );
           })}
-        </div>
-
-        {/* Call to Action */}
-        <div className="text-center mt-16">
-          <Card className="bg-primary text-primary-foreground p-8 border-2 border-primary shadow-2xl relative overflow-hidden">
-            {/* Animated background elements */}
-            <div className="absolute top-4 left-4 w-8 h-8 bg-secondary/40 rounded-full animate-bounce"></div>
-            <div className="absolute bottom-4 right-4 w-6 h-6 bg-secondary/40 rounded-full animate-bounce delay-500"></div>
-            
-            <div className="relative z-10">
-              <h3 className="text-3xl font-bold mb-4" data-testid="text-cta-title">
-                Ready to Start Your Child's Innovation Journey?
-              </h3>
-              <p className="text-xl mb-6 text-primary-foreground/95" data-testid="text-cta-description">
-                Join hundreds of young innovators learning to solve real-world problems
-              </p>
-              <button 
-                className="bg-secondary hover:bg-secondary/90 text-white font-bold px-10 py-4 rounded-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
-                onClick={() => console.log('Start Journey clicked')}
-                data-testid="button-start-journey"
-              >
-                Start the Journey
-              </button>
-            </div>
-          </Card>
         </div>
       </div>
     </section>
