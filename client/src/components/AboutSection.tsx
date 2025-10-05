@@ -75,8 +75,8 @@ export default function AboutSection() {
         </div>
       </section>
 
-      {/* About Section - Kingston University Style */}
-      <section className="relative py-20 overflow-hidden">
+      {/* About Section - Part 1: Background Image with Overlay */}
+      <section className="relative py-16 lg:py-20 overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0">
           <img 
@@ -88,7 +88,7 @@ export default function AboutSection() {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start mb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
             {/* Logo/Branding Side */}
             <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-3 mb-6">
@@ -126,9 +126,13 @@ export default function AboutSection() {
               </button>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Features Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* About Section - Part 2: Solid Background with Feature Cards */}
+      <section className="bg-primary py-16 lg:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
                 icon: Target,
