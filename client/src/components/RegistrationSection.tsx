@@ -78,23 +78,13 @@ export default function RegistrationSection() {
             return (
               <Card 
                 key={program.id}
-                className={`overflow-hidden transition-all duration-300 ${
-                  program.highlighted 
-                    ? 'shadow-2xl scale-105 md:scale-110 z-10' 
-                    : 'shadow-lg hover-elevate'
-                }`}
+                className="overflow-hidden shadow-lg hover-elevate transition-all duration-300"
                 data-testid={`card-program-${program.id}`}
               >
                 {/* Header with icon and title */}
-                <div className={`p-6 text-center ${
-                  program.highlighted 
-                    ? 'bg-green-500 text-white' 
-                    : 'bg-gray-800 text-gray-300'
-                }`}>
+                <div className="p-6 text-center bg-gray-800 text-gray-300">
                   <div className="flex justify-center mb-3">
-                    <div className={`w-16 h-16 rounded-lg flex items-center justify-center ${
-                      program.highlighted ? 'bg-white/20' : 'bg-white/10'
-                    }`}>
+                    <div className="w-16 h-16 rounded-lg flex items-center justify-center bg-white/10">
                       <Icon className="h-8 w-8 text-white" />
                     </div>
                   </div>
@@ -136,11 +126,7 @@ export default function RegistrationSection() {
 
                   {/* CTA Button */}
                   <Button 
-                    className={`w-full ${
-                      program.highlighted 
-                        ? 'bg-green-500 hover:bg-green-600 text-white' 
-                        : 'bg-gray-800 hover:bg-gray-900 text-white'
-                    }`}
+                    className="w-full bg-gray-800 hover:bg-gray-900 text-white"
                     onClick={scrollToContact}
                     data-testid={`button-learn-more-${program.id}`}
                   >
