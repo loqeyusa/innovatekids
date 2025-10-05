@@ -60,14 +60,45 @@ export default function HeroSection() {
       className="relative h-[500px] lg:h-[550px] w-full flex items-center overflow-visible pb-32"
       data-testid="section-hero"
     >
-      {/* Background Image */}
+      {/* Background Images - Crossfade effect */}
       <div 
-        className="absolute inset-0 transition-opacity duration-500"
+        className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
         style={{
-          backgroundImage: `url(${currentSlide === 0 ? heroImage1 : currentSlide === 1 ? heroImage2 : currentSlide === 2 ? heroImage3 : heroImage4})`,
+          backgroundImage: `url(${heroImage1})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
+          backgroundRepeat: 'no-repeat',
+          opacity: currentSlide === 0 ? 1 : 0
+        }}
+      />
+      <div 
+        className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+        style={{
+          backgroundImage: `url(${heroImage2})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          opacity: currentSlide === 1 ? 1 : 0
+        }}
+      />
+      <div 
+        className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+        style={{
+          backgroundImage: `url(${heroImage3})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          opacity: currentSlide === 2 ? 1 : 0
+        }}
+      />
+      <div 
+        className="absolute inset-0 transition-opacity duration-1000 ease-in-out"
+        style={{
+          backgroundImage: `url(${heroImage4})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+          opacity: currentSlide === 3 ? 1 : 0
         }}
       />
 
