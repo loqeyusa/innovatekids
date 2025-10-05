@@ -100,7 +100,7 @@ export default function Header() {
             {/* Navigation */}
             <nav className="flex items-center gap-8">
               <a 
-                href="/#home" 
+                href="#home" 
                 className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
                 data-testid="link-home"
               >
@@ -110,7 +110,7 @@ export default function Header() {
                 )}
               </a>
               <a 
-                href="/#about" 
+                href="#about" 
                 className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
                 data-testid="link-about"
               >
@@ -214,10 +214,10 @@ export default function Header() {
           {isMenuOpen && (
             <div className="md:hidden bg-background border-t border-border py-4">
               <nav className="flex flex-col space-y-4 px-4">
-                <a href="/#home" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-home">
+                <a href="#home" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-home">
                   Home
                 </a>
-                <a href="/#about" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-about">
+                <a href="#about" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-about">
                   About
                 </a>
                 <a href="#program" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-program">
