@@ -58,8 +58,9 @@ export default function AboutSection() {
                   2025 enrollment is now open
                 </p>
                 <p className="text-white/80 mb-8 leading-relaxed" data-testid="text-hero-description">
-                  We don't just give students an education and experiences that set them up for success in a career. 
-                  We help them succeed in their career—to discover a field they're passionate about and dare to lead it.
+                  Hi, my name is Morris Mbetsa. I'm an innovator, engineer, and educator passionate about empowering the next generation 
+                  of problem-solvers. Through this program, we don't just give students an education and experiences that set them up for 
+                  success in a career. We help them succeed in their career—to discover a field they're passionate about and dare to lead it.
                 </p>
                 <Button 
                   size="lg"
