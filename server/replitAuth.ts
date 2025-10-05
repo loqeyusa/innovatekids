@@ -167,3 +167,35 @@ export const isAdmin: RequestHandler = async (req, res, next) => {
 
   next();
 };
+
+export const isStudent: RequestHandler = async (req, res, next) => {
+  const user = req.user as any;
+  
+  if (!req.isAuthenticated() || !user.claims?.sub) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+
+  const dbUser = await storage.getUser(user.claims.sub);
+  
+  if (!dbUser || dbUser.role !== "student") {
+    return res.status(403).json({ message: "Forbidden: Student access required" });
+  }
+
+  next();
+};
+
+export const isMentor: RequestHandler = async (req, res, next) => {
+  const user = req.user as any;
+  
+  if (!req.isAuthenticated() || !user.claims?.sub) {
+    return res.status(401).json({ message: "Unauthorized" });
+  }
+
+  const dbUser = await storage.getUser(user.claims.sub);
+  
+  if (!dbUser || dbUser.role !== "mentor") {
+    return res.status(403).json({ message: "Forbidden: Mentor access required" });
+  }
+
+  next();
+};

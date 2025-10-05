@@ -32,6 +32,20 @@ export default function StudentPortal() {
     );
   }
 
+  if (user?.role !== "student") {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Card className="max-w-md">
+          <CardContent className="p-6 text-center">
+            <h2 className="text-xl font-bold mb-2">Access Denied</h2>
+            <p className="text-muted-foreground mb-4">This portal is for students only.</p>
+            <Button onClick={() => window.location.href = "/"}>Go Home</Button>
+          </CardContent>
+        </Card>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}

@@ -1,12 +1,14 @@
 import { Button } from "@/components/ui/button";
-import { Menu, X, Phone, Clock, MapPin, Facebook, Linkedin, Instagram, Mail } from "lucide-react";
+import { Menu, X, Phone, Clock, MapPin, Facebook, Linkedin, Instagram, Mail, LogIn, LogOut } from "lucide-react";
 import { useState, useEffect } from "react";
 import logoImage from "@assets/it logo 21_1759458870828.png";
 import logoWhite from "@assets/white _1759543961316.png";
+import { useAuth } from "@/hooks/useAuth";
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [currentHash, setCurrentHash] = useState(window.location.hash || "#home");
+  const { user, isAuthenticated } = useAuth();
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -16,6 +18,14 @@ export default function Header() {
     window.addEventListener("hashchange", handleHashChange);
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
+
+  const getPortalLink = () => {
+    if (!user) return null;
+    if (user.role === "admin") return "/admin";
+    if (user.role === "mentor") return "/mentor";
+    if (user.role === "student") return "/student";
+    return null;
+  };
 
   return (
     <header className="w-full bg-background sticky top-0 z-50">
@@ -37,13 +47,30 @@ export default function Header() {
 
             {/* Right - Quick Links and CTA */}
             <div className="flex items-center gap-6">
-              <a href="#student-portal" className="hover:text-white/80 transition-colors">Student Portal</a>
-              <Button 
-                className="bg-secondary hover:bg-secondary/90 text-white font-semibold px-4 py-1 h-auto text-sm"
-                data-testid="button-register-top"
-              >
-                Register Now
-              </Button>
+              {isAuthenticated && getPortalLink() && (
+                <a href={getPortalLink() || "#"} className="hover:text-white/80 transition-colors">
+                  My Portal
+                </a>
+              )}
+              {isAuthenticated ? (
+                <Button 
+                  onClick={() => window.location.href = "/api/logout"}
+                  className="bg-secondary hover:bg-secondary/90 text-white font-semibold px-4 py-1 h-auto text-sm"
+                  data-testid="button-logout-top"
+                >
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Log Out
+                </Button>
+              ) : (
+                <Button 
+                  onClick={() => window.location.href = "/api/login"}
+                  className="bg-secondary hover:bg-secondary/90 text-white font-semibold px-4 py-1 h-auto text-sm"
+                  data-testid="button-login-top"
+                >
+                  <LogIn className="h-4 w-4 mr-2" />
+                  Log In
+                </Button>
+              )}
             </div>
           </div>
         </div>
