@@ -131,7 +131,7 @@ export default function AboutSection() {
       </section>
 
       {/* About Section - Part 2: Solid Background with Feature Cards */}
-      <section className="bg-primary py-16 lg:py-20">
+      <section className="bg-primary py-8 lg:py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
@@ -163,16 +163,9 @@ export default function AboutSection() {
                 <h3 className="text-lg font-bold text-white mb-3" data-testid={`text-feature-title-${index}`}>
                   {feature.title}
                 </h3>
-                <p className="text-sm text-white/80 leading-relaxed mb-4" data-testid={`text-feature-description-${index}`}>
+                <p className="text-sm text-white/80 leading-relaxed" data-testid={`text-feature-description-${index}`}>
                   {feature.description}
                 </p>
-                <button 
-                  className="text-secondary hover:text-secondary/80 font-semibold text-sm transition-colors"
-                  onClick={scrollToRegistration}
-                  data-testid={`button-learn-more-${index}`}
-                >
-                  Learn More
-                </button>
               </div>
             ))}
           </div>
