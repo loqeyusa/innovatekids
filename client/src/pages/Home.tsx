@@ -22,8 +22,8 @@ export default function Home() {
       {/* Main Content */}
       <main>
         <HeroSection />
-        <AboutSection />
         <QuickLinks />
+        <AboutSection />
         <InnovationProcess />
         <MentorSection />
         <RegistrationSection />
