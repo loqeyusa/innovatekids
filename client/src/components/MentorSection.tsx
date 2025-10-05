@@ -1,7 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { MapPin, Star, Users } from "lucide-react";
 import femaleMentorImage from "@assets/generated_images/Female_software_engineer_mentor_1b1f7835.png";
 import maleMentorImage from "@assets/generated_images/Male_hardware_engineer_mentor_314dc536.png";
 
@@ -62,14 +60,6 @@ const mentors = [
 ];
 
 export default function MentorSection() {
-  const handleMentorClick = (mentorId: number) => {
-    console.log(`Mentor ${mentorId} profile clicked`);
-  };
-
-  const handleConnectClick = (mentorId: number, mentorName: string) => {
-    console.log(`Connect with ${mentorName} clicked`);
-  };
-
   return (
     <section className="py-16 bg-primary/10" id="mentors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -77,11 +67,11 @@ export default function MentorSection() {
         <div className="text-center mb-12">
           <Badge className="mb-4 bg-primary text-white" data-testid="badge-mentors">Global Network</Badge>
           <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-mentors-title">
-            Learn from World-Class Engineers
+            Learn from Real-World Professionals
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-mentors-description">
-            Our students learn directly from top hardware and software engineers at leading tech companies 
-            who share their real-world experience and inspire the next generation.
+            Our students learn from everyday professionals who solve real problems and want to share 
+            their practical experience with young people and kids.
           </p>
         </div>
 
@@ -128,23 +118,9 @@ export default function MentorSection() {
                   </div>
 
                   {/* Bio */}
-                  <p className="text-sm text-muted-foreground mb-4 line-clamp-3" data-testid={`text-mentor-bio-${mentor.id}`}>
+                  <p className="text-sm text-muted-foreground line-clamp-3" data-testid={`text-mentor-bio-${mentor.id}`}>
                     {mentor.bio}
                   </p>
-
-                  {/* Connect Button */}
-                  <Button 
-                    className="w-full" 
-                    variant="outline"
-                    size="sm"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleConnectClick(mentor.id, mentor.name);
-                    }}
-                    data-testid={`button-connect-${mentor.id}`}
-                  >
-                    Connect
-                  </Button>
                 </div>
               </CardContent>
             </Card>
