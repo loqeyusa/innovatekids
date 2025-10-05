@@ -140,12 +140,12 @@ export default function Header() {
                 )}
               </a>
               <a 
-                href="#contact" 
+                href="#registration" 
                 className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
-                data-testid="link-contact"
+                data-testid="link-join-us"
               >
-                Contact
-                {currentHash === "#contact" && (
+                Join Us
+                {currentHash === "#registration" && (
                   <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
                 )}
               </a>
@@ -226,8 +226,8 @@ export default function Header() {
                 <a href="#mentors" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-mentors">
                   Mentors
                 </a>
-                <a href="#contact" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-contact">
-                  Contact
+                <a href="#registration" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-join-us">
+                  Join Us
                 </a>
                 <div className="flex items-center gap-3 pt-4">
                   <a 
