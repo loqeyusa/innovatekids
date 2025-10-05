@@ -31,11 +31,17 @@ The application uses a custom design system documented in `design_guidelines.md`
 - Theme support: Light and dark modes with CSS custom properties
 
 **Component Structure:**
-- Page components in `client/src/pages/` (Home, Register, NotFound)
+- Page components in `client/src/pages/`:
+  - **Home**: Main landing page with hero, features, and registration
+  - **Register**: Multi-child registration form
+  - **AdminDashboard**: Admin-only page to view all registrations
+  - **StudentPortal**: Student-specific portal (placeholder UI, role-protected)
+  - **MentorPortal**: Mentor-specific portal (placeholder UI, role-protected)
+  - **NotFound**: 404 error page
 - Reusable components in `client/src/components/`:
-  - **Header**: Clean mobile-first navigation with simplified logo display and hamburger menu
+  - **Header**: Clean mobile-first navigation with login/logout, role-based "My Portal" link
   - **HeroSection**: Carousel-based hero with centered text overlay optimized for mobile
-  - **QuickLinks**: Icon-based quick navigation section (new component added Oct 2025)
+  - **QuickLinks**: Icon-based quick navigation section (added Oct 2025)
   - **InnovationProcess**: 4-step methodology visualization
   - **AboutSection**: Kingston University-inspired about section with split hero, program description, and features grid (integrated into home page Oct 2025)
   - **MentorSection**: Global mentor showcase
@@ -43,6 +49,7 @@ The application uses a custom design system documented in `design_guidelines.md`
   - **Footer**: Comprehensive footer with newsletter subscription
 - UI primitives in `client/src/components/ui/` (shadcn/ui components)
 - Theme management through ThemeProvider component
+- **useAuth hook**: Custom hook for authentication state management
 
 **Key Features:**
 - **Mobile-first responsive design** inspired by clean university layouts
@@ -59,6 +66,16 @@ The application uses a custom design system documented in `design_guidelines.md`
   - Form validation using React Hook Form and Zod
   - TanStack mutation for API submission
   - Toast notifications for success/error feedback
+- **Authentication system** using Replit Auth (OIDC):
+  - Login/logout functionality in header
+  - Session management with PostgreSQL-backed sessions
+  - Role-based access control (admin, student, mentor)
+  - Protected routes with client and server-side guards
+- **Role-based portals**:
+  - Admin dashboard to view all registrations
+  - Student portal (placeholder UI, ready for student features)
+  - Mentor portal (placeholder UI, ready for mentor features)
+  - Role-specific navigation from header "My Portal" link
 - Newsletter subscription functionality
 - Social media integration
 - Hash-based navigation for smooth scrolling between sections
@@ -74,30 +91,43 @@ The application uses a custom design system documented in `design_guidelines.md`
 
 **Server Structure:**
 - Express server with custom routing in `server/routes.ts`
-- Storage abstraction layer in `server/storage.ts` (currently in-memory implementation)
+- Storage abstraction layer in `server/storage.ts` with PostgreSQL implementation
+- Authentication setup in `server/replitAuth.ts` (OIDC with Replit Auth)
 - Request/response logging middleware
 - Error handling middleware
 - Development-only Vite integration for HMR
 
 **Storage Layer Design:**
-The application uses an interface-based storage abstraction (`IStorage`) that currently implements an in-memory storage solution (`MemStorage`). This design allows for easy migration to database-backed storage without changing business logic.
+The application uses an interface-based storage abstraction (`IStorage`) implemented with PostgreSQL via Drizzle ORM (`DatabaseStorage`). This provides type-safe database operations with consistent API across the application.
 
 **Current Implementation:**
-- In-memory Map-based storage for users and registrations
-- User CRUD operations: getUser, getUserByUsername, createUser
+- PostgreSQL database with Drizzle ORM
+- User CRUD operations: getUser, getUserByUsername, createUser, upsertUser
 - Registration CRUD operations: createRegistration, getRegistration, getAllRegistrations
 - UUID generation for entity IDs
 
 **API Structure:**
 - All routes prefixed with `/api`
-- Registration endpoints:
-  - POST `/api/registrations` - Create new registration
-  - GET `/api/registrations` - Fetch all registrations
-  - GET `/api/registrations/:id` - Fetch single registration
+- **Authentication endpoints:**
+  - GET `/api/login` - Initiates OIDC login flow
+  - GET `/api/callback` - OIDC callback handler
+  - GET `/api/logout` - Logs out user and clears session
+  - GET `/api/auth/user` - Returns current user info (requires authentication)
+- **Registration endpoints:**
+  - POST `/api/registrations` - Create new registration (public)
+  - GET `/api/registrations` - Fetch all registrations (public, should be protected in production)
+  - GET `/api/registrations/:id` - Fetch single registration (public)
+- **Admin endpoints:**
+  - GET `/api/admin/registrations` - View all registrations (admin only, protected by isAuthenticated + isAdmin middleware)
+- **Role-based middleware:**
+  - `isAuthenticated` - Checks if user is logged in
+  - `isAdmin` - Checks if user has admin role
+  - `isStudent` - Checks if user has student role (ready for future student endpoints)
+  - `isMentor` - Checks if user has mentor role (ready for future mentor endpoints)
 - RESTful conventions
 - JSON request/response format
 - Zod validation on all POST requests
-- Session-based authentication pattern (infrastructure present)
+- Session-based authentication with PostgreSQL session store
 
 ### Data Storage
 
@@ -108,13 +138,14 @@ The application uses an interface-based storage abstraction (`IStorage`) that cu
 - **Migrations:** Output to `./migrations` directory
 
 **Current Schema:**
-- **users table:** id (UUID), username (unique), password
+- **users table:** id (UUID), username (unique), password (nullable), role (admin/student/mentor, defaults to student)
+- **sessions table:** sid (primary key), sess (JSONB), expire (timestamp) - used for Replit Auth session storage
 - **registrations table:** id (UUID), program, parentName, email, phone (optional), children (JSONB array of: name, age, interests (optional), experience (optional))
 - Zod validation schemas using drizzle-zod integration
 - Type-safe insertions with TypeScript inference
 - Child type defined separately for reusable validation across the schema
 
-**Note:** The application is configured for PostgreSQL but currently uses in-memory storage. Database integration is ready but not yet implemented in the storage layer.
+**Note:** The application is now using PostgreSQL database with full authentication support. Sessions are stored in the database for persistent login state.
 
 ### External Dependencies
 
