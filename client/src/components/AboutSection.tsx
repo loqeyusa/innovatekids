@@ -1,13 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { GraduationCap, Globe, Lightbulb, Users, ArrowRight } from "lucide-react";
-import { Link } from "wouter";
 import heroImage from "@assets/stock_images/morris_mbetsa_teachi_b4ccc94f.jpg";
 
-export default function AboutUs() {
+export default function AboutSection() {
   const scrollToRegistration = () => {
-    window.location.href = "/#registration";
+    document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const features = [
@@ -34,7 +32,7 @@ export default function AboutUs() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div id="about">
       {/* Hero Section with CTA */}
       <section className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
         {/* Image Side */}
@@ -50,9 +48,9 @@ export default function AboutUs() {
         {/* Content Side */}
         <div className="bg-primary flex items-center justify-center p-8 lg:p-16">
           <div className="max-w-xl text-center lg:text-left">
-            <h1 className="text-3xl lg:text-4xl font-bold text-white mb-4" data-testid="text-hero-title">
+            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-4" data-testid="text-hero-title">
               Join Our Innovation Community
-            </h1>
+            </h2>
             <p className="text-lg text-white/90 mb-2" data-testid="text-hero-subtitle">
               2025 enrollment is now open
             </p>
@@ -110,14 +108,6 @@ export default function AboutUs() {
                 real prototypes and products. As a pioneer in youth innovation education, the program has created pathways for young 
                 inventors to develop both technical skills and entrepreneurial mindsets.
               </p>
-              <Link href="/programs">
-                <button 
-                  className="text-secondary hover:text-secondary/80 font-semibold inline-flex items-center gap-2 transition-colors"
-                  data-testid="button-read-more"
-                >
-                  Read More <ArrowRight className="w-4 h-4" />
-                </button>
-              </Link>
             </div>
           </div>
         </div>
@@ -140,17 +130,9 @@ export default function AboutUs() {
                   <h3 className="text-lg font-bold text-foreground mb-3" data-testid={`text-feature-title-${index}`}>
                     {feature.title}
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-4" data-testid={`text-feature-description-${index}`}>
+                  <p className="text-sm text-muted-foreground leading-relaxed" data-testid={`text-feature-description-${index}`}>
                     {feature.description}
                   </p>
-                  <Link href="/">
-                    <button 
-                      className="text-secondary hover:text-secondary/80 font-semibold text-sm inline-flex items-center gap-1 transition-colors"
-                      data-testid={`button-learn-more-${index}`}
-                    >
-                      Learn More <ArrowRight className="w-3 h-3" />
-                    </button>
-                  </Link>
                 </CardContent>
               </Card>
             ))}

@@ -74,28 +74,26 @@ export default function Header() {
 
             {/* Navigation */}
             <nav className="flex items-center gap-8">
-              <Link href="/">
-                <a 
-                  className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
-                  data-testid="link-home"
-                >
-                  Home
-                  {location === "/" && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
-                  )}
-                </a>
-              </Link>
-              <Link href="/about">
-                <a 
-                  className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
-                  data-testid="link-about"
-                >
-                  About
-                  {location === "/about" && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
-                  )}
-                </a>
-              </Link>
+              <a 
+                href="/#home" 
+                className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
+                data-testid="link-home"
+              >
+                Home
+                {currentHash === "#home" && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
+                )}
+              </a>
+              <a 
+                href="/#about" 
+                className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
+                data-testid="link-about"
+              >
+                About
+                {currentHash === "#about" && (
+                  <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-secondary"></span>
+                )}
+              </a>
               <a 
                 href="#program" 
                 className="relative text-foreground hover:text-primary transition-colors font-medium pb-2" 
@@ -191,16 +189,12 @@ export default function Header() {
           {isMenuOpen && (
             <div className="md:hidden bg-background border-t border-border py-4">
               <nav className="flex flex-col space-y-4 px-4">
-                <Link href="/">
-                  <a className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-home">
-                    Home
-                  </a>
-                </Link>
-                <Link href="/about">
-                  <a className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-about">
-                    About
-                  </a>
-                </Link>
+                <a href="/#home" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-home">
+                  Home
+                </a>
+                <a href="/#about" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-about">
+                  About
+                </a>
                 <a href="#program" className="text-foreground hover:text-primary transition-colors font-medium" data-testid="link-mobile-program">
                   Program
                 </a>

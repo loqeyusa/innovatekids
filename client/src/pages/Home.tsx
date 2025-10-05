@@ -2,6 +2,7 @@ import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import QuickLinks from "@/components/QuickLinks";
 import InnovationProcess from "@/components/InnovationProcess";
+import AboutSection from "@/components/AboutSection";
 import MentorSection from "@/components/MentorSection";
 import RegistrationSection from "@/components/RegistrationSection";
 import Footer from "@/components/Footer";
@@ -23,6 +24,7 @@ export default function Home() {
         <HeroSection />
         <QuickLinks />
         <InnovationProcess />
+        <AboutSection />
         <MentorSection />
         <RegistrationSection />
       </main>
