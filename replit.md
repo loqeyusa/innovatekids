@@ -31,7 +31,7 @@ The application uses a custom design system documented in `design_guidelines.md`
 - Theme support: Light and dark modes with CSS custom properties
 
 **Component Structure:**
-- Page components in `client/src/pages/` (Home, NotFound)
+- Page components in `client/src/pages/` (Home, Register, NotFound)
 - Reusable components in `client/src/components/`:
   - **Header**: Clean mobile-first navigation with simplified logo display and hamburger menu
   - **HeroSection**: Carousel-based hero with centered text overlay optimized for mobile
@@ -39,7 +39,7 @@ The application uses a custom design system documented in `design_guidelines.md`
   - **InnovationProcess**: 4-step methodology visualization
   - **AboutSection**: Kingston University-inspired about section with split hero, program description, and features grid (integrated into home page Oct 2025)
   - **MentorSection**: Global mentor showcase
-  - **RegistrationSection**: Multi-tier program registration
+  - **RegistrationSection**: Pricing tier cards with "Register Now" CTAs
   - **Footer**: Comprehensive footer with newsletter subscription
 - UI primitives in `client/src/components/ui/` (shadcn/ui components)
 - Theme management through ThemeProvider component
@@ -52,7 +52,12 @@ The application uses a custom design system documented in `design_guidelines.md`
 - **Innovation process** visualization with 4-step methodology
 - **About section** with Kingston University-inspired layout (split hero, program description, features grid) positioned after innovation process
 - **Global mentor showcase** with profiles and specializations
-- **Multi-tier registration system** (Young Innovators 8-12, Teen Builders 13-16, Future Leaders 17-18)
+- **Registration flow** with two-page system:
+  - Pricing tier cards (Young Innovators 8-12, Teen Builders 13-16, Future Leaders 17-18) with orange "Register Now" buttons
+  - Dedicated registration page with pre-filled program selection
+  - Form validation using React Hook Form and Zod
+  - TanStack mutation for API submission
+  - Toast notifications for success/error feedback
 - Newsletter subscription functionality
 - Social media integration
 - Hash-based navigation for smooth scrolling between sections
@@ -77,14 +82,20 @@ The application uses a custom design system documented in `design_guidelines.md`
 The application uses an interface-based storage abstraction (`IStorage`) that currently implements an in-memory storage solution (`MemStorage`). This design allows for easy migration to database-backed storage without changing business logic.
 
 **Current Implementation:**
-- In-memory Map-based storage for users
-- CRUD operations: getUser, getUserByUsername, createUser
+- In-memory Map-based storage for users and registrations
+- User CRUD operations: getUser, getUserByUsername, createUser
+- Registration CRUD operations: createRegistration, getRegistration, getAllRegistrations
 - UUID generation for entity IDs
 
 **API Structure:**
 - All routes prefixed with `/api`
-- RESTful conventions expected for future endpoints
+- Registration endpoints:
+  - POST `/api/registrations` - Create new registration
+  - GET `/api/registrations` - Fetch all registrations
+  - GET `/api/registrations/:id` - Fetch single registration
+- RESTful conventions
 - JSON request/response format
+- Zod validation on all POST requests
 - Session-based authentication pattern (infrastructure present)
 
 ### Data Storage
@@ -97,6 +108,7 @@ The application uses an interface-based storage abstraction (`IStorage`) that cu
 
 **Current Schema:**
 - **users table:** id (UUID), username (unique), password
+- **registrations table:** id (UUID), program, parentName, email, phone (optional), childName, childAge, interests (optional), experience (optional)
 - Zod validation schemas using drizzle-zod integration
 - Type-safe insertions with TypeScript inference
 
