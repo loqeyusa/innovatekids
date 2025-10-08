@@ -100,19 +100,6 @@ export default function RegistrationSection() {
                 </div>
 
                 <CardContent className="p-6 bg-card">
-                  {/* Price */}
-                  <div className="text-center mb-6">
-                    <div className="flex items-start justify-center">
-                      <span className="text-2xl font-bold text-foreground">$</span>
-                      <span className="text-5xl font-bold text-foreground" data-testid={`text-program-price-${program.id}`}>
-                        {program.price}
-                      </span>
-                    </div>
-                    <p className="text-sm text-muted-foreground mt-1" data-testid={`text-program-period-${program.id}`}>
-                      / {program.period}
-                    </p>
-                  </div>
-
                   {/* Features */}
                   <ul className="space-y-3 mb-6">
                     {program.features.map((feature, index) => (
