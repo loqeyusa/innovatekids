@@ -44,6 +44,8 @@ export const registrations = pgTable("registrations", {
   parentName: text("parent_name").notNull(),
   email: text("email").notNull(),
   phone: text("phone"),
+  country: text("country"),
+  location: text("location"),
   children: jsonb("children").notNull().$type<Child[]>(),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -53,6 +55,8 @@ export const insertRegistrationSchema = createInsertSchema(registrations).omit({
   createdAt: true,
 }).extend({
   children: z.array(childSchema).min(1, "At least one child is required"),
+  country: z.string().min(1, "Country is required"),
+  location: z.string().min(1, "Location is required"),
 });
 
 export type InsertRegistration = z.infer<typeof insertRegistrationSchema>;
