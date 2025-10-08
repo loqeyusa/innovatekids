@@ -88,7 +88,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4" />
-                <span data-testid="text-footer-phone">+1 (555) 123-4567</span>
+                <span data-testid="text-footer-phone">+1612 7300817</span>
               </div>
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4" />
