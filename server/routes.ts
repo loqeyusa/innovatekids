@@ -29,8 +29,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
         role: role,
       });
 
+      // Create a proper session object that matches the auth flow
+      const demoUser = {
+        claims: { 
+          sub: demoUserId,
+          email: `${role}@demo.com`,
+          first_name: role.charAt(0).toUpperCase() + role.slice(1),
+          last_name: "Demo"
+        },
+        expires_at: Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60), // 7 days from now
+      };
+
       // Create a session manually for demo user
-      (req as any).login({ claims: { sub: demoUserId } }, (err: any) => {
+      (req as any).login(demoUser, (err: any) => {
         if (err) {
           return res.status(500).json({ message: "Failed to create session" });
         }

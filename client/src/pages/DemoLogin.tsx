@@ -10,7 +10,8 @@ export default function DemoLogin() {
 
   const loginMutation = useMutation({
     mutationFn: async (role: string) => {
-      return await apiRequest("POST", "/api/demo-login", { role });
+      const res = await apiRequest("POST", "/api/demo-login", { role });
+      return await res.json();
     },
     onSuccess: (data: any) => {
       toast({
