@@ -1,5 +1,8 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Link } from "wouter";
+import { Users } from "lucide-react";
 import femaleMentorImage from "@assets/generated_images/Female_software_engineer_mentor_1b1f7835.png";
 import maleMentorImage from "@assets/generated_images/Male_hardware_engineer_mentor_314dc536.png";
 
@@ -125,6 +128,31 @@ export default function MentorSection() {
               </CardContent>
             </Card>
           ))}
+        </div>
+
+        {/* Call to Action for Mentor Registration */}
+        <div className="mt-16 text-center">
+          <Card className="max-w-3xl mx-auto bg-primary/5">
+            <CardContent className="p-8">
+              <Users className="w-12 h-12 mx-auto mb-4 text-primary" />
+              <h3 className="text-2xl font-bold text-foreground mb-4" data-testid="text-mentor-cta-title">
+                Are You a Hands-On Practitioner?
+              </h3>
+              <p className="text-muted-foreground mb-6" data-testid="text-mentor-cta-description">
+                Join our mentor network! We're looking for mechanics, fabricators, repair shop owners, 
+                and skilled tradespeople across Kenya to provide real-world experience to our trainees.
+              </p>
+              <Link href="/mentor-register">
+                <Button 
+                  size="lg" 
+                  className="bg-primary hover:bg-primary/90"
+                  data-testid="button-become-mentor"
+                >
+                  Become a Mentor
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
         </div>
       </div>
     </section>
