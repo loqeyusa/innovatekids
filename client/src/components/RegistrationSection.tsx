@@ -37,8 +37,8 @@ const programs = [
   },
   {
     id: "future-leaders",
-    name: "FUTURE LEADERS",
-    subtitle: "Ages 17-18 years",
+    name: "SOLUTION BUILDERS",
+    subtitle: "Ages 17 and above",
     price: "799",
     period: "12 months",
     icon: Building,
