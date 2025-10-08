@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import Home from "@/pages/Home";
 import Register from "@/pages/Register";
+import MentorRegister from "@/pages/MentorRegister";
 import Login from "@/pages/Login";
 import DemoLogin from "@/pages/DemoLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
@@ -18,6 +19,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/register" component={Register} />
+      <Route path="/mentor-register" component={MentorRegister} />
       <Route path="/login" component={Login} />
       <Route path="/demo-login" component={DemoLogin} />
       <Route path="/admin" component={AdminDashboard} />
