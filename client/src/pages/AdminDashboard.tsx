@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery } from "@tanstack/react-query";
@@ -6,8 +6,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { LogOut, Users, GraduationCap, CalendarDays } from "lucide-react";
-import { type Registration } from "@shared/schema";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { LogOut, Users, GraduationCap, CalendarDays, Wrench } from "lucide-react";
+import { type Registration, type MentorRegistration } from "@shared/schema";
 import { format } from "date-fns";
 
 export default function AdminDashboard() {
@@ -30,6 +31,11 @@ export default function AdminDashboard() {
 
   const { data: registrations, isLoading: registrationsLoading } = useQuery<Registration[]>({
     queryKey: ["/api/admin/registrations"],
+    enabled: isAuthenticated,
+  });
+
+  const { data: mentorRegistrations, isLoading: mentorRegistrationsLoading } = useQuery<MentorRegistration[]>({
+    queryKey: ["/api/admin/mentor-registrations"],
     enabled: isAuthenticated,
   });
 
@@ -57,6 +63,7 @@ export default function AdminDashboard() {
 
   const totalRegistrations = registrations?.length || 0;
   const totalChildren = registrations?.reduce((sum, reg) => sum + reg.children.length, 0) || 0;
+  const totalMentors = mentorRegistrations?.length || 0;
 
   const programCounts = registrations?.reduce((acc, reg) => {
     acc[reg.program] = (acc[reg.program] || 0) + 1;
@@ -92,7 +99,7 @@ export default function AdminDashboard() {
         {/* Stats Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Registrations</CardTitle>
               <Users className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
@@ -105,7 +112,7 @@ export default function AdminDashboard() {
           </Card>
 
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Students</CardTitle>
               <GraduationCap className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
@@ -118,77 +125,142 @@ export default function AdminDashboard() {
           </Card>
 
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Programs</CardTitle>
-              <CalendarDays className="h-4 w-4 text-muted-foreground" />
+            <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Total Mentors</CardTitle>
+              <Wrench className="h-4 w-4 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{Object.keys(programCounts).length}</div>
+              <div className="text-2xl font-bold" data-testid="text-total-mentors">{totalMentors}</div>
               <p className="text-xs text-muted-foreground">
-                Active programs
+                Mentors registered
               </p>
             </CardContent>
           </Card>
         </div>
 
-        {/* Registrations Table */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Registrations</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {registrationsLoading ? (
-              <p className="text-center text-muted-foreground py-8">Loading registrations...</p>
-            ) : registrations && registrations.length > 0 ? (
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead>Parent Name</TableHead>
-                      <TableHead>Email</TableHead>
-                      <TableHead>Phone</TableHead>
-                      <TableHead>Country</TableHead>
-                      <TableHead>Location</TableHead>
-                      <TableHead>Program</TableHead>
-                      <TableHead>Children</TableHead>
-                      <TableHead>Date</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {registrations.map((registration) => (
-                      <TableRow key={registration.id} data-testid={`row-registration-${registration.id}`}>
-                        <TableCell className="font-medium">{registration.parentName}</TableCell>
-                        <TableCell>{registration.email}</TableCell>
-                        <TableCell>{registration.phone || "-"}</TableCell>
-                        <TableCell>{registration.country || "-"}</TableCell>
-                        <TableCell>{registration.location || "-"}</TableCell>
-                        <TableCell>
-                          <Badge variant="outline">
-                            {registration.program.replace(/-/g, " ")}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex flex-col gap-1">
-                            {registration.children.map((child, idx) => (
-                              <span key={idx} className="text-sm">
-                                {child.name} ({child.age} years)
-                              </span>
-                            ))}
-                          </div>
-                        </TableCell>
-                        <TableCell>
-                          {registration.createdAt ? format(new Date(registration.createdAt), "MMM d, yyyy") : "-"}
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            ) : (
-              <p className="text-center text-muted-foreground py-8">No registrations yet.</p>
-            )}
-          </CardContent>
-        </Card>
+        {/* Registrations Tabs */}
+        <Tabs defaultValue="students" className="w-full">
+          <TabsList className="grid w-full max-w-md grid-cols-2">
+            <TabsTrigger value="students" data-testid="tab-students">Student Registrations</TabsTrigger>
+            <TabsTrigger value="mentors" data-testid="tab-mentors">Mentor Registrations</TabsTrigger>
+          </TabsList>
+
+          {/* Student Registrations Tab */}
+          <TabsContent value="students">
+            <Card>
+              <CardHeader>
+                <CardTitle>Student Registrations</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {registrationsLoading ? (
+                  <p className="text-center text-muted-foreground py-8">Loading registrations...</p>
+                ) : registrations && registrations.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Parent Name</TableHead>
+                          <TableHead>Email</TableHead>
+                          <TableHead>Phone</TableHead>
+                          <TableHead>Country</TableHead>
+                          <TableHead>Location</TableHead>
+                          <TableHead>Program</TableHead>
+                          <TableHead>Children</TableHead>
+                          <TableHead>Date</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {registrations.map((registration) => (
+                          <TableRow key={registration.id} data-testid={`row-registration-${registration.id}`}>
+                            <TableCell className="font-medium">{registration.parentName}</TableCell>
+                            <TableCell>{registration.email}</TableCell>
+                            <TableCell>{registration.phone || "-"}</TableCell>
+                            <TableCell>{registration.country || "-"}</TableCell>
+                            <TableCell>{registration.location || "-"}</TableCell>
+                            <TableCell>
+                              <Badge variant="outline">
+                                {registration.program.replace(/-/g, " ")}
+                              </Badge>
+                            </TableCell>
+                            <TableCell>
+                              <div className="flex flex-col gap-1">
+                                {registration.children.map((child, idx) => (
+                                  <span key={idx} className="text-sm">
+                                    {child.name} ({child.age} years)
+                                  </span>
+                                ))}
+                              </div>
+                            </TableCell>
+                            <TableCell>
+                              {registration.createdAt ? format(new Date(registration.createdAt), "MMM d, yyyy") : "-"}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-8">No student registrations yet.</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Mentor Registrations Tab */}
+          <TabsContent value="mentors">
+            <Card>
+              <CardHeader>
+                <CardTitle>Mentor Registrations</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {mentorRegistrationsLoading ? (
+                  <p className="text-center text-muted-foreground py-8">Loading mentor registrations...</p>
+                ) : mentorRegistrations && mentorRegistrations.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Name</TableHead>
+                          <TableHead>Email</TableHead>
+                          <TableHead>Phone</TableHead>
+                          <TableHead>Country</TableHead>
+                          <TableHead>Location</TableHead>
+                          <TableHead>Expertise</TableHead>
+                          <TableHead>Business</TableHead>
+                          <TableHead>Experience</TableHead>
+                          <TableHead>Date</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {mentorRegistrations.map((mentor) => (
+                          <TableRow key={mentor.id} data-testid={`row-mentor-${mentor.id}`}>
+                            <TableCell className="font-medium">{mentor.name}</TableCell>
+                            <TableCell>{mentor.email}</TableCell>
+                            <TableCell>{mentor.phone}</TableCell>
+                            <TableCell>{mentor.country || "-"}</TableCell>
+                            <TableCell>{mentor.location || "-"}</TableCell>
+                            <TableCell>
+                              <Badge variant="outline">
+                                {mentor.expertiseArea}
+                              </Badge>
+                            </TableCell>
+                            <TableCell>{mentor.businessName || "-"}</TableCell>
+                            <TableCell>{mentor.yearsOfExperience}</TableCell>
+                            <TableCell>
+                              {mentor.createdAt ? format(new Date(mentor.createdAt), "MMM d, yyyy") : "-"}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-8">No mentor registrations yet.</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );
