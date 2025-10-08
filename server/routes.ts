@@ -8,6 +8,40 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Set up authentication
   await setupAuth(app);
 
+  // Demo login endpoint (for testing/development)
+  app.post('/api/demo-login', async (req, res) => {
+    try {
+      const { role } = req.body;
+      
+      if (!['admin', 'student', 'mentor'].includes(role)) {
+        return res.status(400).json({ message: "Invalid role" });
+      }
+
+      // Create a demo user ID based on role
+      const demoUserId = `demo-${role}`;
+      
+      // Upsert the demo user
+      const user = await storage.upsertUser({
+        id: demoUserId,
+        email: `${role}@demo.com`,
+        firstName: role.charAt(0).toUpperCase() + role.slice(1),
+        lastName: "Demo",
+        role: role,
+      });
+
+      // Create a session manually for demo user
+      (req as any).login({ claims: { sub: demoUserId } }, (err: any) => {
+        if (err) {
+          return res.status(500).json({ message: "Failed to create session" });
+        }
+        res.json(user);
+      });
+    } catch (error) {
+      console.error("Demo login error:", error);
+      res.status(500).json({ message: "Failed to login" });
+    }
+  });
+
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {
