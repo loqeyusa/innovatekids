@@ -147,6 +147,8 @@ export default function AdminDashboard() {
                       <TableHead>Parent Name</TableHead>
                       <TableHead>Email</TableHead>
                       <TableHead>Phone</TableHead>
+                      <TableHead>Country</TableHead>
+                      <TableHead>Location</TableHead>
                       <TableHead>Program</TableHead>
                       <TableHead>Children</TableHead>
                       <TableHead>Date</TableHead>
@@ -158,6 +160,8 @@ export default function AdminDashboard() {
                         <TableCell className="font-medium">{registration.parentName}</TableCell>
                         <TableCell>{registration.email}</TableCell>
                         <TableCell>{registration.phone || "-"}</TableCell>
+                        <TableCell>{registration.country || "-"}</TableCell>
+                        <TableCell>{registration.location || "-"}</TableCell>
                         <TableCell>
                           <Badge variant="outline">
                             {registration.program.replace(/-/g, " ")}

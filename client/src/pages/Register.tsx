@@ -13,18 +13,78 @@ import { insertRegistrationSchema, type InsertRegistration } from "@shared/schem
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import heroImage from "@assets/65_1759650593551.png";
 
 const programs = [
   { id: "young-innovators", name: "Young Innovators", ageRange: "8-12 years" },
   { id: "teen-builders", name: "Teen Builders", ageRange: "13-16 years" },
-  { id: "future-leaders", name: "Future Leaders", ageRange: "17-18 years" }
+  { id: "future-leaders", name: "Solution Builders", ageRange: "17 and above" }
 ];
+
+const countryLocations: Record<string, string[]> = {
+  "Kenya": [
+    "Baringo", "Bomet", "Bungoma", "Busia", "Elgeyo Marakwet", "Embu", "Garissa",
+    "Homa Bay", "Isiolo", "Kajiado", "Kakamega", "Kericho", "Kiambu", "Kilifi",
+    "Kirinyaga", "Kisii", "Kisumu", "Kitui", "Kwale", "Laikipia", "Lamu", "Machakos",
+    "Makueni", "Mandera", "Marsabit", "Meru", "Migori", "Mombasa", "Murang'a", "Nairobi",
+    "Nakuru", "Nandi", "Narok", "Nyamira", "Nyandarua", "Nyeri", "Samburu", "Siaya",
+    "Taita Taveta", "Tana River", "Tharaka Nithi", "Trans Nzoia", "Turkana", "Uasin Gishu",
+    "Vihiga", "Wajir", "West Pokot"
+  ],
+  "United States": [
+    "Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", 
+    "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", 
+    "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", 
+    "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", 
+    "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", 
+    "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", 
+    "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", 
+    "Wisconsin", "Wyoming"
+  ],
+  "United Kingdom": [
+    "England", "Scotland", "Wales", "Northern Ireland"
+  ],
+  "Canada": [
+    "Alberta", "British Columbia", "Manitoba", "New Brunswick", "Newfoundland and Labrador",
+    "Northwest Territories", "Nova Scotia", "Nunavut", "Ontario", "Prince Edward Island",
+    "Quebec", "Saskatchewan", "Yukon"
+  ],
+  "Nigeria": [
+    "Abia", "Adamawa", "Akwa Ibom", "Anambra", "Bauchi", "Bayelsa", "Benue", "Borno",
+    "Cross River", "Delta", "Ebonyi", "Edo", "Ekiti", "Enugu", "Federal Capital Territory",
+    "Gombe", "Imo", "Jigawa", "Kaduna", "Kano", "Katsina", "Kebbi", "Kogi", "Kwara",
+    "Lagos", "Nasarawa", "Niger", "Ogun", "Ondo", "Osun", "Oyo", "Plateau", "Rivers",
+    "Sokoto", "Taraba", "Yobe", "Zamfara"
+  ],
+  "South Africa": [
+    "Gauteng", "Western Cape", "KwaZulu-Natal", "Eastern Cape", "Limpopo", 
+    "Mpumalanga", "North West", "Free State", "Northern Cape"
+  ],
+  "Ghana": [
+    "Ahafo", "Ashanti", "Bono", "Bono East", "Central", "Eastern", 
+    "Greater Accra", "North East", "Northern", "Oti", "Savannah", "Upper East", 
+    "Upper West", "Volta", "Western", "Western North"
+  ],
+  "Australia": [
+    "New South Wales", "Victoria", "Queensland", "Western Australia", "South Australia",
+    "Tasmania", "Australian Capital Territory", "Northern Territory"
+  ],
+  "India": [
+    "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", 
+    "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", 
+    "Madhya Pradesh", "Maharashtra", "Manipur", "Meghalaya", "Mizoram", "Nagaland", 
+    "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura", 
+    "Uttar Pradesh", "Uttarakhand", "West Bengal", "Andaman and Nicobar Islands", 
+    "Chandigarh", "Dadra and Nagar Haveli and Daman and Diu", "Delhi", "Jammu and Kashmir", 
+    "Ladakh", "Lakshadweep", "Puducherry"
+  ]
+};
 
 export default function Register() {
   const [location, setLocation] = useLocation();
   const { toast } = useToast();
+  const [selectedCountry, setSelectedCountry] = useState<string>("");
   
   const urlParams = new URLSearchParams(location.split('?')[1] || '');
   const programFromUrl = urlParams.get('program') || '';
@@ -36,6 +96,8 @@ export default function Register() {
       parentName: "",
       email: "",
       phone: "",
+      country: "",
+      location: "",
       children: [{ name: "", age: "", interests: "", experience: "" }]
     }
   });
@@ -50,6 +112,13 @@ export default function Register() {
       form.setValue('program', programFromUrl);
     }
   }, [programFromUrl, form]);
+
+  useEffect(() => {
+    const country = form.getValues().country;
+    if (country) {
+      setSelectedCountry(country);
+    }
+  }, [form]);
 
   const mutation = useMutation({
     mutationFn: async (data: InsertRegistration) => {
@@ -78,6 +147,8 @@ export default function Register() {
     const cleanedData: InsertRegistration = {
       ...data,
       phone: data.phone || undefined,
+      country: data.country || "",
+      location: data.location || "",
       children: data.children.map(child => ({
         name: child.name,
         age: child.age,
@@ -236,6 +307,69 @@ export default function Register() {
                       </FormItem>
                     )}
                   />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                    <FormField
+                      control={form.control}
+                      name="country"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Country *</FormLabel>
+                          <Select 
+                            onValueChange={(value) => {
+                              field.onChange(value);
+                              setSelectedCountry(value);
+                              form.setValue("location", "");
+                            }} 
+                            value={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger data-testid="select-country">
+                                <SelectValue placeholder="Select country" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {Object.keys(countryLocations).map((country) => (
+                                <SelectItem key={country} value={country}>
+                                  {country}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="location"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Location (City/County/State) *</FormLabel>
+                          <Select 
+                            onValueChange={field.onChange} 
+                            value={field.value}
+                            disabled={!selectedCountry}
+                          >
+                            <FormControl>
+                              <SelectTrigger data-testid="select-location">
+                                <SelectValue placeholder={selectedCountry ? "Select location" : "Select country first"} />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {selectedCountry && countryLocations[selectedCountry]?.map((loc) => (
+                                <SelectItem key={loc} value={loc}>
+                                  {loc}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
                 </div>
 
                 <div className="border-t pt-6">
@@ -392,11 +526,11 @@ export default function Register() {
               </a>
               <span className="hidden sm:inline text-muted-foreground">|</span>
               <a 
-                href="tel:+15551234567" 
+                href="tel:+16127300817" 
                 className="text-primary hover:underline"
                 data-testid="link-contact-phone"
               >
-                +1 (555) 123-4567
+                +1612 7300817
               </a>
             </div>
           </CardContent>
