@@ -34,7 +34,8 @@ The application uses a custom design system documented in `design_guidelines.md`
 - Page components in `client/src/pages/`:
   - **Home**: Main landing page with hero, features, and registration
   - **Register**: Multi-child registration form
-  - **AdminDashboard**: Admin-only page to view all registrations
+  - **MentorRegister**: Mentor registration form for hands-on practitioners (added Oct 2025)
+  - **AdminDashboard**: Admin-only page to view all registrations (student and mentor)
   - **StudentPortal**: Student-specific portal (placeholder UI, role-protected)
   - **MentorPortal**: Mentor-specific portal (placeholder UI, role-protected)
   - **NotFound**: 404 error page
@@ -44,7 +45,7 @@ The application uses a custom design system documented in `design_guidelines.md`
   - **QuickLinks**: Icon-based quick navigation section (added Oct 2025)
   - **InnovationProcess**: 4-step methodology visualization
   - **AboutSection**: Kingston University-inspired about section with split hero, program description, and features grid (integrated into home page Oct 2025)
-  - **MentorSection**: Global mentor showcase
+  - **MentorSection**: Global mentor showcase with "Become a Mentor" CTA for hands-on practitioners
   - **RegistrationSection**: Pricing tier cards with "Register Now" CTAs
   - **Footer**: Comprehensive footer with newsletter subscription
 - UI primitives in `client/src/components/ui/` (shadcn/ui components)
@@ -104,6 +105,7 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
 - PostgreSQL database with Drizzle ORM
 - User CRUD operations: getUser, getUserByUsername, createUser, upsertUser
 - Registration CRUD operations: createRegistration, getRegistration, getAllRegistrations
+- Mentor registration CRUD operations: createMentorRegistration, getMentorRegistration, getAllMentorRegistrations
 - UUID generation for entity IDs
 
 **API Structure:**
@@ -114,11 +116,14 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
   - GET `/api/logout` - Logs out user and clears session
   - GET `/api/auth/user` - Returns current user info (requires authentication)
 - **Registration endpoints:**
-  - POST `/api/registrations` - Create new registration (public)
-  - GET `/api/registrations` - Fetch all registrations (public, should be protected in production)
-  - GET `/api/registrations/:id` - Fetch single registration (public)
+  - POST `/api/registrations` - Create new student registration (public)
+  - GET `/api/registrations` - Fetch all student registrations (public, should be protected in production)
+  - GET `/api/registrations/:id` - Fetch single student registration (public)
+  - POST `/api/mentor-registrations` - Create new mentor registration (public)
 - **Admin endpoints:**
-  - GET `/api/admin/registrations` - View all registrations (admin only, protected by isAuthenticated + isAdmin middleware)
+  - GET `/api/admin/registrations` - View all student registrations (admin only, protected by isAuthenticated + isAdmin middleware)
+  - GET `/api/admin/mentor-registrations` - View all mentor registrations (admin only, protected by isAuthenticated + isAdmin middleware)
+  - GET `/api/admin/mentor-registrations/:id` - View single mentor registration (admin only)
 - **Role-based middleware:**
   - `isAuthenticated` - Checks if user is logged in
   - `isAdmin` - Checks if user has admin role
@@ -138,9 +143,10 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
 - **Migrations:** Output to `./migrations` directory
 
 **Current Schema:**
-- **users table:** id (UUID), username (unique), password (nullable), role (admin/student/mentor, defaults to student)
+- **users table:** id (UUID), email (unique), firstName, lastName, profileImageUrl, role (admin/student/mentor, defaults to student), createdAt, updatedAt
 - **sessions table:** sid (primary key), sess (JSONB), expire (timestamp) - used for Replit Auth session storage
-- **registrations table:** id (UUID), program, parentName, email, phone (optional), children (JSONB array of: name, age, interests (optional), experience (optional))
+- **registrations table:** id (UUID), program, parentName, email, phone (optional), country, location, children (JSONB array of: name, age, interests (optional), experience (optional)), createdAt
+- **mentor_registrations table:** id (UUID), name, email, phone, country, location, expertiseArea, businessName (optional), yearsOfExperience, skills, createdAt - for hands-on practitioners (mechanics, fabricators, repair shops, etc.) added Oct 2025
 - Zod validation schemas using drizzle-zod integration
 - Type-safe insertions with TypeScript inference
 - Child type defined separately for reusable validation across the schema
