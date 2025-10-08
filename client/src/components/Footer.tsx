@@ -84,7 +84,7 @@ export default function Footer() {
             <div className="space-y-3">
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                 <Mail className="h-4 w-4" />
-                <span data-testid="text-footer-email">hello@morrismbetsa.academy</span>
+                <span data-testid="text-footer-email">morris.mbetsa@numeraliot.com</span>
               </div>
               <div className="flex items-center space-x-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4" />

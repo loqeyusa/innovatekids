@@ -518,11 +518,11 @@ export default function Register() {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center text-sm">
               <a 
-                href="mailto:admissions@morrismbetsa.academy" 
+                href="mailto:morris.mbetsa@numeraliot.com" 
                 className="text-primary hover:underline"
                 data-testid="link-contact-email"
               >
-                admissions@morrismbetsa.academy
+                morris.mbetsa@numeraliot.com
               </a>
               <span className="hidden sm:inline text-muted-foreground">|</span>
               <a 

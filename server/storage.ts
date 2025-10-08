@@ -52,6 +52,8 @@ export class DatabaseStorage implements IStorage {
         parentName: insertRegistration.parentName,
         email: insertRegistration.email,
         phone: insertRegistration.phone ?? null,
+        country: insertRegistration.country ?? null,
+        location: insertRegistration.location ?? null,
         children: insertRegistration.children,
       })
       .returning();
