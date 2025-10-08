@@ -61,3 +61,29 @@ export const insertRegistrationSchema = createInsertSchema(registrations).omit({
 
 export type InsertRegistration = z.infer<typeof insertRegistrationSchema>;
 export type Registration = typeof registrations.$inferSelect;
+
+// Mentor registrations table
+export const mentorRegistrations = pgTable("mentor_registrations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  country: text("country"),
+  location: text("location"),
+  expertiseArea: text("expertise_area").notNull(),
+  businessName: text("business_name"),
+  yearsOfExperience: text("years_of_experience").notNull(),
+  skills: text("skills").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertMentorRegistrationSchema = createInsertSchema(mentorRegistrations).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  country: z.string().min(1, "Country is required"),
+  location: z.string().min(1, "Location is required"),
+});
+
+export type InsertMentorRegistration = z.infer<typeof insertMentorRegistrationSchema>;
+export type MentorRegistration = typeof mentorRegistrations.$inferSelect;
