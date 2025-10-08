@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertRegistrationSchema } from "@shared/schema";
+import { insertRegistrationSchema, insertMentorRegistrationSchema } from "@shared/schema";
 import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -99,6 +99,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching registration:", error);
       res.status(500).json({ error: "Failed to fetch registration" });
+    }
+  });
+
+  // Public mentor registration routes
+  app.post("/api/mentor-registrations", async (req, res) => {
+    try {
+      const validatedData = insertMentorRegistrationSchema.parse(req.body);
+      const mentorRegistration = await storage.createMentorRegistration(validatedData);
+      res.json(mentorRegistration);
+    } catch (error) {
+      console.error("Mentor registration error:", error);
+      res.status(400).json({ error: "Invalid mentor registration data" });
+    }
+  });
+
+  // Protected admin routes - only admins can view all mentor registrations
+  app.get("/api/admin/mentor-registrations", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const mentorRegistrations = await storage.getAllMentorRegistrations();
+      res.json(mentorRegistrations);
+    } catch (error) {
+      console.error("Error fetching mentor registrations:", error);
+      res.status(500).json({ error: "Failed to fetch mentor registrations" });
+    }
+  });
+
+  app.get("/api/admin/mentor-registrations/:id", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const mentorRegistration = await storage.getMentorRegistration(req.params.id);
+      if (!mentorRegistration) {
+        res.status(404).json({ error: "Mentor registration not found" });
+        return;
+      }
+      res.json(mentorRegistration);
+    } catch (error) {
+      console.error("Error fetching mentor registration:", error);
+      res.status(500).json({ error: "Failed to fetch mentor registration" });
     }
   });
 

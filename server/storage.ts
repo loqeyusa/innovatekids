@@ -1,6 +1,6 @@
-import { type User, type UpsertUser, type Registration, type InsertRegistration } from "@shared/schema";
+import { type User, type UpsertUser, type Registration, type InsertRegistration, type MentorRegistration, type InsertMentorRegistration } from "@shared/schema";
 import { db } from "./db";
-import { users, registrations } from "@shared/schema";
+import { users, registrations, mentorRegistrations } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
@@ -12,6 +12,10 @@ export interface IStorage {
   createRegistration(registration: InsertRegistration): Promise<Registration>;
   getRegistration(id: string): Promise<Registration | undefined>;
   getAllRegistrations(): Promise<Registration[]>;
+  // Mentor registration operations
+  createMentorRegistration(registration: InsertMentorRegistration): Promise<MentorRegistration>;
+  getMentorRegistration(id: string): Promise<MentorRegistration | undefined>;
+  getAllMentorRegistrations(): Promise<MentorRegistration[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -70,6 +74,36 @@ export class DatabaseStorage implements IStorage {
 
   async getAllRegistrations(): Promise<Registration[]> {
     return await db.select().from(registrations);
+  }
+
+  async createMentorRegistration(insertMentorRegistration: InsertMentorRegistration): Promise<MentorRegistration> {
+    const [mentorRegistration] = await db
+      .insert(mentorRegistrations)
+      .values({
+        name: insertMentorRegistration.name,
+        email: insertMentorRegistration.email,
+        phone: insertMentorRegistration.phone,
+        country: insertMentorRegistration.country ?? null,
+        location: insertMentorRegistration.location ?? null,
+        expertiseArea: insertMentorRegistration.expertiseArea,
+        businessName: insertMentorRegistration.businessName ?? null,
+        yearsOfExperience: insertMentorRegistration.yearsOfExperience,
+        skills: insertMentorRegistration.skills,
+      })
+      .returning();
+    return mentorRegistration;
+  }
+
+  async getMentorRegistration(id: string): Promise<MentorRegistration | undefined> {
+    const [mentorRegistration] = await db
+      .select()
+      .from(mentorRegistrations)
+      .where(eq(mentorRegistrations.id, id));
+    return mentorRegistration;
+  }
+
+  async getAllMentorRegistrations(): Promise<MentorRegistration[]> {
+    return await db.select().from(mentorRegistrations);
   }
 }
 
