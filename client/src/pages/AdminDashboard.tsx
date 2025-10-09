@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LogOut, Users, GraduationCap, CalendarDays, Wrench } from "lucide-react";
-import { type Registration, type MentorRegistration } from "@shared/schema";
+import { LogOut, Users, GraduationCap, CalendarDays, Wrench, Mail } from "lucide-react";
+import { type Registration, type MentorRegistration, type NewsletterSubscription } from "@shared/schema";
 import { format } from "date-fns";
 
 export default function AdminDashboard() {
@@ -39,6 +39,11 @@ export default function AdminDashboard() {
     enabled: isAuthenticated,
   });
 
+  const { data: newsletterSubscriptions, isLoading: newsletterSubscriptionsLoading } = useQuery<NewsletterSubscription[]>({
+    queryKey: ["/api/admin/newsletter-subscriptions"],
+    enabled: isAuthenticated,
+  });
+
   if (isLoading || !isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -64,6 +69,7 @@ export default function AdminDashboard() {
   const totalRegistrations = registrations?.length || 0;
   const totalChildren = registrations?.reduce((sum, reg) => sum + reg.children.length, 0) || 0;
   const totalMentors = mentorRegistrations?.length || 0;
+  const totalNewsletterSubscribers = newsletterSubscriptions?.length || 0;
 
   const programCounts = registrations?.reduce((acc, reg) => {
     acc[reg.program] = (acc[reg.program] || 0) + 1;
@@ -97,7 +103,7 @@ export default function AdminDashboard() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Registrations</CardTitle>
@@ -136,13 +142,27 @@ export default function AdminDashboard() {
               </p>
             </CardContent>
           </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Newsletter Subscribers</CardTitle>
+              <Mail className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-total-newsletter">{totalNewsletterSubscribers}</div>
+              <p className="text-xs text-muted-foreground">
+                Email subscribers
+              </p>
+            </CardContent>
+          </Card>
         </div>
 
         {/* Registrations Tabs */}
         <Tabs defaultValue="students" className="w-full">
-          <TabsList className="grid w-full max-w-md grid-cols-2">
+          <TabsList className="grid w-full max-w-2xl grid-cols-3">
             <TabsTrigger value="students" data-testid="tab-students">Student Registrations</TabsTrigger>
             <TabsTrigger value="mentors" data-testid="tab-mentors">Mentor Registrations</TabsTrigger>
+            <TabsTrigger value="newsletter" data-testid="tab-newsletter">Newsletter Subscribers</TabsTrigger>
           </TabsList>
 
           {/* Student Registrations Tab */}
@@ -256,6 +276,43 @@ export default function AdminDashboard() {
                   </div>
                 ) : (
                   <p className="text-center text-muted-foreground py-8">No mentor registrations yet.</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Newsletter Subscriptions Tab */}
+          <TabsContent value="newsletter">
+            <Card>
+              <CardHeader>
+                <CardTitle>Newsletter Subscribers</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {newsletterSubscriptionsLoading ? (
+                  <p className="text-center text-muted-foreground py-8">Loading newsletter subscribers...</p>
+                ) : newsletterSubscriptions && newsletterSubscriptions.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Email</TableHead>
+                          <TableHead>Subscribed Date</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {newsletterSubscriptions.map((subscription) => (
+                          <TableRow key={subscription.id} data-testid={`row-newsletter-${subscription.id}`}>
+                            <TableCell className="font-medium">{subscription.email}</TableCell>
+                            <TableCell>
+                              {subscription.createdAt ? format(new Date(subscription.createdAt), "MMM d, yyyy") : "-"}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-8">No newsletter subscribers yet.</p>
                 )}
               </CardContent>
             </Card>
