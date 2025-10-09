@@ -34,12 +34,14 @@ The application uses a custom design system documented in `design_guidelines.md`
 - Page components in `client/src/pages/`:
   - **Home**: Main landing page with hero, features, and registration
   - **Login**: Email/password login page with role-based redirection (Oct 2025)
-  - **Signup**: User registration page (creates student accounts only) (Oct 2025)
   - **Register**: Multi-child registration form
   - **MentorRegister**: Mentor registration form for hands-on practitioners (added Oct 2025)
   - **AdminDashboard**: Admin-only page to view all registrations (student and mentor)
   - **StudentPortal**: Student-specific portal (placeholder UI, role-protected)
   - **MentorPortal**: Mentor-specific portal (placeholder UI, role-protected)
+  - **PrivacyPolicy**: Comprehensive privacy policy page (Oct 2025)
+  - **TermsOfService**: Detailed terms of service page (Oct 2025)
+  - **RefundPolicy**: Complete refund policy page (Oct 2025)
   - **NotFound**: 404 error page
 - Reusable components in `client/src/components/`:
   - **Header**: Clean mobile-first navigation with login/logout, role-based "My Portal" link
@@ -49,7 +51,7 @@ The application uses a custom design system documented in `design_guidelines.md`
   - **AboutSection**: Kingston University-inspired about section with split hero, program description, and features grid (integrated into home page Oct 2025)
   - **MentorSection**: Global mentor showcase with "Become a Mentor" CTA for hands-on practitioners
   - **RegistrationSection**: Pricing tier cards with "Register Now" CTAs
-  - **Footer**: Comprehensive footer with newsletter subscription
+  - **Footer**: Comprehensive footer with newsletter subscription (saves to database Oct 2025) and links to policy pages
 - UI primitives in `client/src/components/ui/` (shadcn/ui components)
 - Theme management through ThemeProvider component
 - **useAuth hook**: Custom hook for authentication state management
@@ -70,19 +72,28 @@ The application uses a custom design system documented in `design_guidelines.md`
   - TanStack mutation for API submission
   - Toast notifications for success/error feedback
 - **Authentication system** using email/password with bcrypt:
-  - Email/password login and signup functionality
+  - Email/password login functionality (signup removed Oct 2025)
   - Session management with PostgreSQL-backed sessions (express-session + connect-pg-simple)
   - Role-based access control (admin, student, mentor)
   - Protected routes with client and server-side guards
   - Secure password hashing with bcrypt (10 salt rounds)
-  - Public signup creates "student" role only (security feature)
-  - Admin users must be created via protected `/api/admin/create-user` endpoint
+  - All users must be created by admins via protected `/api/admin/create-user` endpoint (Oct 2025)
 - **Role-based portals**:
   - Admin dashboard to view all registrations
   - Student portal (placeholder UI, ready for student features)
   - Mentor portal (placeholder UI, ready for mentor features)
   - Role-specific navigation from header "My Portal" link
-- Newsletter subscription functionality
+- **Newsletter subscription system** (Oct 2025):
+  - Email subscription form in footer with database persistence
+  - TanStack Query mutation with loading states and error handling
+  - Toast notifications for success/error feedback
+  - Duplicate email prevention with unique constraints
+  - Admin view of all newsletter subscriptions
+- **Legal pages** (Oct 2025):
+  - Privacy Policy with comprehensive data protection information
+  - Terms of Service with program rules and user agreements
+  - Refund Policy with detailed cancellation and refund conditions
+  - Footer links to all policy pages using wouter routing
 - Social media integration
 - Hash-based navigation for smooth scrolling between sections
 
@@ -112,6 +123,7 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
 - User CRUD operations: getUser, getUserByEmail, createUser, upsertUser (Oct 2025: added getUserByEmail for login)
 - Registration CRUD operations: createRegistration, getRegistration, getAllRegistrations
 - Mentor registration CRUD operations: createMentorRegistration, getMentorRegistration, getAllMentorRegistrations
+- Newsletter subscription operations: createNewsletterSubscription, getAllNewsletterSubscriptions (Oct 2025)
 - UUID generation for entity IDs
 - Password hashing with bcrypt (10 salt rounds)
 
@@ -119,7 +131,6 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
 - All routes prefixed with `/api`
 - **Authentication endpoints:**
   - POST `/api/login` - Email/password login with role-based session creation (Oct 2025)
-  - POST `/api/signup` - User registration (creates student role only) (Oct 2025)
   - POST `/api/logout` - Logs out user and destroys session (Oct 2025)
   - GET `/api/auth/user` - Returns current user info (requires authentication)
   - POST `/api/admin/create-user` - Create users with any role (admin only, Oct 2025)
@@ -128,6 +139,9 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
   - GET `/api/registrations` - Fetch all student registrations (public, should be protected in production)
   - GET `/api/registrations/:id` - Fetch single student registration (public)
   - POST `/api/mentor-registrations` - Create new mentor registration (public)
+- **Newsletter endpoints:** (Oct 2025)
+  - POST `/api/newsletter-subscribe` - Subscribe email to newsletter (public)
+  - GET `/api/admin/newsletter-subscriptions` - View all newsletter subscriptions (admin only)
 - **Admin endpoints:**
   - GET `/api/admin/registrations` - View all student registrations (admin only, protected by isAuthenticated + isAdmin middleware)
   - GET `/api/admin/mentor-registrations` - View all mentor registrations (admin only, protected by isAuthenticated + isAdmin middleware)
@@ -152,9 +166,10 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
 
 **Current Schema:**
 - **users table:** id (UUID), email (unique), password (bcrypt hash, Oct 2025), firstName, lastName, profileImageUrl, role (admin/student/mentor, defaults to student), createdAt, updatedAt
-- **sessions table:** sid (primary key), sess (JSONB), expire (timestamp) - used for Replit Auth session storage
+- **sessions table:** sid (primary key), sess (JSONB), expire (timestamp) - used for session storage
 - **registrations table:** id (UUID), program, parentName, email, phone (optional), country, location, children (JSONB array of: name, age, interests (optional), experience (optional)), createdAt
 - **mentor_registrations table:** id (UUID), name, email, phone, country, location, expertiseArea, businessName (optional), yearsOfExperience, skills, createdAt - for hands-on practitioners (mechanics, fabricators, repair shops, etc.) added Oct 2025
+- **newsletter_subscriptions table:** id (UUID), email (unique), createdAt - for newsletter email subscriptions (Oct 2025)
 - Zod validation schemas using drizzle-zod integration
 - Type-safe insertions with TypeScript inference
 - Child type defined separately for reusable validation across the schema
