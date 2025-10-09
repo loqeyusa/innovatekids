@@ -133,20 +133,6 @@ export default function Login() {
                 {loginMutation.isPending ? "Signing In..." : "Sign In"}
               </Button>
             </form>
-
-            <div className="mt-6 text-center text-sm text-muted-foreground">
-              <p>
-                Don't have an account?{" "}
-                <button
-                  type="button"
-                  className="text-primary hover:underline font-normal"
-                  onClick={() => setLocation('/signup')}
-                  data-testid="link-signup"
-                >
-                  Sign up
-                </button>
-              </p>
-            </div>
           </CardContent>
         </Card>
       </div>
