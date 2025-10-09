@@ -33,6 +33,8 @@ The application uses a custom design system documented in `design_guidelines.md`
 **Component Structure:**
 - Page components in `client/src/pages/`:
   - **Home**: Main landing page with hero, features, and registration
+  - **Login**: Email/password login page with role-based redirection (Oct 2025)
+  - **Signup**: User registration page (creates student accounts only) (Oct 2025)
   - **Register**: Multi-child registration form
   - **MentorRegister**: Mentor registration form for hands-on practitioners (added Oct 2025)
   - **AdminDashboard**: Admin-only page to view all registrations (student and mentor)
@@ -67,11 +69,14 @@ The application uses a custom design system documented in `design_guidelines.md`
   - Form validation using React Hook Form and Zod
   - TanStack mutation for API submission
   - Toast notifications for success/error feedback
-- **Authentication system** using Replit Auth (OIDC):
-  - Login/logout functionality in header
-  - Session management with PostgreSQL-backed sessions
+- **Authentication system** using email/password with bcrypt:
+  - Email/password login and signup functionality
+  - Session management with PostgreSQL-backed sessions (express-session + connect-pg-simple)
   - Role-based access control (admin, student, mentor)
   - Protected routes with client and server-side guards
+  - Secure password hashing with bcrypt (10 salt rounds)
+  - Public signup creates "student" role only (security feature)
+  - Admin users must be created via protected `/api/admin/create-user` endpoint
 - **Role-based portals**:
   - Admin dashboard to view all registrations
   - Student portal (placeholder UI, ready for student features)
@@ -93,28 +98,31 @@ The application uses a custom design system documented in `design_guidelines.md`
 **Server Structure:**
 - Express server with custom routing in `server/routes.ts`
 - Storage abstraction layer in `server/storage.ts` with PostgreSQL implementation
-- Authentication setup in `server/replitAuth.ts` (OIDC with Replit Auth)
+- Authentication with bcrypt password hashing and express-session
 - Request/response logging middleware
 - Error handling middleware
 - Development-only Vite integration for HMR
+- Role-based middleware: isAuthenticated, isAdmin, isStudent, isMentor
 
 **Storage Layer Design:**
 The application uses an interface-based storage abstraction (`IStorage`) implemented with PostgreSQL via Drizzle ORM (`DatabaseStorage`). This provides type-safe database operations with consistent API across the application.
 
 **Current Implementation:**
 - PostgreSQL database with Drizzle ORM
-- User CRUD operations: getUser, getUserByUsername, createUser, upsertUser
+- User CRUD operations: getUser, getUserByEmail, createUser, upsertUser (Oct 2025: added getUserByEmail for login)
 - Registration CRUD operations: createRegistration, getRegistration, getAllRegistrations
 - Mentor registration CRUD operations: createMentorRegistration, getMentorRegistration, getAllMentorRegistrations
 - UUID generation for entity IDs
+- Password hashing with bcrypt (10 salt rounds)
 
 **API Structure:**
 - All routes prefixed with `/api`
 - **Authentication endpoints:**
-  - GET `/api/login` - Initiates OIDC login flow
-  - GET `/api/callback` - OIDC callback handler
-  - GET `/api/logout` - Logs out user and clears session
+  - POST `/api/login` - Email/password login with role-based session creation (Oct 2025)
+  - POST `/api/signup` - User registration (creates student role only) (Oct 2025)
+  - POST `/api/logout` - Logs out user and destroys session (Oct 2025)
   - GET `/api/auth/user` - Returns current user info (requires authentication)
+  - POST `/api/admin/create-user` - Create users with any role (admin only, Oct 2025)
 - **Registration endpoints:**
   - POST `/api/registrations` - Create new student registration (public)
   - GET `/api/registrations` - Fetch all student registrations (public, should be protected in production)
@@ -143,7 +151,7 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
 - **Migrations:** Output to `./migrations` directory
 
 **Current Schema:**
-- **users table:** id (UUID), email (unique), firstName, lastName, profileImageUrl, role (admin/student/mentor, defaults to student), createdAt, updatedAt
+- **users table:** id (UUID), email (unique), password (bcrypt hash, Oct 2025), firstName, lastName, profileImageUrl, role (admin/student/mentor, defaults to student), createdAt, updatedAt
 - **sessions table:** sid (primary key), sess (JSONB), expire (timestamp) - used for Replit Auth session storage
 - **registrations table:** id (UUID), program, parentName, email, phone (optional), country, location, children (JSONB array of: name, age, interests (optional), experience (optional)), createdAt
 - **mentor_registrations table:** id (UUID), name, email, phone, country, location, expertiseArea, businessName (optional), yearsOfExperience, skills, createdAt - for hands-on practitioners (mechanics, fabricators, repair shops, etc.) added Oct 2025
