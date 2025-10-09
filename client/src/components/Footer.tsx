@@ -2,11 +2,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
-import { Facebook, Twitter, Instagram, Link, Mail, Phone, MapPin } from "lucide-react";
+import { Facebook, Twitter, Instagram, Link as LinkIcon, Mail, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { Link } from "wouter";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -68,7 +69,7 @@ export default function Footer() {
                 { icon: Facebook, name: "Facebook" },
                 { icon: Twitter, name: "Twitter" },
                 { icon: Instagram, name: "Instagram" },
-                { icon: Link, name: "Link" }
+                { icon: LinkIcon, name: "Link" }
               ].map(({ icon: Icon, name }) => (
                 <Button
                   key={name}
@@ -167,14 +168,14 @@ export default function Footer() {
               { label: "Terms of Service", href: "/terms" },
               { label: "Refund Policy", href: "/refund" }
             ].map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
                 className="text-sm text-muted-foreground hover:text-primary transition-colors"
                 data-testid={`link-footer-${link.label.toLowerCase().replace(' ', '-')}`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </div>
         </div>

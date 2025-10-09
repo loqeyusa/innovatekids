@@ -8,11 +8,13 @@ import Home from "@/pages/Home";
 import Register from "@/pages/Register";
 import MentorRegister from "@/pages/MentorRegister";
 import Login from "@/pages/Login";
-import Signup from "@/pages/Signup";
 import DemoLogin from "@/pages/DemoLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
 import StudentPortal from "@/pages/StudentPortal";
 import MentorPortal from "@/pages/MentorPortal";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
+import RefundPolicy from "@/pages/RefundPolicy";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -22,11 +24,13 @@ function Router() {
       <Route path="/register" component={Register} />
       <Route path="/mentor-register" component={MentorRegister} />
       <Route path="/login" component={Login} />
-      <Route path="/signup" component={Signup} />
       <Route path="/demo-login" component={DemoLogin} />
       <Route path="/admin" component={AdminDashboard} />
       <Route path="/student" component={StudentPortal} />
       <Route path="/mentor" component={MentorPortal} />
+      <Route path="/privacy" component={PrivacyPolicy} />
+      <Route path="/terms" component={TermsOfService} />
+      <Route path="/refund" component={RefundPolicy} />
       <Route component={NotFound} />
     </Switch>
   );
