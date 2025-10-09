@@ -4,16 +4,44 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Facebook, Twitter, Instagram, Link, Mail, Phone, MapPin } from "lucide-react";
 import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
+  const { toast } = useToast();
+
+  const newsletterMutation = useMutation({
+    mutationFn: async (email: string) => {
+      const res = await apiRequest('POST', '/api/newsletter-subscribe', { email });
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || 'Failed to subscribe');
+      }
+      return await res.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Subscribed!",
+        description: "Thank you for subscribing to our newsletter!",
+      });
+      setEmail("");
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Subscription Failed",
+        description: error.message || "Please enter a valid email address.",
+        variant: "destructive",
+      });
+    },
+  });
 
   const handleNewsletterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Newsletter subscription:', email);
-    // todo: remove mock functionality
-    setEmail("");
-    alert('Thank you for subscribing to our newsletter!');
+    if (email) {
+      newsletterMutation.mutate(email);
+    }
   };
 
   const handleSocialClick = (platform: string) => {
@@ -114,8 +142,13 @@ export default function Footer() {
                 required
                 data-testid="input-newsletter-email"
               />
-              <Button type="submit" className="w-full" data-testid="button-newsletter-submit">
-                Subscribe
+              <Button 
+                type="submit" 
+                className="w-full" 
+                disabled={newsletterMutation.isPending}
+                data-testid="button-newsletter-submit"
+              >
+                {newsletterMutation.isPending ? "Subscribing..." : "Subscribe"}
               </Button>
             </form>
           </div>
