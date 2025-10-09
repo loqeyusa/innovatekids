@@ -129,7 +129,7 @@ export default function Register() {
       queryClient.invalidateQueries({ queryKey: ['/api/registrations'] });
       toast({
         title: "Registration Successful!",
-        description: "Thank you for registering. We will contact you shortly.",
+        description: "Only a limited number of people will be contacted since slots are limited.",
       });
       setLocation('/');
     },
