@@ -3,53 +3,170 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertRegistrationSchema, insertMentorRegistrationSchema } from "@shared/schema";
 import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
+import bcrypt from "bcrypt";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Set up authentication
   await setupAuth(app);
 
-  // Demo login endpoint (for testing/development)
-  app.post('/api/demo-login', async (req, res) => {
+  // Email/Password login endpoint
+  app.post('/api/login', async (req, res) => {
     try {
-      const { role } = req.body;
+      const { email, password } = req.body;
       
-      if (!['admin', 'student', 'mentor'].includes(role)) {
-        return res.status(400).json({ message: "Invalid role" });
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required" });
       }
 
-      // Create a demo user ID based on role
-      const demoUserId = `demo-${role}`;
+      // Get user by email
+      const user = await storage.getUserByEmail(email);
       
-      // Upsert the demo user
-      const user = await storage.upsertUser({
-        id: demoUserId,
-        email: `${role}@demo.com`,
-        firstName: role.charAt(0).toUpperCase() + role.slice(1),
-        lastName: "Demo",
-        role: role,
-      });
+      if (!user) {
+        return res.status(401).json({ message: "Invalid email or password" });
+      }
 
-      // Create a proper session object that matches the auth flow
-      const demoUser = {
+      // Check if user has a password set
+      if (!user.password) {
+        return res.status(401).json({ message: "Invalid email or password" });
+      }
+
+      // Verify password
+      const passwordMatch = await bcrypt.compare(password, user.password);
+      
+      if (!passwordMatch) {
+        return res.status(401).json({ message: "Invalid email or password" });
+      }
+
+      // Create a session object that matches the auth flow
+      const sessionUser = {
         claims: { 
-          sub: demoUserId,
-          email: `${role}@demo.com`,
-          first_name: role.charAt(0).toUpperCase() + role.slice(1),
-          last_name: "Demo"
+          sub: user.id,
+          email: user.email,
+          first_name: user.firstName || "",
+          last_name: user.lastName || ""
         },
         expires_at: Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60), // 7 days from now
       };
 
-      // Create a session manually for demo user
-      (req as any).login(demoUser, (err: any) => {
+      // Create a session manually
+      (req as any).login(sessionUser, (err: any) => {
         if (err) {
           return res.status(500).json({ message: "Failed to create session" });
         }
-        res.json(user);
+        // Return user without password
+        const { password: _, ...userWithoutPassword } = user;
+        res.json({ user: userWithoutPassword, role: user.role });
       });
     } catch (error) {
-      console.error("Demo login error:", error);
+      console.error("Login error:", error);
       res.status(500).json({ message: "Failed to login" });
+    }
+  });
+
+  // Signup endpoint (for creating new users)
+  app.post('/api/signup', async (req, res) => {
+    try {
+      const { email, password, firstName, lastName } = req.body;
+      
+      if (!email || !password) {
+        return res.status(400).json({ message: "Email and password are required" });
+      }
+
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ message: "Invalid email format" });
+      }
+
+      // Check if user already exists
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ message: "User already exists" });
+      }
+
+      // Hash password
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      // Create user - ALWAYS default to "student" role for security
+      // Admin users must be created through a separate protected endpoint
+      const user = await storage.upsertUser({
+        email,
+        password: hashedPassword,
+        firstName: firstName || "",
+        lastName: lastName || "",
+        role: "student", // Force student role for public signup
+      });
+
+      // Create a session object
+      const sessionUser = {
+        claims: { 
+          sub: user.id,
+          email: user.email,
+          first_name: user.firstName || "",
+          last_name: user.lastName || ""
+        },
+        expires_at: Math.floor(Date.now() / 1000) + (7 * 24 * 60 * 60), // 7 days from now
+      };
+
+      // Create a session
+      (req as any).login(sessionUser, (err: any) => {
+        if (err) {
+          return res.status(500).json({ message: "Failed to create session" });
+        }
+        // Return user without password
+        const { password: _, ...userWithoutPassword } = user;
+        res.json({ user: userWithoutPassword, role: user.role });
+      });
+    } catch (error) {
+      console.error("Signup error:", error);
+      res.status(500).json({ message: "Failed to signup" });
+    }
+  });
+
+  // Protected admin creation endpoint - only accessible by existing admins
+  app.post('/api/admin/create-user', isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const { email, password, firstName, lastName, role } = req.body;
+      
+      if (!email || !password || !role) {
+        return res.status(400).json({ message: "Email, password, and role are required" });
+      }
+
+      // Validate email format
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        return res.status(400).json({ message: "Invalid email format" });
+      }
+
+      // Validate role
+      if (!['admin', 'student', 'mentor'].includes(role)) {
+        return res.status(400).json({ message: "Invalid role" });
+      }
+
+      // Check if user already exists
+      const existingUser = await storage.getUserByEmail(email);
+      if (existingUser) {
+        return res.status(400).json({ message: "User already exists" });
+      }
+
+      // Hash password
+      const hashedPassword = await bcrypt.hash(password, 10);
+
+      // Create user with specified role
+      const user = await storage.upsertUser({
+        email,
+        password: hashedPassword,
+        firstName: firstName || "",
+        lastName: lastName || "",
+        role,
+      });
+
+      // Return user without password
+      const { password: _, ...userWithoutPassword } = user;
+      res.json(userWithoutPassword);
+    } catch (error) {
+      console.error("Admin create user error:", error);
+      res.status(500).json({ message: "Failed to create user" });
     }
   });
 

@@ -68,21 +68,13 @@ export default function Header() {
               ) : (
                 <>
                   <Button 
-                    onClick={() => setLocation("/demo-login")}
-                    variant="outline"
-                    size="sm"
-                    className="font-semibold text-white"
-                    data-testid="button-demo-login"
-                  >
-                    Demo Login
-                  </Button>
-                  <Button 
                     onClick={() => setLocation("/login")}
                     variant="outline"
                     size="sm"
-                    className="font-semibold text-white"
+                    className="font-semibold text-white border-white hover:bg-white hover:text-primary"
                     data-testid="button-login"
                   >
+                    <LogIn className="h-4 w-4 mr-2" />
                     Log In
                   </Button>
                   <Button 
@@ -92,7 +84,6 @@ export default function Header() {
                     className="font-semibold"
                     data-testid="button-register-now"
                   >
-                    <LogIn className="h-4 w-4 mr-2" />
                     Register Now
                   </Button>
                 </>

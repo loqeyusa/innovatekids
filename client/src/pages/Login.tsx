@@ -1,139 +1,151 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { useState } from "react";
 import { useLocation } from "wouter";
-import { UserCircle, Shield, GraduationCap } from "lucide-react";
-import heroImage from "@assets/65_1759650593551.png";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { ArrowLeft, Lock, Mail } from "lucide-react";
 
 export default function Login() {
   const [, setLocation] = useLocation();
+  const { toast } = useToast();
+  const queryClient = useQueryClient();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  const handleDummyLogin = (role: string, destination: string) => {
-    // In a real app, this would authenticate and set session
-    // For now, just navigate to the portal
-    setLocation(destination);
+  const loginMutation = useMutation({
+    mutationFn: async (credentials: { email: string; password: string }) => {
+      const res = await apiRequest('POST', '/api/login', credentials);
+      return await res.json();
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['/api/auth/user'] });
+      toast({
+        title: "Login Successful!",
+        description: `Welcome back!`,
+      });
+      
+      // Role-based redirection
+      if (data.role === 'admin') {
+        setLocation('/admin');
+      } else if (data.role === 'mentor') {
+        setLocation('/mentor');
+      } else if (data.role === 'student') {
+        setLocation('/student');
+      } else {
+        setLocation('/');
+      }
+    },
+    onError: (error: any) => {
+      console.error('Login error:', error);
+      toast({
+        variant: "destructive",
+        title: "Login Failed",
+        description: error.message || "Invalid email or password. Please try again.",
+      });
+    }
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !password) {
+      toast({
+        variant: "destructive",
+        title: "Validation Error",
+        description: "Please enter both email and password.",
+      });
+      return;
+    }
+    loginMutation.mutate({ email, password });
+  };
+
+  const handleBack = () => {
+    setLocation('/');
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Hero Section with Image Background */}
-      <div className="relative h-[300px] md:h-[400px] overflow-hidden">
-        <img 
-          src={heroImage}
-          alt="Login Background"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-primary/90"></div>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <div className="text-center text-white px-4">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-login-title">
-              Welcome Back
-            </h1>
-            <p className="text-lg md:text-xl text-white/90" data-testid="text-login-subtitle">
-              Sign in to access your portal
-            </p>
-          </div>
-        </div>
-      </div>
+    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="w-full max-w-md">
+        <Button 
+          variant="ghost" 
+          onClick={handleBack}
+          className="mb-4"
+          data-testid="button-back"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back to Home
+        </Button>
 
-      {/* Login Options */}
-      <div className="max-w-4xl mx-auto px-4 -mt-16 relative z-10 pb-20">
         <Card className="shadow-xl">
-          <CardHeader className="text-center">
-            <CardTitle className="text-2xl" data-testid="text-login-card-title">Select Your Role</CardTitle>
-            <CardDescription data-testid="text-login-card-description">
-              Choose how you'd like to sign in (Demo Mode)
+          <CardHeader className="space-y-1">
+            <CardTitle className="text-2xl text-center" data-testid="text-login-title">
+              Sign In
+            </CardTitle>
+            <CardDescription className="text-center">
+              Enter your credentials to access your account
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 p-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {/* Admin Login */}
-              <Card className="hover-elevate cursor-pointer transition-all" onClick={() => handleDummyLogin('admin', '/admin')}>
-                <CardContent className="p-6 text-center">
-                  <div className="flex justify-center mb-4">
-                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                      <Shield className="w-8 h-8 text-primary" />
-                    </div>
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2" data-testid="text-admin-role">Admin</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Manage programs and registrations
-                  </p>
-                  <Button 
-                    className="w-full"
-                    variant="default"
-                    data-testid="button-login-admin"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDummyLogin('admin', '/admin');
-                    }}
-                  >
-                    Login as Admin
-                  </Button>
-                </CardContent>
-              </Card>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <div className="relative">
+                  <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="your@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="pl-10"
+                    data-testid="input-email"
+                    required
+                  />
+                </div>
+              </div>
 
-              {/* Student Login */}
-              <Card className="hover-elevate cursor-pointer transition-all" onClick={() => handleDummyLogin('student', '/student')}>
-                <CardContent className="p-6 text-center">
-                  <div className="flex justify-center mb-4">
-                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                      <GraduationCap className="w-8 h-8 text-primary" />
-                    </div>
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2" data-testid="text-student-role">Student</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Access your learning portal
-                  </p>
-                  <Button 
-                    className="w-full"
-                    variant="default"
-                    data-testid="button-login-student"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDummyLogin('student', '/student');
-                    }}
-                  >
-                    Login as Student
-                  </Button>
-                </CardContent>
-              </Card>
+              <div className="space-y-2">
+                <Label htmlFor="password">Password</Label>
+                <div className="relative">
+                  <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="password"
+                    type="password"
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="pl-10"
+                    data-testid="input-password"
+                    required
+                  />
+                </div>
+              </div>
 
-              {/* Mentor Login */}
-              <Card className="hover-elevate cursor-pointer transition-all" onClick={() => handleDummyLogin('mentor', '/mentor')}>
-                <CardContent className="p-6 text-center">
-                  <div className="flex justify-center mb-4">
-                    <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
-                      <UserCircle className="w-8 h-8 text-primary" />
-                    </div>
-                  </div>
-                  <h3 className="text-lg font-semibold mb-2" data-testid="text-mentor-role">Mentor</h3>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Guide and support students
-                  </p>
-                  <Button 
-                    className="w-full"
-                    variant="default"
-                    data-testid="button-login-mentor"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleDummyLogin('mentor', '/mentor');
-                    }}
-                  >
-                    Login as Mentor
-                  </Button>
-                </CardContent>
-              </Card>
-            </div>
-
-            {/* Back to Home */}
-            <div className="text-center pt-4">
               <Button 
-                variant="ghost"
-                onClick={() => setLocation('/')}
-                data-testid="button-back-home"
+                type="submit" 
+                className="w-full bg-primary hover:bg-primary/90"
+                disabled={loginMutation.isPending}
+                data-testid="button-login"
               >
-                Back to Home
+                {loginMutation.isPending ? "Signing In..." : "Sign In"}
               </Button>
+            </form>
+
+            <div className="mt-6 text-center text-sm text-muted-foreground">
+              <p>
+                Don't have an account?{" "}
+                <button
+                  type="button"
+                  className="text-primary hover:underline font-normal"
+                  onClick={() => setLocation('/signup')}
+                  data-testid="link-signup"
+                >
+                  Sign up
+                </button>
+              </p>
             </div>
           </CardContent>
         </Card>
