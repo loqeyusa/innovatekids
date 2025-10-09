@@ -66,7 +66,8 @@ The application uses a custom design system documented in `design_guidelines.md`
 - **Global mentor showcase** with profiles and specializations
 - **Registration flow** with two-page system:
   - Pricing tier cards (Young Innovators 8-12, Teen Builders 13-16, Future Leaders 17-18) with orange "Register Now" buttons
-  - Dedicated registration page with pre-filled program selection
+  - Program cards navigate to registration page with selected program pre-filled via query parameter (Oct 2025)
+  - Dedicated registration page with pre-filled program selection from URL query params
   - **Multi-child registration** support with add/remove functionality using React Hook Form's useFieldArray
   - Form validation using React Hook Form and Zod
   - TanStack mutation for API submission
@@ -79,7 +80,9 @@ The application uses a custom design system documented in `design_guidelines.md`
   - Secure password hashing with bcrypt (10 salt rounds)
   - All users must be created by admins via protected `/api/admin/create-user` endpoint (Oct 2025)
 - **Role-based portals**:
-  - Admin dashboard to view all registrations
+  - Admin dashboard to view all registrations (student, mentor, newsletter subscriptions)
+  - Four stat cards: Total Registrations, Total Students, Total Mentors, Newsletter Subscribers
+  - Three tabs: Student Registrations, Mentor Registrations, Newsletter Subscribers (Oct 2025)
   - Student portal (placeholder UI, ready for student features)
   - Mentor portal (placeholder UI, ready for mentor features)
   - Role-specific navigation from header "My Portal" link
