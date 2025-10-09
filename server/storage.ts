@@ -1,6 +1,6 @@
-import { type User, type UpsertUser, type Registration, type InsertRegistration, type MentorRegistration, type InsertMentorRegistration } from "@shared/schema";
+import { type User, type UpsertUser, type Registration, type InsertRegistration, type MentorRegistration, type InsertMentorRegistration, type NewsletterSubscription, type InsertNewsletterSubscription } from "@shared/schema";
 import { db } from "./db";
-import { users, registrations, mentorRegistrations } from "@shared/schema";
+import { users, registrations, mentorRegistrations, newsletterSubscriptions } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
@@ -17,6 +17,9 @@ export interface IStorage {
   createMentorRegistration(registration: InsertMentorRegistration): Promise<MentorRegistration>;
   getMentorRegistration(id: string): Promise<MentorRegistration | undefined>;
   getAllMentorRegistrations(): Promise<MentorRegistration[]>;
+  // Newsletter subscription operations
+  createNewsletterSubscription(subscription: InsertNewsletterSubscription): Promise<NewsletterSubscription>;
+  getAllNewsletterSubscriptions(): Promise<NewsletterSubscription[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -110,6 +113,31 @@ export class DatabaseStorage implements IStorage {
 
   async getAllMentorRegistrations(): Promise<MentorRegistration[]> {
     return await db.select().from(mentorRegistrations);
+  }
+
+  async createNewsletterSubscription(insertSubscription: InsertNewsletterSubscription): Promise<NewsletterSubscription> {
+    const [subscription] = await db
+      .insert(newsletterSubscriptions)
+      .values({
+        email: insertSubscription.email,
+      })
+      .onConflictDoNothing({ target: newsletterSubscriptions.email })
+      .returning();
+    
+    // If no row returned, email already exists - fetch and return it
+    if (!subscription) {
+      const [existing] = await db
+        .select()
+        .from(newsletterSubscriptions)
+        .where(eq(newsletterSubscriptions.email, insertSubscription.email));
+      return existing;
+    }
+    
+    return subscription;
+  }
+
+  async getAllNewsletterSubscriptions(): Promise<NewsletterSubscription[]> {
+    return await db.select().from(newsletterSubscriptions);
   }
 }
 

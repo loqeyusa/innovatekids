@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertRegistrationSchema, insertMentorRegistrationSchema } from "@shared/schema";
+import { insertRegistrationSchema, insertMentorRegistrationSchema, insertNewsletterSubscriptionSchema } from "@shared/schema";
 import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
 import bcrypt from "bcrypt";
 
@@ -253,6 +253,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching mentor registration:", error);
       res.status(500).json({ error: "Failed to fetch mentor registration" });
+    }
+  });
+
+  // Newsletter subscription routes
+  app.post("/api/newsletter-subscribe", async (req, res) => {
+    try {
+      const validatedData = insertNewsletterSubscriptionSchema.parse(req.body);
+      const subscription = await storage.createNewsletterSubscription(validatedData);
+      res.json({ success: true, subscription });
+    } catch (error: any) {
+      console.error("Newsletter subscription error:", error);
+      if (error.name === 'ZodError') {
+        res.status(400).json({ error: "Invalid email address" });
+      } else {
+        res.status(400).json({ error: "Failed to subscribe to newsletter" });
+      }
+    }
+  });
+
+  // Protected admin route - only admins can view all newsletter subscriptions
+  app.get("/api/admin/newsletter-subscriptions", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const subscriptions = await storage.getAllNewsletterSubscriptions();
+      res.json(subscriptions);
+    } catch (error) {
+      console.error("Error fetching newsletter subscriptions:", error);
+      res.status(500).json({ error: "Failed to fetch newsletter subscriptions" });
     }
   });
 

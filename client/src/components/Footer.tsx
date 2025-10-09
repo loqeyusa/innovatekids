@@ -126,7 +126,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
           <p className="text-sm text-muted-foreground" data-testid="text-copyright">
-            © 2024 Inventing Today with Morris Mbetsa. All rights reserved.
+            © 2025 Inventing Today with Morris Mbetsa. All rights reserved.
           </p>
           <div className="flex space-x-6">
             {[
