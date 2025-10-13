@@ -75,6 +75,7 @@ export const mentorRegistrations = pgTable("mentor_registrations", {
   businessName: text("business_name"),
   yearsOfExperience: text("years_of_experience").notNull(),
   skills: text("skills").notNull(),
+  bio: text("bio"),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

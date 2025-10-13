@@ -1,159 +1,92 @@
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { Users } from "lucide-react";
-import femaleMentorImage from "@assets/generated_images/Female_software_engineer_mentor_1b1f7835.png";
-import maleMentorImage from "@assets/generated_images/Male_hardware_engineer_mentor_314dc536.png";
-
-// todo: remove mock functionality
-const mentors = [
-  {
-    id: 1,
-    name: "Dr. Sarah Chen",
-    title: "Senior Software Engineer",
-    company: "Google",
-    location: "San Francisco, USA",
-    specialties: ["AI/ML", "Mobile Apps", "Cloud Computing"],
-    experience: "8 years",
-    rating: 4.9,
-    students: 45,
-    image: femaleMentorImage,
-    bio: "Leading AI innovations at Google, passionate about teaching the next generation of tech leaders."
-  },
-  {
-    id: 2,
-    name: "Prof. David Okafor",
-    title: "Hardware Engineering Lead",
-    company: "Tesla",
-    location: "Austin, USA",
-    specialties: ["Robotics", "IoT", "Electronics"],
-    experience: "12 years",
-    rating: 4.8,
-    students: 38,
-    image: maleMentorImage,
-    bio: "Designing the future of autonomous systems and sustainable technology solutions."
-  },
-  {
-    id: 3,
-    name: "Maria Rodriguez",
-    title: "Product Design Director",
-    company: "Microsoft",
-    location: "Seattle, USA",
-    specialties: ["UX Design", "Product Strategy", "Innovation"],
-    experience: "10 years",
-    rating: 4.9,
-    students: 52,
-    image: femaleMentorImage,
-    bio: "Creating user-centered designs that solve complex problems and improve lives globally."
-  },
-  {
-    id: 4,
-    name: "Dr. James Kim",
-    title: "Research Scientist",
-    company: "OpenAI",
-    location: "London, UK",
-    specialties: ["Machine Learning", "Natural Language", "Research"],
-    experience: "6 years",
-    rating: 4.7,
-    students: 29,
-    image: maleMentorImage,
-    bio: "Advancing AI research to create beneficial artificial intelligence for humanity."
-  }
-];
+import { Users, Wrench, Lightbulb, Heart } from "lucide-react";
 
 export default function MentorSection() {
   return (
-    <section className="py-16 bg-primary/10" id="mentors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <Badge className="mb-4 bg-primary text-white" data-testid="badge-mentors">Global Network</Badge>
-          <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-mentors-title">
-            Learn from Real-World Professionals
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto" data-testid="text-mentors-description">
-            Our students learn from everyday professionals who solve real problems and want to share 
-            their practical experience with young people and kids.
-          </p>
-        </div>
-
-        {/* Mentor Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {mentors.map((mentor) => (
-            <Card 
-              key={mentor.id} 
-              className="hover-elevate transition-all duration-300 overflow-hidden"
-              data-testid={`card-mentor-${mentor.id}`}
-            >
-              <CardContent className="p-0">
-                {/* Photo */}
-                <div className="relative">
-                  <img 
-                    src={mentor.image} 
-                    alt={mentor.name}
-                    className="w-full h-56 object-cover"
-                    data-testid={`img-mentor-${mentor.id}`}
-                  />
-                </div>
-
-                <div className="p-6">
-                  {/* Name and Company */}
-                  <h3 className="text-lg font-bold text-foreground mb-2" data-testid={`text-mentor-name-${mentor.id}`}>
-                    {mentor.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4" data-testid={`text-mentor-company-${mentor.id}`}>
-                    {mentor.company}
-                  </p>
-
-                  {/* Specialties - What they're good at */}
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {mentor.specialties.map((specialty, index) => (
-                      <Badge 
-                        key={index} 
-                        variant="secondary"
-                        className="text-xs"
-                        data-testid={`badge-specialty-${mentor.id}-${index}`}
-                      >
-                        {specialty}
-                      </Badge>
-                    ))}
-                  </div>
-
-                  {/* Bio */}
-                  <p className="text-sm text-muted-foreground line-clamp-3" data-testid={`text-mentor-bio-${mentor.id}`}>
-                    {mentor.bio}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-
-        {/* Call to Action for Mentor Registration */}
-        <div className="mt-16 text-center">
-          <Card className="max-w-3xl mx-auto bg-primary/5">
-            <CardContent className="p-8">
-              <Users className="w-12 h-12 mx-auto mb-4 text-primary" />
-              <h3 className="text-2xl font-bold text-foreground mb-4" data-testid="text-mentor-cta-title">
-                Are You a Hands-On Practitioner?
-              </h3>
-              <p className="text-muted-foreground mb-6" data-testid="text-mentor-cta-description">
-                Join our mentor network! We're looking for mechanics, fabricators, repair shop owners, 
-                and skilled tradespeople across Kenya to provide real-world experience to our trainees.
+    <section className="py-20 bg-gradient-to-br from-primary/5 via-background to-accent/5" id="mentors">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Main Call to Action Card */}
+        <Card className="overflow-hidden border-2 shadow-lg">
+          <CardContent className="p-0">
+            {/* Header Section with Icon */}
+            <div className="bg-primary/10 p-8 text-center">
+              <div className="inline-flex items-center justify-center w-20 h-20 bg-primary/20 rounded-full mb-6">
+                <Users className="w-10 h-10 text-primary" data-testid="icon-mentors" />
+              </div>
+              
+              <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4" data-testid="text-mentors-headline">
+                Empower Kenya's Next Generation of Innovators
+              </h2>
+              
+              <p className="text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto" data-testid="text-mentors-subheadline">
+                Are you an expert, technician, or creative maker? Join our national movement to pass down real skills and inspire the next generation of Kenyan inventors and builders.
               </p>
-              <Link href="/mentor-register">
-                <Button 
-                  size="lg" 
-                  className="bg-primary hover:bg-primary/90"
-                  data-testid="button-become-mentor"
-                >
-                  Become a Mentor
-                </Button>
-              </Link>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+
+            {/* Content Section */}
+            <div className="p-8 lg:p-12">
+              <div className="prose prose-lg max-w-none mb-8">
+                <p className="text-base lg:text-lg text-foreground leading-relaxed mb-6" data-testid="text-mentors-body">
+                  Whether you're an <strong>electrician, mechanic, welder, fabricator, engineer, designer, or craftsman</strong> — your knowledge can change lives.
+                </p>
+                
+                <p className="text-base lg:text-lg text-foreground leading-relaxed mb-6">
+                  <span className="font-semibold text-primary">Inventing.Today</span> is building a <strong>National Hands-On Innovation Network</strong> that connects skilled professionals with curious young minds across Kenya.
+                </p>
+                
+                <p className="text-base lg:text-lg text-foreground leading-relaxed">
+                  Together, we can teach kids how to build, repair, and create solutions using the tools and wisdom already in our communities.
+                </p>
+              </div>
+
+              {/* Feature Icons */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <div className="flex flex-col items-center text-center p-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                    <Wrench className="w-6 h-6 text-primary" data-testid="icon-skills" />
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">Share Your Skills</h4>
+                  <p className="text-sm text-muted-foreground">Pass down practical knowledge to eager learners</p>
+                </div>
+
+                <div className="flex flex-col items-center text-center p-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                    <Lightbulb className="w-6 h-6 text-primary" data-testid="icon-innovation" />
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">Inspire Innovation</h4>
+                  <p className="text-sm text-muted-foreground">Spark creativity in the next generation</p>
+                </div>
+
+                <div className="flex flex-col items-center text-center p-4">
+                  <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                    <Heart className="w-6 h-6 text-primary" data-testid="icon-community" />
+                  </div>
+                  <h4 className="font-semibold text-foreground mb-2">Build Community</h4>
+                  <p className="text-sm text-muted-foreground">Join a nationwide network of mentors</p>
+                </div>
+              </div>
+
+              {/* Call to Action Button */}
+              <div className="text-center">
+                <Link href="/mentor-register">
+                  <Button 
+                    size="lg" 
+                    className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-lg rounded-lg transition-all duration-300 hover:scale-105 shadow-md"
+                    data-testid="button-register-mentor"
+                  >
+                    Register as a Mentor
+                  </Button>
+                </Link>
+                
+                <p className="text-sm text-muted-foreground mt-4" data-testid="text-mentor-cta-note">
+                  Join us in shaping Kenya's future innovators
+                </p>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </section>
   );

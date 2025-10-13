@@ -1,0 +1,52 @@
+I want you to completely revamp my “MentorSection” component and also create a new “MentorRegistration” page/component.
+
+Here’s exactly what to do:
+
+---
+
+### 1️⃣ Modify the MentorSection
+- Remove the current mentor listing grid and instead turn it into a **call to action** for mentors to join our program.
+- Use the following content for inspiration:
+
+Headline: “Empower Kenya’s Next Generation of Innovators 🇰🇪”
+Subheadline: “Are you an expert, technician, or creative maker? Join our national movement to pass down real skills and inspire the next generation of Kenyan inventors and builders.”
+
+Main body text:
+“Whether you're an electrician, mechanic, welder, fabricator, engineer, designer, or craftsman — your knowledge can change lives.
+Inventing.Today is building a National Hands-On Innovation Network that connects skilled professionals with curious young minds across Kenya.
+Together, we can teach kids how to build, repair, and create solutions using the tools and wisdom already in our communities.”
+
+Button text: “Register as a Mentor”
+When clicked, it should link to `/mentor-register`.
+
+You can use Tailwind and shadcn UI components for styling. It should look modern, centered, and visually inspiring, with a simple clean background and a call-to-action card or section.
+
+---
+
+### 2️⃣ Create a Mentor Registration Form (new file)
+Create a new component or page called `MentorRegistration.jsx` (or `.tsx` if the project uses TypeScript).
+
+The form should allow mentors to register with these fields:
+- Full Name
+- Email Address
+- Phone Number
+- Profession / Skill Area (e.g., Electrician, Mechanic, Software Engineer)
+- Years of Experience
+- Location (County or Town)
+- Short Bio (textarea)
+- Optional: Upload Profile Photo
+
+When submitted, the form should:
+- Validate required fields.
+- Show a success toast or message like: “Thank you for registering as a mentor! Our team will reach out soon.”
+- (For now, you can just log the form data in the console or send it to a `/api/mentor-register` endpoint if the backend exists.)
+
+Add a back button or link that takes the user back to the homepage.
+
+---
+
+### 3️⃣ Connect the Flow
+- The “Register as a Mentor” button in the MentorSection should navigate to the new `MentorRegistration` page.
+
+Keep the overall tone inspiring and community-driven.
+Use consistent spacing, rounded corners, and smooth transitions for buttons.
