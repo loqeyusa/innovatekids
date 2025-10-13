@@ -96,7 +96,12 @@ export default function MentorRegister() {
   });
 
   const onSubmit = (data: InsertMentorRegistration) => {
-    mutation.mutate(data);
+    const submitData = {
+      ...data,
+      country: "Kenya",
+      skills: data.bio || "",
+    };
+    mutation.mutate(submitData);
   };
 
   const handleBack = () => {
@@ -304,10 +309,6 @@ export default function MentorRegister() {
                     </FormItem>
                   )}
                 />
-
-                {/* Hidden fields for schema compliance */}
-                <input type="hidden" {...form.register("country")} value="Kenya" />
-                <input type="hidden" {...form.register("skills")} value={form.watch("bio") || ""} />
 
                 {/* Submit Button */}
                 <div className="pt-4">

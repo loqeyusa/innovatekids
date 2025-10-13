@@ -25,8 +25,7 @@ export default function Home() {
         <QuickLinks />
         <AboutSection />
         <InnovationProcess />
-        {/* <MentorSection />
-        */}
+        <MentorSection />
         <RegistrationSection />
       </main>
 
