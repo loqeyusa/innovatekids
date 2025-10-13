@@ -97,7 +97,7 @@ export class DatabaseStorage implements IStorage {
         expertiseArea: insertMentorRegistration.expertiseArea,
         businessName: insertMentorRegistration.businessName ?? null,
         yearsOfExperience: insertMentorRegistration.yearsOfExperience,
-        skills: insertMentorRegistration.skills,
+        skills: insertMentorRegistration.skills ?? null,
         bio: insertMentorRegistration.bio ?? null,
       })
       .returning();

@@ -49,7 +49,7 @@ The application uses a custom design system documented in `design_guidelines.md`
   - **QuickLinks**: Icon-based quick navigation section (added Oct 2025)
   - **InnovationProcess**: 4-step methodology visualization
   - **AboutSection**: Kingston University-inspired about section with split hero, program description, and features grid (integrated into home page Oct 2025)
-  - **MentorSection**: Global mentor showcase with "Become a Mentor" CTA for hands-on practitioners
+  - **MentorSection**: Inspiring call-to-action for mentors to join Kenya's National Hands-On Innovation Network (revamped Oct 2025)
   - **RegistrationSection**: Pricing tier cards with "Register Now" CTAs
   - **Footer**: Comprehensive footer with newsletter subscription (saves to database Oct 2025) and links to policy pages
 - UI primitives in `client/src/components/ui/` (shadcn/ui components)
@@ -171,7 +171,7 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
 - **users table:** id (UUID), email (unique), password (bcrypt hash, Oct 2025), firstName, lastName, profileImageUrl, role (admin/student/mentor, defaults to student), createdAt, updatedAt
 - **sessions table:** sid (primary key), sess (JSONB), expire (timestamp) - used for session storage
 - **registrations table:** id (UUID), program, parentName, email, phone (optional), country, location, children (JSONB array of: name, age, interests (optional), experience (optional)), createdAt
-- **mentor_registrations table:** id (UUID), name, email, phone, country, location, expertiseArea, businessName (optional), yearsOfExperience, skills, createdAt - for hands-on practitioners (mechanics, fabricators, repair shops, etc.) added Oct 2025
+- **mentor_registrations table:** id (UUID), name, email, phone, country, location, expertiseArea, businessName (optional), yearsOfExperience, skills (optional), bio (optional), createdAt - for hands-on practitioners (mechanics, fabricators, repair shops, etc.) added Oct 2025; bio field added Oct 2025
 - **newsletter_subscriptions table:** id (UUID), email (unique), createdAt - for newsletter email subscriptions (Oct 2025)
 - Zod validation schemas using drizzle-zod integration
 - Type-safe insertions with TypeScript inference

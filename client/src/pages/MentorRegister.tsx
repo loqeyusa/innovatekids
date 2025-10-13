@@ -65,7 +65,6 @@ export default function MentorRegister() {
       expertiseArea: "",
       businessName: "",
       yearsOfExperience: "",
-      skills: "",
       bio: ""
     }
   });
@@ -99,7 +98,6 @@ export default function MentorRegister() {
     const submitData = {
       ...data,
       country: "Kenya",
-      skills: data.bio || "",
     };
     mutation.mutate(submitData);
   };

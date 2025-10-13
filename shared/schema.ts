@@ -74,7 +74,7 @@ export const mentorRegistrations = pgTable("mentor_registrations", {
   expertiseArea: text("expertise_area").notNull(),
   businessName: text("business_name"),
   yearsOfExperience: text("years_of_experience").notNull(),
-  skills: text("skills").notNull(),
+  skills: text("skills"),
   bio: text("bio"),
   createdAt: timestamp("created_at").defaultNow(),
 });
@@ -85,6 +85,8 @@ export const insertMentorRegistrationSchema = createInsertSchema(mentorRegistrat
 }).extend({
   country: z.string().min(1, "Country is required"),
   location: z.string().min(1, "Location is required"),
+  skills: z.string().optional(),
+  bio: z.string().min(1, "Bio is required"),
 });
 
 export type InsertMentorRegistration = z.infer<typeof insertMentorRegistrationSchema>;
