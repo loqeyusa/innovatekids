@@ -22,6 +22,7 @@ const programs = [
   { id: "future-leaders", name: "Solution Builders", ageRange: "17 and above" }
 ];
 
+
 const countryLocations: Record<string, string[]> = {
   "Kenya": [
     "Baringo", "Bomet", "Bungoma", "Busia", "Elgeyo Marakwet", "Embu", "Garissa",
