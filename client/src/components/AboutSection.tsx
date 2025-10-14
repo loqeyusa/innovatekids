@@ -1,10 +1,38 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { GraduationCap, Globe, Lightbulb, Users, ArrowRight, Target, Brain, Wrench, Rocket } from "lucide-react";
+import { GraduationCap, Globe, Lightbulb, Users, ArrowRight, Target, Brain, Wrench, Rocket, ChevronLeft, ChevronRight, Play } from "lucide-react";
 import morrisImage from "@assets/FNq-L8TWYAcUzh7_1759631409989.jpg";
 import stemClassImage from "@assets/group-of-multiracial-schoolkids-at-stem-class-buil-2025-02-11-16-18-12-utc_1759630785532.jpg";
 
 export default function AboutSection() {
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+  
+  const videos = [
+    {
+      id: "68-4gVUDLgQ",
+      url: "https://www.youtube.com/watch?v=68-4gVUDLgQ",
+      title: "Innovation Showcase 1"
+    },
+    {
+      id: "gurQlMcuy9A",
+      url: "https://www.youtube.com/watch?v=gurQlMcuy9A",
+      title: "Innovation Showcase 2"
+    },
+    {
+      id: "YePwoanCAn0",
+      url: "https://www.youtube.com/watch?v=YePwoanCAn0",
+      title: "Innovation Showcase 3"
+    }
+  ];
+
+  const nextVideo = () => {
+    setCurrentVideoIndex((prev) => (prev + 1) % videos.length);
+  };
+
+  const prevVideo = () => {
+    setCurrentVideoIndex((prev) => (prev - 1 + videos.length) % videos.length);
+  };
   const scrollToRegistration = () => {
     document.getElementById('registration')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -52,15 +80,19 @@ export default function AboutSection() {
             <div className="bg-primary flex items-center justify-center p-8 lg:p-12">
               <div className="max-w-xl">
                 <h2 className="text-3xl lg:text-4xl font-bold text-white mb-3" data-testid="text-hero-title">
-                  Join Our Innovation Community
+                  Meet Morris Mbetsa
                 </h2>
-                <p className="text-lg text-secondary mb-4" data-testid="text-hero-subtitle">
-                  2025 enrollment is now open
+                <p className="text-lg text-secondary mb-4 font-semibold" data-testid="text-hero-subtitle">
+                  Award-Winning African Inventor & Innovator
                 </p>
-                <p className="text-white/80 mb-8 leading-relaxed" data-testid="text-hero-description">
-                  Hi, my name is Morris Mbetsa. I'm an innovator, engineer, and educator passionate about empowering the next generation 
-                  of problem-solvers. Through this program, we don't just give students an education and experiences that set them up for 
-                  success in a career. We help them succeed in their career—to discover a field they're passionate about and dare to lead it.
+                <p className="text-white/90 mb-6 leading-relaxed" data-testid="text-hero-description">
+                  Morris Mbetsa is an award-winning African inventor, innovator, and entrepreneur with over 15 years of experience developing groundbreaking technologies that solve real-world challenges.
+                </p>
+                <p className="text-white/90 mb-6 leading-relaxed">
+                  He is the Founder of <span className="font-semibold text-secondary">Numeral IoT</span>, one of Africa's most advanced device design and manufacturing facilities, where ideas are transformed into globally recognized products.
+                </p>
+                <p className="text-white/80 mb-8 leading-relaxed text-sm">
+                  His innovations include Smart Water & Power Meters, Car Tracking Devices, Gas Meter Systems, Simba Speed Governor, Africa's First Passenger Drone, and Loqey Smart Lockbox (USA) each reflecting his lifelong mission to use technology, creativity, and purpose to make life better for people across Africa and the world.
                 </p>
                 <Button 
                   size="lg"
@@ -69,7 +101,7 @@ export default function AboutSection() {
                   onClick={scrollToRegistration}
                   data-testid="button-register-about"
                 >
-                  Register Now
+                  Join Our Innovation Community
                 </Button>
               </div>
             </div>
@@ -77,7 +109,7 @@ export default function AboutSection() {
         </div>
       </section>
 
-      {/* About Section - Part 1: Background Image with Overlay */}
+      {/* Why This Program Exists Section */}
       <section className="relative py-16 lg:py-20 overflow-hidden">
         {/* Background Image with Overlay */}
         <div className="absolute inset-0">
@@ -89,44 +121,28 @@ export default function AboutSection() {
           <div className="absolute inset-0 bg-primary/90"></div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-            {/* Logo/Branding Side */}
-            <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center">
-                  <Lightbulb className="w-6 h-6 text-white" />
-                </div>
-                <div>
-                  <h3 className="text-lg font-bold text-white">Morris Mbetsa</h3>
-                  <p className="text-sm text-white/70">Innovation Program</p>
-                </div>
-              </div>
-              <h2 className="text-3xl lg:text-4xl font-bold text-secondary mb-4" data-testid="text-about-heading">
-                About Our Program
-              </h2>
-            </div>
-
-            {/* Content Side */}
-            <div className="lg:col-span-2 space-y-6">
-              <p className="text-lg text-white leading-relaxed" data-testid="text-about-intro">
-                We are one of the leading innovation training programs in the world, empowering over 500 young minds aged 8-18, 
-                with students from across different countries participating in Inventing Today.
-              </p>
-              <p className="text-white/90 leading-relaxed" data-testid="text-about-mission">
-                Inventing Today was established by Morris Mbetsa to empower young innovators and it is 
-                recognized globally. Throughout our great history, we have offered students access to hands-on learning experiences 
-                that develop both technical skills and entrepreneurial mindsets. As a world leader in youth innovation education, 
-                the program has pioneered change in the sector.
-              </p>
-              <button 
-                className="text-secondary hover:text-secondary/80 font-semibold inline-flex items-center gap-2 transition-colors"
-                onClick={scrollToRegistration}
-                data-testid="button-read-more"
-              >
-                Read More <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-5xl font-bold text-white mb-6">
+              Why This Program Exists
+            </h2>
+          </div>
+          
+          <div className="space-y-8 text-center max-w-3xl mx-auto">
+            <p className="text-xl lg:text-2xl font-semibold text-white">
+              The world is changing fast.
+            </p>
+            
+            <p className="text-lg text-white/90 leading-relaxed">
+              Artificial Intelligence (AI) and automation are transforming every industry from transport to healthcare, agriculture to energy. 
+              Many traditional jobs are disappearing, and the future belongs to <span className="font-semibold text-secondary">innovators</span> — 
+              people who can think creatively, solve problems, and build solutions.
+            </p>
+            
+            <p className="text-lg text-white/90 leading-relaxed">
+              But innovation isn't something you learn from a textbook — it must be <span className="font-semibold text-secondary">nurtured, experienced, and practiced</span>.
+            </p>
+            
           </div>
         </div>
       </section>
@@ -169,6 +185,73 @@ export default function AboutSection() {
                 </p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Video Carousel Section */}
+      <section className="bg-gradient-to-br from-background to-muted/30 py-16 lg:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-5xl font-bold text-foreground mb-4">
+              See Innovation in Action
+            </h2>
+          </div>
+
+          {/* Video Container with Navigation */}
+          <div className="relative">
+            {/* Video Embed */}
+            <div className="relative w-full aspect-video rounded-xl overflow-hidden shadow-2xl bg-black">
+              <iframe
+                key={currentVideoIndex}
+                className="w-full h-full"
+                src={`https://www.youtube.com/embed/${videos[currentVideoIndex].id}?rel=0`}
+                title={videos[currentVideoIndex].title}
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              ></iframe>
+            </div>
+
+            {/* Navigation Buttons */}
+            <button
+              onClick={prevVideo}
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110 group"
+              aria-label="Previous video"
+            >
+              <ChevronLeft className="w-6 h-6 text-primary group-hover:text-primary/80" />
+            </button>
+
+            <button
+              onClick={nextVideo}
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-white/90 hover:bg-white rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110 group"
+              aria-label="Next video"
+            >
+              <ChevronRight className="w-6 h-6 text-primary group-hover:text-primary/80" />
+            </button>
+
+            {/* Video Indicators */}
+            <div className="flex justify-center gap-2 mt-6">
+              {videos.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentVideoIndex(index)}
+                  className={`h-2 rounded-full transition-all ${
+                    index === currentVideoIndex 
+                      ? 'w-8 bg-primary' 
+                      : 'w-2 bg-primary/30 hover:bg-primary/50'
+                  }`}
+                  aria-label={`Go to video ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            {/* Video Counter */}
+            <div className="text-center mt-4">
+              <p className="text-sm text-muted-foreground font-medium">
+                Video {currentVideoIndex + 1} of {videos.length}
+              </p>
+            </div>
           </div>
         </div>
       </section>
