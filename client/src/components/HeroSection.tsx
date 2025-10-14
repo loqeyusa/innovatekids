@@ -168,12 +168,12 @@ export default function HeroSection() {
         <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-12 lg:px-16 flex items-center justify-center sm:justify-end text-center sm:text-left">
           <div className="max-w-2xl">
             <motion.p 
-              className="text-white text-sm sm:text-base mb-3 font-normal"
+              className="text-secondary text-xs sm:text-sm mb-2 font-semibold uppercase tracking-wider"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              Be apart of our history
+                Our Vision
             </motion.p>
             <div className="mb-5">
               <motion.div 
@@ -182,19 +182,29 @@ export default function HeroSection() {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.7, delay: 0.4 }}
               >
-                <h1 className="text-white text-3xl sm:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
-                  Inventing Today
+                <h1 className="text-white text-2xl sm:text-4xl lg:text-5xl font-bold leading-tight" style={{ fontFamily: 'Georgia, serif' }}>
+                  Build an Africa That<br />Creates Technology
                 </h1>
               </motion.div>
             </div>
             <motion.p 
-              className="text-white text-sm sm:text-base leading-relaxed mb-6"
+              className="text-white text-sm sm:text-base lg:text-lg leading-relaxed mb-6 max-w-xl"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.6 }}
             >
-              Inventing Today was established by Morris Mbetsa to inspire the next generation of innovators.
+              We connect young learners with real experts — engineers, makers, and innovators to solve problems and create solutions through hands-on learning.
             </motion.p>
+            <motion.button 
+              className="bg-white text-primary hover:bg-gray-100 font-semibold text-sm sm:text-base px-8 py-3 transition-colors duration-300"
+              onClick={handleJoinNowClick}
+              data-testid="button-join-now-slide2"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              Be Part of This Movement
+            </motion.button>
           </div>
         </div>
       )}
