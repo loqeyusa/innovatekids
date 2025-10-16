@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import Home from "@/pages/Home";
 import Register from "@/pages/Register";
 import MentorRegister from "@/pages/MentorRegister";
+import SolutionBuildersRegister from "@/pages/SolutionBuildersRegister";
 import Login from "@/pages/Login";
 import DemoLogin from "@/pages/DemoLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/register" component={Register} />
       <Route path="/mentor-register" component={MentorRegister} />
+      <Route path="/solution-builders-register" component={SolutionBuildersRegister} />
       <Route path="/login" component={Login} />
       <Route path="/demo-login" component={DemoLogin} />
       <Route path="/admin" component={AdminDashboard} />
