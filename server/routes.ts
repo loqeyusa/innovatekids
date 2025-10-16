@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertRegistrationSchema, insertMentorRegistrationSchema, insertNewsletterSubscriptionSchema } from "@shared/schema";
+import { insertRegistrationSchema, insertMentorRegistrationSchema, insertNewsletterSubscriptionSchema, insertSolutionBuildersRegistrationSchema } from "@shared/schema";
 import { setupAuth, isAuthenticated, isAdmin } from "./replitAuth";
 import bcrypt from "bcrypt";
 
@@ -253,6 +253,43 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching mentor registration:", error);
       res.status(500).json({ error: "Failed to fetch mentor registration" });
+    }
+  });
+
+  // Solution Builders registration routes (for 18+ individual registration)
+  app.post("/api/solution-builders-registrations", async (req, res) => {
+    try {
+      const validatedData = insertSolutionBuildersRegistrationSchema.parse(req.body);
+      const registration = await storage.createSolutionBuildersRegistration(validatedData);
+      res.json(registration);
+    } catch (error) {
+      console.error("Solution Builders registration error:", error);
+      res.status(400).json({ error: "Invalid solution builders registration data" });
+    }
+  });
+
+  // Protected admin routes - only admins can view all solution builders registrations
+  app.get("/api/admin/solution-builders-registrations", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const registrations = await storage.getAllSolutionBuildersRegistrations();
+      res.json(registrations);
+    } catch (error) {
+      console.error("Error fetching solution builders registrations:", error);
+      res.status(500).json({ error: "Failed to fetch solution builders registrations" });
+    }
+  });
+
+  app.get("/api/admin/solution-builders-registrations/:id", isAuthenticated, isAdmin, async (req, res) => {
+    try {
+      const registration = await storage.getSolutionBuildersRegistration(req.params.id);
+      if (!registration) {
+        res.status(404).json({ error: "Solution builders registration not found" });
+        return;
+      }
+      res.json(registration);
+    } catch (error) {
+      console.error("Error fetching solution builders registration:", error);
+      res.status(500).json({ error: "Failed to fetch solution builders registration" });
     }
   });
 

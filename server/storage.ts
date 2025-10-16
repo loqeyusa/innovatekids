@@ -1,6 +1,6 @@
-import { type User, type UpsertUser, type Registration, type InsertRegistration, type MentorRegistration, type InsertMentorRegistration, type NewsletterSubscription, type InsertNewsletterSubscription } from "@shared/schema";
+import { type User, type UpsertUser, type Registration, type InsertRegistration, type MentorRegistration, type InsertMentorRegistration, type NewsletterSubscription, type InsertNewsletterSubscription, type SolutionBuildersRegistration, type InsertSolutionBuildersRegistration } from "@shared/schema";
 import { db } from "./db";
-import { users, registrations, mentorRegistrations, newsletterSubscriptions } from "@shared/schema";
+import { users, registrations, mentorRegistrations, newsletterSubscriptions, solutionBuildersRegistrations } from "@shared/schema";
 import { eq } from "drizzle-orm";
 
 export interface IStorage {
@@ -20,6 +20,10 @@ export interface IStorage {
   // Newsletter subscription operations
   createNewsletterSubscription(subscription: InsertNewsletterSubscription): Promise<NewsletterSubscription>;
   getAllNewsletterSubscriptions(): Promise<NewsletterSubscription[]>;
+  // Solution Builders registration operations
+  createSolutionBuildersRegistration(registration: InsertSolutionBuildersRegistration): Promise<SolutionBuildersRegistration>;
+  getSolutionBuildersRegistration(id: string): Promise<SolutionBuildersRegistration | undefined>;
+  getAllSolutionBuildersRegistrations(): Promise<SolutionBuildersRegistration[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -139,6 +143,36 @@ export class DatabaseStorage implements IStorage {
 
   async getAllNewsletterSubscriptions(): Promise<NewsletterSubscription[]> {
     return await db.select().from(newsletterSubscriptions);
+  }
+
+  async createSolutionBuildersRegistration(insertRegistration: InsertSolutionBuildersRegistration): Promise<SolutionBuildersRegistration> {
+    const [registration] = await db
+      .insert(solutionBuildersRegistrations)
+      .values({
+        name: insertRegistration.name,
+        email: insertRegistration.email,
+        phone: insertRegistration.phone,
+        country: insertRegistration.country,
+        location: insertRegistration.location,
+        technicalBackground: insertRegistration.technicalBackground,
+        aboutYourself: insertRegistration.aboutYourself,
+        currentProject: insertRegistration.currentProject ?? null,
+        justHereToLearn: insertRegistration.justHereToLearn ?? "no",
+      })
+      .returning();
+    return registration;
+  }
+
+  async getSolutionBuildersRegistration(id: string): Promise<SolutionBuildersRegistration | undefined> {
+    const [registration] = await db
+      .select()
+      .from(solutionBuildersRegistrations)
+      .where(eq(solutionBuildersRegistrations.id, id));
+    return registration;
+  }
+
+  async getAllSolutionBuildersRegistrations(): Promise<SolutionBuildersRegistration[]> {
+    return await db.select().from(solutionBuildersRegistrations);
   }
 }
 

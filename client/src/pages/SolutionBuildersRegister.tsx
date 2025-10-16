@@ -55,10 +55,7 @@ export default function SolutionBuildersRegister() {
 
   const registerMutation = useMutation({
     mutationFn: async (data: InsertSolutionBuildersRegistration) => {
-      return await apiRequest("/api/solution-builders-registrations", {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
+      return await apiRequest("POST", "/api/solution-builders-registrations", data);
     },
     onSuccess: () => {
       toast({
