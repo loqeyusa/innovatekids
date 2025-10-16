@@ -34,7 +34,8 @@ The application uses a custom design system documented in `design_guidelines.md`
 - Page components in `client/src/pages/`:
   - **Home**: Main landing page with hero, features, and registration
   - **Login**: Email/password login page with role-based redirection (Oct 2025)
-  - **Register**: Multi-child registration form
+  - **Register**: Multi-child registration form (ages 8-17)
+  - **SolutionBuildersRegister**: Individual registration form for 18+ innovators (Oct 2025)
   - **MentorRegister**: Mentor registration form for hands-on practitioners (added Oct 2025)
   - **AdminDashboard**: Admin-only page to view all registrations (student and mentor)
   - **StudentPortal**: Student-specific portal (placeholder UI, role-protected)
@@ -64,11 +65,11 @@ The application uses a custom design system documented in `design_guidelines.md`
 - **Innovation process** visualization with 4-step methodology
 - **About section** with Kingston University-inspired layout (split hero, program description, features grid) positioned after innovation process
 - **Global mentor showcase** with profiles and specializations
-- **Registration flow** with two-page system:
-  - Pricing tier cards (Young Innovators 8-12, Teen Builders 13-16, Future Leaders 17-18) with orange "Register Now" buttons
-  - Program cards navigate to registration page with selected program pre-filled via query parameter (Oct 2025)
-  - Dedicated registration page with pre-filled program selection from URL query params
-  - **Multi-child registration** support with add/remove functionality using React Hook Form's useFieldArray
+- **Registration flow** with three registration types:
+  - **Student registration** (ages 8-17): Pricing tier cards (Young Innovators 8-12, Teen Builders 13-16) with orange "Register Now" buttons; parent-child multi-registration with add/remove functionality
+  - **Solution Builders registration** (18+): Individual registration form with technical background, about yourself, and optional current project fields; "Just here to learn" option (Oct 2025)
+  - **Mentor registration**: Hands-on practitioners registration (separate flow)
+  - Program cards navigate to appropriate registration pages
   - Form validation using React Hook Form and Zod
   - TanStack mutation for API submission
   - Toast notifications for success/error feedback
@@ -80,9 +81,9 @@ The application uses a custom design system documented in `design_guidelines.md`
   - Secure password hashing with bcrypt (10 salt rounds)
   - All users must be created by admins via protected `/api/admin/create-user` endpoint (Oct 2025)
 - **Role-based portals**:
-  - Admin dashboard to view all registrations (student, mentor, newsletter subscriptions)
-  - Four stat cards: Total Registrations, Total Students, Total Mentors, Newsletter Subscribers
-  - Three tabs: Student Registrations, Mentor Registrations, Newsletter Subscribers (Oct 2025)
+  - Admin dashboard to view all registrations (student, mentor, solution builders, newsletter subscriptions)
+  - Five stat cards: Total Registrations, Total Students, Solution Builders, Total Mentors, Newsletter Subscribers (Oct 2025)
+  - Four tabs: Student Registrations, Solution Builders, Mentor Registrations, Newsletter Subscribers (Oct 2025)
   - Student portal (placeholder UI, ready for student features)
   - Mentor portal (placeholder UI, ready for mentor features)
   - Role-specific navigation from header "My Portal" link
@@ -147,6 +148,8 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
   - GET `/api/admin/newsletter-subscriptions` - View all newsletter subscriptions (admin only)
 - **Admin endpoints:**
   - GET `/api/admin/registrations` - View all student registrations (admin only, protected by isAuthenticated + isAdmin middleware)
+  - GET `/api/admin/solution-builders-registrations` - View all solution builders registrations (admin only, Oct 2025)
+  - GET `/api/admin/solution-builders-registrations/:id` - View single solution builders registration (admin only, Oct 2025)
   - GET `/api/admin/mentor-registrations` - View all mentor registrations (admin only, protected by isAuthenticated + isAdmin middleware)
   - GET `/api/admin/mentor-registrations/:id` - View single mentor registration (admin only)
 - **Role-based middleware:**
@@ -172,6 +175,7 @@ The application uses an interface-based storage abstraction (`IStorage`) impleme
 - **sessions table:** sid (primary key), sess (JSONB), expire (timestamp) - used for session storage
 - **registrations table:** id (UUID), program, parentName, email, phone (optional), country, location, children (JSONB array of: name, age, interests (optional), experience (optional)), createdAt
 - **mentor_registrations table:** id (UUID), name, email, phone, country, location, expertiseArea, businessName (optional), yearsOfExperience, skills (optional), bio (optional), createdAt - for hands-on practitioners (mechanics, fabricators, repair shops, etc.) added Oct 2025; bio field added Oct 2025
+- **solution_builders_registrations table:** id (UUID), name, email, phone, country, location, technicalBackground, aboutYourself, currentProject (optional), justHereToLearn, createdAt - for individual 18+ innovators (Oct 2025)
 - **newsletter_subscriptions table:** id (UUID), email (unique), createdAt - for newsletter email subscriptions (Oct 2025)
 - Zod validation schemas using drizzle-zod integration
 - Type-safe insertions with TypeScript inference
