@@ -108,3 +108,33 @@ export const insertNewsletterSubscriptionSchema = createInsertSchema(newsletterS
 
 export type InsertNewsletterSubscription = z.infer<typeof insertNewsletterSubscriptionSchema>;
 export type NewsletterSubscription = typeof newsletterSubscriptions.$inferSelect;
+
+// Solution Builders registrations table (individual registration for 18+)
+export const solutionBuildersRegistrations = pgTable("solution_builders_registrations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone").notNull(),
+  country: text("country").notNull(),
+  location: text("location").notNull(),
+  technicalBackground: text("technical_background").notNull(),
+  aboutYourself: text("about_yourself").notNull(),
+  currentProject: text("current_project"),
+  justHereToLearn: text("just_here_to_learn").notNull().default("no"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertSolutionBuildersRegistrationSchema = createInsertSchema(solutionBuildersRegistrations).omit({
+  id: true,
+  createdAt: true,
+}).extend({
+  country: z.string().min(1, "Country is required"),
+  location: z.string().min(1, "Location is required"),
+  technicalBackground: z.string().min(1, "Technical background is required"),
+  aboutYourself: z.string().min(1, "Please tell us about yourself"),
+  currentProject: z.string().optional(),
+  justHereToLearn: z.string().default("no"),
+});
+
+export type InsertSolutionBuildersRegistration = z.infer<typeof insertSolutionBuildersRegistrationSchema>;
+export type SolutionBuildersRegistration = typeof solutionBuildersRegistrations.$inferSelect;

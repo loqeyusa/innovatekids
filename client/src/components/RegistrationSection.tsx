@@ -23,7 +23,7 @@ const programs = [
   {
     id: "teen-builders",
     name: "TEEN BUILDERS",
-    subtitle: "Ages 13-16 years",
+    subtitle: "Ages 13-17 years",
     price: "499",
     period: "6 months",
     icon: Rocket,
@@ -38,7 +38,7 @@ const programs = [
   {
     id: "future-leaders",
     name: "SOLUTION BUILDERS",
-    subtitle: "Ages 17 and above",
+    subtitle: "Ages 18 and above",
     price: "799",
     period: "12 months",
     icon: Building,
@@ -56,7 +56,11 @@ export default function RegistrationSection() {
   const [, setLocation] = useLocation();
   
   const handleRegister = (programId: string) => {
-    setLocation(`/register?program=${programId}`);
+    if (programId === "future-leaders") {
+      setLocation("/solution-builders-register");
+    } else {
+      setLocation(`/register?program=${programId}`);
+    }
   };
 
   return (
