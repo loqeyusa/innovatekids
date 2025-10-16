@@ -56,11 +56,8 @@ export default function RegistrationSection() {
   const [, setLocation] = useLocation();
   
   const handleRegister = (programId: string) => {
-    if (programId === "future-leaders") {
-      setLocation("/solution-builders-register");
-    } else {
-      setLocation(`/register?program=${programId}`);
-    }
+    const programParam = programId === "future-leaders" ? "solution-builders" : programId;
+    setLocation(`/register?program=${programParam}`);
   };
 
   return (
