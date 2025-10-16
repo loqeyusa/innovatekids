@@ -23,6 +23,21 @@ export default function AboutSection() {
       id: "YePwoanCAn0",
       url: "https://www.youtube.com/watch?v=YePwoanCAn0",
       title: "Innovation Showcase 3"
+    },
+    {
+      id: "UU7FWSJnbKc",
+      url: "https://www.youtube.com/watch?v=UU7FWSJnbKc",
+      title: "Innovation Showcase 4"
+    },
+    {
+      id: "FZXpFQl8v_o",
+      url: "https://www.youtube.com/watch?v=FZXpFQl8v_o",
+      title: "Innovation Showcase 5"
+    },
+    {
+      id: "J5tTWVSMfUM",
+      url: "https://www.youtube.com/watch?v=J5tTWVSMfUM",
+      title: "Innovation Showcase 6"
     }
   ];
 

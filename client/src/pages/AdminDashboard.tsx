@@ -7,8 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LogOut, Users, GraduationCap, CalendarDays, Wrench, Mail } from "lucide-react";
-import { type Registration, type MentorRegistration, type NewsletterSubscription } from "@shared/schema";
+import { LogOut, Users, GraduationCap, CalendarDays, Wrench, Mail, Lightbulb } from "lucide-react";
+import { type Registration, type MentorRegistration, type NewsletterSubscription, type SolutionBuildersRegistration } from "@shared/schema";
 import { format } from "date-fns";
 
 export default function AdminDashboard() {
@@ -44,6 +44,11 @@ export default function AdminDashboard() {
     enabled: isAuthenticated,
   });
 
+  const { data: solutionBuildersRegistrations, isLoading: solutionBuildersLoading } = useQuery<SolutionBuildersRegistration[]>({
+    queryKey: ["/api/admin/solution-builders-registrations"],
+    enabled: isAuthenticated,
+  });
+
   if (isLoading || !isAuthenticated) {
     return (
       <div className="min-h-screen flex items-center justify-center">
@@ -69,6 +74,7 @@ export default function AdminDashboard() {
   const totalRegistrations = registrations?.length || 0;
   const totalChildren = registrations?.reduce((sum, reg) => sum + reg.children.length, 0) || 0;
   const totalMentors = mentorRegistrations?.length || 0;
+  const totalSolutionBuilders = solutionBuildersRegistrations?.length || 0;
   const totalNewsletterSubscribers = newsletterSubscriptions?.length || 0;
 
   const programCounts = registrations?.reduce((acc, reg) => {
@@ -103,7 +109,7 @@ export default function AdminDashboard() {
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
           <Card>
             <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">Total Registrations</CardTitle>
@@ -126,6 +132,19 @@ export default function AdminDashboard() {
               <div className="text-2xl font-bold" data-testid="text-total-students">{totalChildren}</div>
               <p className="text-xs text-muted-foreground">
                 Children enrolled
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between gap-1 space-y-0 pb-2">
+              <CardTitle className="text-sm font-medium">Solution Builders</CardTitle>
+              <Lightbulb className="h-4 w-4 text-muted-foreground" />
+            </CardHeader>
+            <CardContent>
+              <div className="text-2xl font-bold" data-testid="text-total-solution-builders">{totalSolutionBuilders}</div>
+              <p className="text-xs text-muted-foreground">
+                18+ registered
               </p>
             </CardContent>
           </Card>
@@ -159,10 +178,11 @@ export default function AdminDashboard() {
 
         {/* Registrations Tabs */}
         <Tabs defaultValue="students" className="w-full">
-          <TabsList className="grid w-full max-w-2xl grid-cols-3">
+          <TabsList className="grid w-full max-w-4xl grid-cols-4">
             <TabsTrigger value="students" data-testid="tab-students">Student Registrations</TabsTrigger>
-            <TabsTrigger value="mentors" data-testid="tab-mentors">Mentor Registrations</TabsTrigger>
-            <TabsTrigger value="newsletter" data-testid="tab-newsletter">Newsletter Subscribers</TabsTrigger>
+            <TabsTrigger value="solution-builders" data-testid="tab-solution-builders">Solution Builders</TabsTrigger>
+            <TabsTrigger value="mentors" data-testid="tab-mentors">Mentors</TabsTrigger>
+            <TabsTrigger value="newsletter" data-testid="tab-newsletter">Newsletter</TabsTrigger>
           </TabsList>
 
           {/* Student Registrations Tab */}
@@ -221,6 +241,65 @@ export default function AdminDashboard() {
                   </div>
                 ) : (
                   <p className="text-center text-muted-foreground py-8">No student registrations yet.</p>
+                )}
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Solution Builders Tab */}
+          <TabsContent value="solution-builders">
+            <Card>
+              <CardHeader>
+                <CardTitle>Solution Builders Registrations (18+)</CardTitle>
+              </CardHeader>
+              <CardContent>
+                {solutionBuildersLoading ? (
+                  <p className="text-center text-muted-foreground py-8">Loading solution builders...</p>
+                ) : solutionBuildersRegistrations && solutionBuildersRegistrations.length > 0 ? (
+                  <div className="overflow-x-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Name</TableHead>
+                          <TableHead>Email</TableHead>
+                          <TableHead>Phone</TableHead>
+                          <TableHead>Location</TableHead>
+                          <TableHead>Technical Background</TableHead>
+                          <TableHead>Current Project</TableHead>
+                          <TableHead>Date</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {solutionBuildersRegistrations.map((builder) => (
+                          <TableRow key={builder.id} data-testid={`row-solution-builder-${builder.id}`}>
+                            <TableCell className="font-medium">{builder.name}</TableCell>
+                            <TableCell>{builder.email}</TableCell>
+                            <TableCell>{builder.phone}</TableCell>
+                            <TableCell>{builder.location}</TableCell>
+                            <TableCell className="max-w-xs truncate" title={builder.technicalBackground}>
+                              {builder.technicalBackground}
+                            </TableCell>
+                            <TableCell>
+                              {builder.justHereToLearn === "yes" ? (
+                                <Badge variant="secondary">Just here to learn</Badge>
+                              ) : builder.currentProject ? (
+                                <span className="text-sm max-w-xs truncate block" title={builder.currentProject}>
+                                  {builder.currentProject}
+                                </span>
+                              ) : (
+                                "-"
+                              )}
+                            </TableCell>
+                            <TableCell>
+                              {builder.createdAt ? format(new Date(builder.createdAt), "MMM d, yyyy") : "-"}
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                ) : (
+                  <p className="text-center text-muted-foreground py-8">No solution builders registrations yet.</p>
                 )}
               </CardContent>
             </Card>
